@@ -1,0 +1,188 @@
+
+<section class="view" id="statistics">
+<h2>Statistics</h2>
+<p class="lede">Tutorial 1. Summarising a list of numbers with a few honest figures.</p>
+<div class="bar"><button class="toggle" type="button">Hide solutions</button></div>
+
+<h3 class="topic">Weighted mean</h3>
+<div class="concept"><h4>Idea</h4>
+<p>An ordinary average treats every number equally. A weighted mean lets some numbers count more. If the final exam is worth half the grade, its score is counted as if it appeared more often.</p>
+\[\bar x_w=\frac{\sum w_i x_i}{\sum w_i}\]
+<p>If the weights are percentages that add to 100 percent, the bottom is 1, so you just multiply and add.</p></div>
+
+<article class="q"><span class="src">Tut 1 · Q1</span>
+<p class="qt">Homework 20% (score 95), Midterm 30% (score 90), Final 50% (score 60). Find the overall weighted mean.</p>
+<details class="sol" open><summary>Solution</summary>
+\[0.20(95)+0.30(90)+0.50(60)=19+27+30=76\]
+<p class="ans">Weighted mean = 76</p>
+<p>Notice the plain average of 95, 90, 60 is 81.7. The weak final pulls the grade down more because it carries the most weight.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 1 · Q2</span>
+<p class="qt">Credits and grades: A (4, 3.5), B (3, 4.0), C (4, x), D (2, 2.0), E (3, 3.0). Overall GPA is 3.25. Find x.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Credits are the weights. Total credits \(=4+3+4+2+3=16\).</p>
+\[\frac{4(3.5)+3(4.0)+4x+2(2.0)+3(3.0)}{16}=3.25\]
+\[14+12+4x+4+9=52\ \Rightarrow\ 39+4x=52\ \Rightarrow\ x=3.25\]
+<p class="ans">x = 3.25</p>
+</details></article>
+
+<h3 class="topic">Mean, median, variance, standard deviation</h3>
+<div class="concept"><h4>Idea</h4>
+<ul>
+<li><b>Mean</b>: add everything, divide by how many. The balance point of the data.</li>
+<li><b>Median</b>: sort the data, take the middle one (average the two middle ones if the count is even). Extreme values do not move it much.</li>
+<li><b>Mode</b>: the value that appears most often.</li>
+<li><b>Variance</b>: how spread out the data is. Take each value's distance from the mean, square it, and average those squares. For a sample we divide by \(n-1\), not \(n\).</li>
+<li><b>Standard deviation</b>: square root of the variance. It is in the same units as the data, so it reads as a typical distance from the mean.</li>
+</ul>
+\[\bar x=\frac{\sum x_i}{n},\qquad s^2=\frac{\sum (x_i-\bar x)^2}{n-1},\qquad s=\sqrt{s^2}\]
+</div>
+
+<article class="q"><span class="src">Tut 1 · Q3</span>
+<p class="qt">Find the mean, median, variance and standard deviation of 1, 2, 5, 6, 6, 7, 8.</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>Mean</b>: \(\dfrac{1+2+5+6+6+7+8}{7}=\dfrac{35}{7}=5\).</p>
+<p><b>Median</b>: 7 values already sorted, the 4th one is the middle: 6.</p>
+<p><b>Variance</b>: make a small table of deviations from the mean 5.</p>
+<div class="tw"><table>
+<tr><th>\(x\)</th><td>1</td><td>2</td><td>5</td><td>6</td><td>6</td><td>7</td><td>8</td><th>Sum</th></tr>
+<tr><th>\(x-5\)</th><td>−4</td><td>−3</td><td>0</td><td>1</td><td>1</td><td>2</td><td>3</td><td>0</td></tr>
+<tr><th>\((x-5)^2\)</th><td>16</td><td>9</td><td>0</td><td>1</td><td>1</td><td>4</td><td>9</td><td>40</td></tr>
+</table></div>
+\[s^2=\frac{40}{6}=6.67,\qquad s=\sqrt{6.67}=2.58\]
+<p class="ans">Mean 5, median 6, sample variance 6.67, standard deviation 2.58</p>
+<p class="tip">If the question says the data is the whole population, divide by \(n=7\) instead: variance 5.71, standard deviation 2.39. Unless told otherwise, use the sample version with \(n-1\). A quick check: the deviations must always add to 0.</p>
+</details></article>
+
+<h3 class="topic">Quartiles, IQR and outliers</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Sort the data and cut it into four equal parts. \(Q_1\) is the point with a quarter of the data below it, \(Q_3\) has three quarters below it. The <b>IQR</b> \(=Q_3-Q_1\) is the width of the middle half of the data.</p>
+<p>How to find a quartile (the textbook rule): compute \(np\) with \(p=0.25\) or \(0.75\). If \(np\) is a whole number, average the values in positions \(np\) and \(np+1\). If not, round up and take that position.</p>
+<p><b>Outlier rule</b>: anything below \(Q_1-1.5\times IQR\) or above \(Q_3+1.5\times IQR\) is an outlier. Think of it as a fence around the normal-looking data.</p></div>
+
+<article class="q"><span class="src">Tut 1 · Q4</span>
+<p class="qt">Data: 4, 14, 18, 20, 22, 25, 28, 31, 35, 39, 42, 90. Find \(Q_1\), \(Q_3\), the IQR and any outliers.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The sheet says 10 observations but the list has \(n=12\). Use 12.</p>
+<p>\(Q_1\): \(np=12(0.25)=3\), a whole number, so average the 3rd and 4th values: \(\dfrac{18+20}{2}=19\).</p>
+<p>\(Q_3\): \(np=12(0.75)=9\), so average the 9th and 10th values: \(\dfrac{35+39}{2}=37\).</p>
+<p>\(IQR=37-19=18\), and \(1.5\times IQR=27\).</p>
+<p>Lower fence \(=19-27=-8\). Upper fence \(=37+27=64\).</p>
+<p class="ans">Q1 = 19, Q3 = 37, IQR = 18. The value 90 is above 64, so 90 is the only outlier.</p>
+<p>The same answer comes from the other common method: split into lower half (first 6 values) and upper half (last 6 values) and take the median of each.</p>
+</details></article>
+
+<h3 class="topic">Percentile rank</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Your percentile rank says what percent of the group scored at or below you. Being at the 72nd percentile means 72 percent of the class did no better than you.</p>
+\[\text{percentile rank}=\frac{\text{number of values}\le x}{n}\times 100\]</div>
+
+<article class="q"><span class="src">Tut 1 · Q5</span>
+<p class="qt">25 students. Sarah scored 82 and 18 students scored 82 or less. Find her percentile rank.</p>
+<details class="sol" open><summary>Solution</summary>
+\[\frac{18}{25}\times 100=72\]
+<p class="ans">Sarah is at the 72nd percentile.</p>
+</details></article>
+
+<h3 class="topic">Correlation coefficient</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Correlation \(r\) measures whether two things move together in a straight-line way. It always lies between −1 and 1.</p>
+<ul>
+<li>\(r\) near 1: when one is above its average the other usually is too.</li>
+<li>\(r\) near −1: when one is high the other is low.</li>
+<li>\(r\) near 0: no straight-line link.</li>
+</ul>
+\[r=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}},\quad S_{xy}=\sum (x_i-\bar x)(y_i-\bar y),\ S_{xx}=\sum (x_i-\bar x)^2,\ S_{yy}=\sum (y_i-\bar y)^2\]
+<p>Two facts examiners love: correlation has no units, and correlation does not prove that one thing causes the other.</p></div>
+
+<article class="q"><span class="src">Tut 1 · Q6</span>
+<p class="qt">IQ of 10 mothers and their eldest daughters. (a) Compute the sample correlation coefficient. (b) What can you conclude?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Means: \(\bar x=\dfrac{1112}{10}=111.2\) (mothers), \(\bar y=\dfrac{1073}{10}=107.3\) (daughters).</p>
+<div class="tw"><table>
+<tr><th>\(x\)</th><th>\(y\)</th><th>\(x-\bar x\)</th><th>\(y-\bar y\)</th><th>product</th></tr>
+<tr><td>135</td><td>121</td><td>23.8</td><td>13.7</td><td>326.06</td></tr>
+<tr><td>127</td><td>131</td><td>15.8</td><td>23.7</td><td>374.46</td></tr>
+<tr><td>124</td><td>112</td><td>12.8</td><td>4.7</td><td>60.16</td></tr>
+<tr><td>120</td><td>115</td><td>8.8</td><td>7.7</td><td>67.76</td></tr>
+<tr><td>115</td><td>99</td><td>3.8</td><td>−8.3</td><td>−31.54</td></tr>
+<tr><td>112</td><td>118</td><td>0.8</td><td>10.7</td><td>8.56</td></tr>
+<tr><td>104</td><td>106</td><td>−7.2</td><td>−1.3</td><td>9.36</td></tr>
+<tr><td>96</td><td>89</td><td>−15.2</td><td>−18.3</td><td>278.16</td></tr>
+<tr><td>94</td><td>92</td><td>−17.2</td><td>−15.3</td><td>263.16</td></tr>
+<tr><td>85</td><td>90</td><td>−26.2</td><td>−17.3</td><td>453.26</td></tr>
+<tr><th colspan="4">\(S_{xy}\)</th><th>1809.4</th></tr>
+</table></div>
+<p>Squaring and adding the deviation columns gives \(S_{xx}=2337.6\) and \(S_{yy}=1884.1\).</p>
+\[r=\frac{1809.4}{\sqrt{2337.6\times 1884.1}}=\frac{1809.4}{2098.6}=0.862\]
+<p class="ans">(a) r ≈ 0.86</p>
+<p class="ans">(b) Strong positive linear relationship: mothers with higher IQ tend to have daughters with higher IQ.</p>
+<p>It is a tendency, not a rule (row 5 goes the other way), and it does not tell us why they are related.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 1 · Q7</span>
+<p class="qt">Explain why the pairs (121, 360), (242, 362), (363, 364) have the same r as (1, 0), (2, 2), (3, 4), and the same as (1, 0), (2, 1), (3, 2).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Correlation does not change when you add a constant to all x (or all y), or multiply them by a positive constant. Adding a constant shifts the mean by the same amount, so deviations stay the same. Multiplying by \(a\gt 0\) multiplies the top of the formula by \(a\) and the bottom by \(a\) too, and they cancel.</p>
+<p>Start from the third set, \((1,0),(2,1),(3,2)\).</p>
+<ul>
+<li>Multiply each y by 2: you get \((1,0),(2,2),(3,4)\), the second set.</li>
+<li>Now multiply each x by 121 and add 360 to each y: you get \((121,360),(242,362),(363,364)\), the first set.</li>
+</ul>
+<p class="ans">All three sets are the same data with a change of units, so r is identical. In fact the points lie exactly on a rising line, so r = 1 for all three.</p>
+<p>Everyday version: the link between height and weight is the same whether you measure in cm and kg or in inches and pounds.</p>
+</details></article>
+
+<h3 class="topic">Empirical probability</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Theoretical probability is what should happen on paper. Empirical probability is what actually happened: times the event occurred divided by number of trials. The <b>law of large numbers</b> says that with more and more trials the empirical value settles down close to the theoretical one.</p></div>
+
+<article class="q"><span class="src">Tut 1 · Q8</span>
+<p class="qt">Toss a coin 100 times, repeat for 10 sets, track cumulative P(Head). (i) Theoretical probability? (ii) What happens to the empirical value as tosses grow? (iii) Relationship between the two?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(i) A fair coin has two equally likely sides, so \(P(\text{Head})=\tfrac12=0.5\).</p>
+<p>(ii) After 100 tosses the value can easily be 0.44 or 0.57. As the total climbs to 1000 the swings get smaller and the value hugs 0.5, for example 0.47, 0.515, 0.503, 0.498.</p>
+<p>(iii) As the number of trials becomes very large the empirical probability converges to the theoretical probability. This is the law of large numbers. It does not promise exactly 500 heads in 1000 tosses, only that the fraction gets close to 0.5.</p>
+<p>A sample table you can produce with code instead of 1000 real tosses:</p>
+<pre>import numpy as np
+rng = np.random.default_rng(1)
+tot_h = 0
+for s in range(1, 11):
+    h = rng.integers(0, 2, 100).sum()   # heads in this set of 100
+    tot_h += h
+    print(s, h, 100*s, tot_h, round(tot_h/(100*s), 4))</pre>
+</details></article>
+
+<h3 class="topic">Programming exercises</h3>
+<article class="q"><span class="src">Tut 1 · Programming 1 to 6</span>
+<p class="qt">Employee performance data: mean, median, sample variance, histogram, pie chart, quartiles, outlier filter, box plot.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The file and column names below are guesses. Change them to match the dataset shared in the lecture.</p>
+<pre>import pandas as pd, matplotlib.pyplot as plt
+df = pd.read_csv("employee_scores.csv")
+s = df["Performance Score"]
+
+# 1. mean, median, sample variance (pandas uses n-1 by default)
+print(s.mean(), s.median(), s.var())
+
+# 2. histogram
+s.plot.hist(bins=10, edgecolor="black"); plt.xlabel("Performance Score"); plt.show()
+
+# 3. pie chart of departments
+df["Department"].value_counts().plot.pie(autopct="%1.1f%%"); plt.ylabel(""); plt.show()
+
+# 4. quartiles and IQR
+q1, q3 = s.quantile(0.25), s.quantile(0.75)
+iqr = q3 - q1
+
+# 5. outlier bounds and filtering
+lo, hi = q1 - 1.5*iqr, q3 + 1.5*iqr
+outliers = df[(s &lt; lo) | (s &gt; hi)]
+clean    = df[(s &gt;= lo) &amp; (s &lt;= hi)]
+
+# 6. box plot (outliers show as separate dots)
+plt.boxplot(s); plt.ylabel("Performance Score"); plt.show()</pre>
+<p class="tip">With numpy, <code>np.var(x)</code> divides by n. Write <code>np.var(x, ddof=1)</code> to get the sample variance.</p>
+</details></article>
+</section>

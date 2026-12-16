@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths for AI exam guide</title>
+<meta name="claude:search" content="A study guide for a Mathematics for AI exam. It works through tutorial and practice questions on statistics, probability, distributions, sampling, confidence intervals, hypothesis testing, calculus and linear algebra, each with a plain-language concept note and a step-by-step solution. Tabs switch topics and a button hides solutions for self-testing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Layout idea: one reading column; sticky topic tabs; yellow note = concept, white card = question, green line = final answer */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#18212b; --muted:#566273; --line:#d9dfe6;
+  --accent:#0d6b6b; --accent-soft:#e0f0ef;
+  --note:#fff7df; --note-line:#e3c66a;
+  --good:#17693a; --good-soft:#e5f4ea;
+  --warn:#9a4a12; --warn-soft:#fdeede;
+  --display:"IBM Plex Serif",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#11161b; --surface:#1a2129; --ink:#e6ebf0; --muted:#9aa7b5; --line:#2e3944;
+    --accent:#5cc6c0; --accent-soft:#16302f;
+    --note:#2b2613; --note-line:#7c6a26;
+    --good:#7ed3a0; --good-soft:#15291d;
+    --warn:#f0a86b; --warn-soft:#33210f;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#11161b; --surface:#1a2129; --ink:#e6ebf0; --muted:#9aa7b5; --line:#2e3944;
+  --accent:#5cc6c0; --accent-soft:#16302f;
+  --note:#2b2613; --note-line:#7c6a26;
+  --good:#7ed3a0; --good-soft:#15291d;
+  --warn:#f0a86b; --warn-soft:#33210f;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6}
+a{color:var(--accent)}
+header.top{padding:28px 16px 8px;max-width:820px;margin:0 auto}
+header.top h1{font-family:var(--display);font-size:1.9rem;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+header.top p{margin:0;color:var(--muted)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .in{max-width:820px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;align-items:center}
+nav.tabs a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:6px 11px;border-radius:999px;font-weight:500;font-size:.93rem;border:1px solid transparent}
+nav.tabs a:hover{color:var(--ink);border-color:var(--line)}
+nav.tabs a.on{background:var(--accent);color:var(--surface)}
+nav.tabs a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:820px;margin:0 auto;padding:8px 16px 80px}
+.js .view{display:none}.js .view.on{display:block}
+.view>h2{font-family:var(--display);font-size:1.55rem;margin:26px 0 2px;text-wrap:balance}
+.view>p.lede{color:var(--muted);margin:0 0 10px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
+button.toggle{font:inherit;font-size:.9rem;font-weight:500;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button.toggle:hover{border-color:var(--accent)}
+h3.topic{font-family:var(--display);font-size:1.22rem;margin:34px 0 10px;padding-top:14px;border-top:2px solid var(--ink);text-wrap:balance}
+.concept{background:var(--note);border-left:4px solid var(--note-line);border-radius:6px;padding:12px 16px;margin:12px 0}
+.concept h4{margin:0 0 4px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+.concept p{margin:6px 0}.concept ul,.concept ol{margin:6px 0;padding-left:22px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0}
+.src{display:inline-block;font-family:var(--mono);font-size:.74rem;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.q>p.qt{margin:0 0 8px;font-weight:500}
+.q ol.parts,.q ul{margin:4px 0 8px;padding-left:24px}
+ol.parts{list-style:lower-alpha}
+details.sol{border-top:1px dashed var(--line);padding-top:8px}
+details.sol>summary{cursor:pointer;font-size:.82rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+details.sol p{margin:7px 0}
+.ans{background:var(--good-soft);color:var(--good);border-radius:6px;padding:6px 12px;font-weight:600;margin:8px 0}
+.ans .katex{color:inherit}
+.tip{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:6px 12px;margin:8px 0;font-size:.95rem}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:4px 10px;text-align:center}
+th{background:var(--accent-soft);font-weight:600}
+td.l,th.l{text-align:left}
+pre{background:var(--accent-soft);border-radius:6px;padding:10px 12px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.45}
+code{font-family:var(--mono);font-size:.9em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.7em 0}
+svg.plot{max-width:100%;height:auto;display:block;margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+svg.plot text{font-family:var(--body);font-size:11px;fill:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card h4{margin:0 0 4px;font-size:1rem}.card p{margin:4px 0;color:var(--muted);font-size:.94rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Maths for AI exam guide</h1>
+  <p>Every tutorial and practice question, grouped by topic. Yellow notes explain the idea in plain words, white cards are the questions with full solutions.</p>
+</header>
+<nav class="tabs" aria-label="Topics"><div class="in">
+  <a href="#start">Start here</a>
+  <a href="#statistics">Statistics</a>
+  <a href="#probability">Probability</a>
+  <a href="#distributions">Distributions</a>
+  <a href="#sampling">Sampling and tests</a>
+  <a href="#calculus">Calculus</a>
+  <a href="#linear-algebra">Linear algebra</a>
+</div></nav>
+<main>
+
+<section class="view" id="start">
+<h2>Start here</h2>
+<p class="lede">How the sheets map to the syllabus, and the order to study them in.</p>
+
+<div class="grid2">
+  <div class="card"><h4><a href="#statistics">Statistics</a></h4><p>Tutorial 1. Mean, median, variance, quartiles, outliers, percentile, correlation.</p></div>
+  <div class="card"><h4><a href="#probability">Probability</a></h4><p>Tutorials 2 and 3, Practice set Q1 to Q15. Events, conditional probability, independence, Bayes, random variables, expectation, variance.</p></div>
+  <div class="card"><h4><a href="#distributions">Distributions</a></h4><p>Tutorials 4 and 5, Practice set Q16 to Q20. Binomial, Poisson, discrete uniform, normal and the z table.</p></div>
+  <div class="card"><h4><a href="#sampling">Sampling and tests</a></h4><p>Tutorial 6, Sampling set, Hypothesis testing set. Central limit theorem, confidence intervals, p values.</p></div>
+  <div class="card"><h4><a href="#calculus">Calculus</a></h4><p>Tutorials 7 and 8. Derivatives, sigmoid, maxima and minima, partial derivatives, gradient descent, least squares line.</p></div>
+  <div class="card"><h4><a href="#linear-algebra">Linear algebra</a></h4><p>Tutorials 9 and 10, Linear algebra set. Elimination, rank, nullspace, basis, linear maps, eigenvalues.</p></div>
+</div>
+
+<h3 class="topic">How to use this guide</h3>
+<ol>
+  <li>Read the yellow note first. It gives the idea, the formula, and how to recognise that type of question.</li>
+  <li>Press <b>Hide solutions</b>, try the question on paper, then open the solution and compare line by line.</li>
+  <li>Many questions repeat between a tutorial and a practice set. They are solved once and tagged with both sources. A repeated question is a strong hint about what the teacher likes to ask.</li>
+  <li>For normal distribution questions the answers use the printed z table (z rounded to two decimals), the way you will do it in the exam.</li>
+</ol>
+
+<h3 class="topic">A one week plan</h3>
+<div class="tw"><table>
+<tr><th>Day</th><th class="l">Topic</th><th class="l">Must be able to do</th></tr>
+<tr><td>1</td><td class="l">Statistics, probability basics</td><td class="l">Variance by hand, quartiles and outliers, correlation r, addition rule, conditional probability</td></tr>
+<tr><td>2</td><td class="l">Bayes, random variables</td><td class="l">Tree diagram for Bayes, E[X] and Var(X) from a table, rules for E and Var of aX+b</td></tr>
+<tr><td>3</td><td class="l">Distributions</td><td class="l">Binomial and Poisson formulas, converting X to z, reading the z table both ways</td></tr>
+<tr><td>4</td><td class="l">Sampling and tests</td><td class="l">Standard error, confidence interval, z test with p value</td></tr>
+<tr><td>5</td><td class="l">Calculus</td><td class="l">First principles, product, quotient and chain rules, sigmoid, gradient descent table, least squares</td></tr>
+<tr><td>6</td><td class="l">Linear algebra</td><td class="l">Gaussian elimination, rank and nullspace, basis test with determinant, matrix of a linear map, eigenvalues</td></tr>
+<tr><td>7</td><td class="l">Revision</td><td class="l">Redo the repeated questions with solutions hidden</td></tr>
+</table></div>
+
+<h3 class="topic">Syllabus topics the sheets do not cover</h3>
+<div class="concept"><h4>Check with your teacher or notes</h4>
+<p>These are in the syllabus but no tutorial or practice question touches them: evaluation metrics, maximum likelihood estimation, stochastic gradient descent, principal component analysis, and all of Module 5 (linear programming, simplex, primal and dual, integer and quadratic programming). Regression appears only once, as the least squares line in Tutorial 8 Q3. If any of these were taught in class, revise them from your lecture notes as well.</p></div>
+
+<h3 class="topic">Formulas worth memorising</h3>
+<div class="tw"><table>
+<tr><th class="l">Thing</th><th class="l">Formula</th></tr>
+<tr><td class="l">Sample variance</td><td class="l">\(s^2=\dfrac{\sum (x_i-\bar x)^2}{n-1}\)</td></tr>
+<tr><td class="l">Correlation</td><td class="l">\(r=\dfrac{\sum (x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum (x_i-\bar x)^2\,\sum (y_i-\bar y)^2}}\)</td></tr>
+<tr><td class="l">Addition rule</td><td class="l">\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\)</td></tr>
+<tr><td class="l">Conditional</td><td class="l">\(P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}\)</td></tr>
+<tr><td class="l">Bayes</td><td class="l">\(P(A\mid B)=\dfrac{P(B\mid A)P(A)}{P(B\mid A)P(A)+P(B\mid A^c)P(A^c)}\)</td></tr>
+<tr><td class="l">Expectation, variance</td><td class="l">\(E[X]=\sum x\,p(x)\), \(\ \mathrm{Var}(X)=E[X^2]-(E[X])^2\)</td></tr>
+<tr><td class="l">Linear change</td><td class="l">\(E[aX+b]=aE[X]+b\), \(\ \mathrm{Var}(aX+b)=a^2\mathrm{Var}(X)\)</td></tr>
+<tr><td class="l">Binomial</td><td class="l">\(P(X=k)=\binom nk p^k(1-p)^{n-k}\), mean \(np\), variance \(np(1-p)\)</td></tr>
+<tr><td class="l">Poisson</td><td class="l">\(P(X=k)=e^{-\lambda}\dfrac{\lambda^k}{k!}\), mean and variance both \(\lambda\)</td></tr>
+<tr><td class="l">Standardise</td><td class="l">\(Z=\dfrac{X-\mu}{\sigma}\), and for a sample mean \(Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}\)</td></tr>
+<tr><td class="l">Confidence interval</td><td class="l">\(\bar x\pm z_{\alpha/2}\dfrac{\sigma}{\sqrt n}\) with \(z=1.645,\ 1.96,\ 2.576\) for 90, 95, 99 percent</td></tr>
+<tr><td class="l">Gradient descent</td><td class="l">\(x_{k+1}=x_k-\alpha f'(x_k)\)</td></tr>
+<tr><td class="l">Eigenvalues</td><td class="l">\(\det(A-\lambda I)=0\), then solve \((A-\lambda I)v=0\)</td></tr>
+</table></div>
+</section>
+
+<section class="view" id="statistics">
+<h2>Statistics</h2>
+<p class="lede">Tutorial 1. Summarising a list of numbers with a few honest figures.</p>
+<div class="bar"><button class="toggle" type="button">Hide solutions</button></div>
+
+<h3 class="topic">Weighted mean</h3>
+<div class="concept"><h4>Idea</h4>
+<p>An ordinary average treats every number equally. A weighted mean lets some numbers count more. If the final exam is worth half the grade, its score is counted as if it appeared more often.</p>
+\[\bar x_w=\frac{\sum w_i x_i}{\sum w_i}\]
+<p>If the weights are percentages that add to 100 percent, the bottom is 1, so you just multiply and add.</p></div>
+
+<article class="q"><span class="src">Tut 1 · Q1</span>
+<p class="qt">Homework 20% (score 95), Midterm 30% (score 90), Final 50% (score 60). Find the overall weighted mean.</p>
+<details class="sol" open><summary>Solution</summary>
+\[0.20(95)+0.30(90)+0.50(60)=19+27+30=76\]
+<p class="ans">Weighted mean = 76</p>
+<p>Notice the plain average of 95, 90, 60 is 81.7. The weak final pulls the grade down more because it carries the most weight.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 1 · Q2</span>
+<p class="qt">Credits and grades: A (4, 3.5), B (3, 4.0), C (4, x), D (2, 2.0), E (3, 3.0). Overall GPA is 3.25. Find x.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Credits are the weights. Total credits \(=4+3+4+2+3=16\).</p>
+\[\frac{4(3.5)+3(4.0)+4x+2(2.0)+3(3.0)}{16}=3.25\]
+\[14+12+4x+4+9=52\ \Rightarrow\ 39+4x=52\ \Rightarrow\ x=3.25\]
+<p class="ans">x = 3.25</p>
+</details></article>
+
+<h3 class="topic">Mean, median, variance, standard deviation</h3>
+<div class="concept"><h4>Idea</h4>
+<ul>
+<li><b>Mean</b>: add everything, divide by how many. The balance point of the data.</li>
+<li><b>Median</b>: sort the data, take the middle one (average the two middle ones if the count is even). Extreme values do not move it much.</li>
+<li><b>Mode</b>: the value that appears most often.</li>
+<li><b>Variance</b>: how spread out the data is. Take each value's distance from the mean, square it, and average those squares. For a sample we divide by \(n-1\), not \(n\).</li>
+<li><b>Standard deviation</b>: square root of the variance. It is in the same units as the data, so it reads as a typical distance from the mean.</li>
+</ul>
+\[\bar x=\frac{\sum x_i}{n},\qquad s^2=\frac{\sum (x_i-\bar x)^2}{n-1},\qquad s=\sqrt{s^2}\]
+</div>
+
+<article class="q"><span class="src">Tut 1 · Q3</span>
+<p class="qt">Find the mean, median, variance and standard deviation of 1, 2, 5, 6, 6, 7, 8.</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>Mean</b>: \(\dfrac{1+2+5+6+6+7+8}{7}=\dfrac{35}{7}=5\).</p>
+<p><b>Median</b>: 7 values already sorted, the 4th one is the middle: 6.</p>
+<p><b>Variance</b>: make a small table of deviations from the mean 5.</p>
+<div class="tw"><table>
+<tr><th>\(x\)</th><td>1</td><td>2</td><td>5</td><td>6</td><td>6</td><td>7</td><td>8</td><th>Sum</th></tr>
+<tr><th>\(x-5\)</th><td>−4</td><td>−3</td><td>0</td><td>1</td><td>1</td><td>2</td><td>3</td><td>0</td></tr>
+<tr><th>\((x-5)^2\)</th><td>16</td><td>9</td><td>0</td><td>1</td><td>1</td><td>4</td><td>9</td><td>40</td></tr>
+</table></div>
+\[s^2=\frac{40}{6}=6.67,\qquad s=\sqrt{6.67}=2.58\]
+<p class="ans">Mean 5, median 6, sample variance 6.67, standard deviation 2.58</p>
+<p class="tip">If the question says the data is the whole population, divide by \(n=7\) instead: variance 5.71, standard deviation 2.39. Unless told otherwise, use the sample version with \(n-1\). A quick check: the deviations must always add to 0.</p>
+</details></article>
+
+<h3 class="topic">Quartiles, IQR and outliers</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Sort the data and cut it into four equal parts. \(Q_1\) is the point with a quarter of the data below it, \(Q_3\) has three quarters below it. The <b>IQR</b> \(=Q_3-Q_1\) is the width of the middle half of the data.</p>
+<p>How to find a quartile (the textbook rule): compute \(np\) with \(p=0.25\) or \(0.75\). If \(np\) is a whole number, average the values in positions \(np\) and \(np+1\). If not, round up and take that position.</p>
+<p><b>Outlier rule</b>: anything below \(Q_1-1.5\times IQR\) or above \(Q_3+1.5\times IQR\) is an outlier. Think of it as a fence around the normal-looking data.</p></div>
+
+<article class="q"><span class="src">Tut 1 · Q4</span>
+<p class="qt">Data: 4, 14, 18, 20, 22, 25, 28, 31, 35, 39, 42, 90. Find \(Q_1\), \(Q_3\), the IQR and any outliers.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The sheet says 10 observations but the list has \(n=12\). Use 12.</p>
+<p>\(Q_1\): \(np=12(0.25)=3\), a whole number, so average the 3rd and 4th values: \(\dfrac{18+20}{2}=19\).</p>
+<p>\(Q_3\): \(np=12(0.75)=9\), so average the 9th and 10th values: \(\dfrac{35+39}{2}=37\).</p>
+<p>\(IQR=37-19=18\), and \(1.5\times IQR=27\).</p>
+<p>Lower fence \(=19-27=-8\). Upper fence \(=37+27=64\).</p>
+<p class="ans">Q1 = 19, Q3 = 37, IQR = 18. The value 90 is above 64, so 90 is the only outlier.</p>
+<p>The same answer comes from the other common method: split into lower half (first 6 values) and upper half (last 6 values) and take the median of each.</p>
+</details></article>
+
+<h3 class="topic">Percentile rank</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Your percentile rank says what percent of the group scored at or below you. Being at the 72nd percentile means 72 percent of the class did no better than you.</p>
+\[\text{percentile rank}=\frac{\text{number of values}\le x}{n}\times 100\]</div>
+
+<article class="q"><span class="src">Tut 1 · Q5</span>
+<p class="qt">25 students. Sarah scored 82 and 18 students scored 82 or less. Find her percentile rank.</p>
+<details class="sol" open><summary>Solution</summary>
+\[\frac{18}{25}\times 100=72\]
+<p class="ans">Sarah is at the 72nd percentile.</p>
+</details></article>
+
+<h3 class="topic">Correlation coefficient</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Correlation \(r\) measures whether two things move together in a straight-line way. It always lies between −1 and 1.</p>
+<ul>
+<li>\(r\) near 1: when one is above its average the other usually is too.</li>
+<li>\(r\) near −1: when one is high the other is low.</li>
+<li>\(r\) near 0: no straight-line link.</li>
+</ul>
+\[r=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}},\quad S_{xy}=\sum (x_i-\bar x)(y_i-\bar y),\ S_{xx}=\sum (x_i-\bar x)^2,\ S_{yy}=\sum (y_i-\bar y)^2\]
+<p>Two facts examiners love: correlation has no units, and correlation does not prove that one thing causes the other.</p></div>
+
+<article class="q"><span class="src">Tut 1 · Q6</span>
+<p class="qt">IQ of 10 mothers and their eldest daughters. (a) Compute the sample correlation coefficient. (b) What can you conclude?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Means: \(\bar x=\dfrac{1112}{10}=111.2\) (mothers), \(\bar y=\dfrac{1073}{10}=107.3\) (daughters).</p>
+<div class="tw"><table>
+<tr><th>\(x\)</th><th>\(y\)</th><th>\(x-\bar x\)</th><th>\(y-\bar y\)</th><th>product</th></tr>
+<tr><td>135</td><td>121</td><td>23.8</td><td>13.7</td><td>326.06</td></tr>
+<tr><td>127</td><td>131</td><td>15.8</td><td>23.7</td><td>374.46</td></tr>
+<tr><td>124</td><td>112</td><td>12.8</td><td>4.7</td><td>60.16</td></tr>
+<tr><td>120</td><td>115</td><td>8.8</td><td>7.7</td><td>67.76</td></tr>
+<tr><td>115</td><td>99</td><td>3.8</td><td>−8.3</td><td>−31.54</td></tr>
+<tr><td>112</td><td>118</td><td>0.8</td><td>10.7</td><td>8.56</td></tr>
+<tr><td>104</td><td>106</td><td>−7.2</td><td>−1.3</td><td>9.36</td></tr>
+<tr><td>96</td><td>89</td><td>−15.2</td><td>−18.3</td><td>278.16</td></tr>
+<tr><td>94</td><td>92</td><td>−17.2</td><td>−15.3</td><td>263.16</td></tr>
+<tr><td>85</td><td>90</td><td>−26.2</td><td>−17.3</td><td>453.26</td></tr>
+<tr><th colspan="4">\(S_{xy}\)</th><th>1809.4</th></tr>
+</table></div>
+<p>Squaring and adding the deviation columns gives \(S_{xx}=2337.6\) and \(S_{yy}=1884.1\).</p>
+\[r=\frac{1809.4}{\sqrt{2337.6\times 1884.1}}=\frac{1809.4}{2098.6}=0.862\]
+<p class="ans">(a) r ≈ 0.86</p>
+<p class="ans">(b) Strong positive linear relationship: mothers with higher IQ tend to have daughters with higher IQ.</p>
+<p>It is a tendency, not a rule (row 5 goes the other way), and it does not tell us why they are related.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 1 · Q7</span>
+<p class="qt">Explain why the pairs (121, 360), (242, 362), (363, 364) have the same r as (1, 0), (2, 2), (3, 4), and the same as (1, 0), (2, 1), (3, 2).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Correlation does not change when you add a constant to all x (or all y), or multiply them by a positive constant. Adding a constant shifts the mean by the same amount, so deviations stay the same. Multiplying by \(a\gt 0\) multiplies the top of the formula by \(a\) and the bottom by \(a\) too, and they cancel.</p>
+<p>Start from the third set, \((1,0),(2,1),(3,2)\).</p>
+<ul>
+<li>Multiply each y by 2: you get \((1,0),(2,2),(3,4)\), the second set.</li>
+<li>Now multiply each x by 121 and add 360 to each y: you get \((121,360),(242,362),(363,364)\), the first set.</li>
+</ul>
+<p class="ans">All three sets are the same data with a change of units, so r is identical. In fact the points lie exactly on a rising line, so r = 1 for all three.</p>
+<p>Everyday version: the link between height and weight is the same whether you measure in cm and kg or in inches and pounds.</p>
+</details></article>
+
+<h3 class="topic">Empirical probability</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Theoretical probability is what should happen on paper. Empirical probability is what actually happened: times the event occurred divided by number of trials. The <b>law of large numbers</b> says that with more and more trials the empirical value settles down close to the theoretical one.</p></div>
+
+<article class="q"><span class="src">Tut 1 · Q8</span>
+<p class="qt">Toss a coin 100 times, repeat for 10 sets, track cumulative P(Head). (i) Theoretical probability? (ii) What happens to the empirical value as tosses grow? (iii) Relationship between the two?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(i) A fair coin has two equally likely sides, so \(P(\text{Head})=\tfrac12=0.5\).</p>
+<p>(ii) After 100 tosses the value can easily be 0.44 or 0.57. As the total climbs to 1000 the swings get smaller and the value hugs 0.5, for example 0.47, 0.515, 0.503, 0.498.</p>
+<p>(iii) As the number of trials becomes very large the empirical probability converges to the theoretical probability. This is the law of large numbers. It does not promise exactly 500 heads in 1000 tosses, only that the fraction gets close to 0.5.</p>
+<p>A sample table you can produce with code instead of 1000 real tosses:</p>
+<pre>import numpy as np
+rng = np.random.default_rng(1)
+tot_h = 0
+for s in range(1, 11):
+    h = rng.integers(0, 2, 100).sum()   # heads in this set of 100
+    tot_h += h
+    print(s, h, 100*s, tot_h, round(tot_h/(100*s), 4))</pre>
+</details></article>
+
+<h3 class="topic">Programming exercises</h3>
+<article class="q"><span class="src">Tut 1 · Programming 1 to 6</span>
+<p class="qt">Employee performance data: mean, median, sample variance, histogram, pie chart, quartiles, outlier filter, box plot.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The file and column names below are guesses. Change them to match the dataset shared in the lecture.</p>
+<pre>import pandas as pd, matplotlib.pyplot as plt
+df = pd.read_csv("employee_scores.csv")
+s = df["Performance Score"]
+
+# 1. mean, median, sample variance (pandas uses n-1 by default)
+print(s.mean(), s.median(), s.var())
+
+# 2. histogram
+s.plot.hist(bins=10, edgecolor="black"); plt.xlabel("Performance Score"); plt.show()
+
+# 3. pie chart of departments
+df["Department"].value_counts().plot.pie(autopct="%1.1f%%"); plt.ylabel(""); plt.show()
+
+# 4. quartiles and IQR
+q1, q3 = s.quantile(0.25), s.quantile(0.75)
+iqr = q3 - q1
+
+# 5. outlier bounds and filtering
+lo, hi = q1 - 1.5*iqr, q3 + 1.5*iqr
+outliers = df[(s &lt; lo) | (s &gt; hi)]
+clean    = df[(s &gt;= lo) &amp; (s &lt;= hi)]
+
+# 6. box plot (outliers show as separate dots)
+plt.boxplot(s); plt.ylabel("Performance Score"); plt.show()</pre>
+<p class="tip">With numpy, <code>np.var(x)</code> divides by n. Write <code>np.var(x, ddof=1)</code> to get the sample variance.</p>
+</details></article>
+</section>
+
+<section class="view" id="probability">
+<h2>Probability</h2>
+<p class="lede">Tutorials 2 and 3, Practice set Q1 to Q15. Counting chances, updating them with new information, and averaging over outcomes.</p>
+<div class="bar"><button class="toggle" type="button">Hide solutions</button></div>
+
+<h3 class="topic">Sample space and events</h3>
+<div class="concept"><h4>Idea</h4>
+<p>The <b>sample space</b> is the full list of things that can happen. An <b>event</b> is any group of outcomes you care about. When all outcomes are equally likely,</p>
+\[P(E)=\frac{\text{outcomes in }E}{\text{total outcomes}}\]
+<p>Two events are <b>disjoint</b> (mutually exclusive) if they can never happen together. Test: can I find one outcome that is in both? If yes, not disjoint.</p></div>
+
+<article class="q"><span class="src">Tut 2 · Q1</span>
+<p class="qt">A coin is flipped three times. (a) Sample space? (b) Event that tails occur more often than heads?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) Each flip has 2 results, so \(2^3=8\) outcomes:</p>
+<p>\(S=\{HHH,\ HHT,\ HTH,\ THH,\ HTT,\ THT,\ TTH,\ TTT\}\)</p>
+<p>(b) More tails than heads means 2 or 3 tails:</p>
+<p class="ans">E = {HTT, THT, TTH, TTT}</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q2</span>
+<p class="qt">Are E and F disjoint? (a) die even, die odd (b) die is 3, die even (c) born in US, US citizen (d) man over 30, married over 30 years (e) car made in US, car made abroad.</p>
+<details class="sol" open><summary>Solution</summary>
+<ol class="parts">
+<li><b>Disjoint.</b> No number is both even and odd.</li>
+<li><b>Disjoint.</b> 3 is not even.</li>
+<li><b>Not disjoint.</b> Most people born in the US are also citizens, so both can be true.</li>
+<li><b>Not disjoint.</b> A 60 year old man married for 35 years is in both.</li>
+<li><b>Disjoint.</b> A car is made in one place or the other.</li>
+</ol>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q5</span>
+<p class="qt">One card from 52. Probability it is (a) an ace (b) not an ace (c) a spade (d) the ace of spades.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) 4 aces: \(\frac{4}{52}=\frac{1}{13}\). (b) Complement: \(1-\frac1{13}=\frac{12}{13}\). (c) 13 spades: \(\frac{13}{52}=\frac14\). (d) One such card: \(\frac1{52}\).</p>
+<p class="ans">1/13, 12/13, 1/4, 1/52</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q6</span>
+<p class="qt">5 girls and 4 boys line up at random. (a) P(second position is a boy) (b) P(Charles is second).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Every one of the 9 people is equally likely to land in position two. Being second is no different from being first.</p>
+<p>(a) 4 of the 9 are boys: \(\frac49\). (b) Charles is 1 of 9: \(\frac19\).</p>
+<p class="ans">(a) 4/9 (b) 1/9</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q3</span>
+<p class="qt">Two people are chosen from 4 women and 6 men. (a) P(both women) (b) P(one woman and one man).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Count pairs. Total pairs \(=\binom{10}{2}=45\).</p>
+<p>(a) Pairs of women \(=\binom42=6\), so \(\frac{6}{45}=\frac{2}{15}\).</p>
+<p>(b) Pick one woman and one man: \(4\times 6=24\) pairs, so \(\frac{24}{45}=\frac{8}{15}\).</p>
+<p class="ans">(a) 2/15 ≈ 0.133 (b) 8/15 ≈ 0.533</p>
+<p>Check by another route: \(P(\text{both women})=\frac{4}{10}\cdot\frac{3}{9}=\frac{12}{90}=\frac{2}{15}\).</p>
+</details></article>
+
+<h3 class="topic">Addition rule: "at least one" and "neither"</h3>
+<div class="concept"><h4>Idea</h4>
+<p>If you add P(A) and P(B), the people who are in both get counted twice, so subtract them once.</p>
+\[P(A\cup B)=P(A)+P(B)-P(A\cap B),\qquad P(\text{neither})=1-P(A\cup B)\]
+<p>Spot it by the words "at least one", "either ... or", "neither".</p></div>
+
+<article class="q"><span class="src">Tut 2 · Q3</span><span class="src">Practice · Q2</span>
+<p class="qt">22% carry American Express, 58% carry VISA, 14% carry both. (a) P(at least one card) (b) Proportion with neither.</p>
+<details class="sol" open><summary>Solution</summary>
+\[P(A\cup V)=0.22+0.58-0.14=0.66,\qquad P(\text{neither})=1-0.66=0.34\]
+<p class="ans">(a) 0.66 (b) 0.34</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q4</span>
+<p class="qt">Weld defects: P(A) = 0.064, P(B) = 0.043, P(both) = 0.025. Find the proportion with (a) either defect (b) neither.</p>
+<details class="sol" open><summary>Solution</summary>
+\[P(A\cup B)=0.064+0.043-0.025=0.082,\qquad 1-0.082=0.918\]
+<p class="ans">(a) 0.082 (b) 0.918</p>
+</details></article>
+
+<h3 class="topic">Conditional probability</h3>
+<div class="concept"><h4>Idea</h4>
+<p>"Given B" means you already know B happened. So throw away every outcome where B is false. B becomes your new, smaller world, and you ask how much of that world also has A.</p>
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]
+<p>With equally likely outcomes: count the outcomes in B, then count how many of those are also in A.</p></div>
+
+<article class="q"><span class="src">Tut 2 · Q7</span><span class="src">Practice · Q1</span>
+<p class="qt">A coin is flipped twice. Find P(both heads) given (a) the first flip is heads (b) at least one flip is heads.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) New world: \(\{HH, HT\}\). One of the two is HH: \(\frac12\).</p>
+<p>(b) New world: \(\{HH, HT, TH\}\). One of the three is HH: \(\frac13\).</p>
+<p class="ans">(a) 1/2 (b) 1/3</p>
+<p class="tip">The two answers differ. "First is heads" and "at least one is heads" are different pieces of information. This is a classic trap.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q8</span>
+<p class="qt">Two cards are drawn from 52. Find P(both aces | they are of different suits).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Two aces always have different suits, so "both aces and different suits" is just "both aces".</p>
+\[P(\text{both aces})=\frac{4}{52}\cdot\frac{3}{51}=\frac{1}{221}\]
+<p>Different suits: the first card is anything, the second must be one of the 39 cards of other suits out of 51 left: \(\frac{39}{51}\).</p>
+\[P=\frac{1/221}{39/51}=\frac{51}{221\times 39}=\frac{1}{169}\]
+<p class="ans">1/169 ≈ 0.0059</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q9</span>
+<p class="qt">Two fair dice. (a) P(at least one 6) (b) P(at least one 6 | sum is 9) (c) P(at least one 6 | sum is 10).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) Easier through the complement. \(P(\text{no 6})=\frac56\cdot\frac56=\frac{25}{36}\), so \(P(\text{at least one 6})=\frac{11}{36}\).</p>
+<p>(b) Sum 9: \((3,6),(4,5),(5,4),(6,3)\). Two of the four contain a 6: \(\frac24=\frac12\).</p>
+<p>(c) Sum 10: \((4,6),(5,5),(6,4)\). Two of the three contain a 6: \(\frac23\).</p>
+<p class="ans">(a) 11/36 (b) 1/2 (c) 2/3</p>
+</details></article>
+
+<h3 class="topic">Independence</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Two events are independent if knowing one happened tells you nothing about the other. A coin does not remember its last flip.</p>
+\[A,\ B\text{ independent}\iff P(A\cap B)=P(A)\,P(B)\]
+<p>To test independence: compute the three numbers \(P(A)\), \(P(B)\), \(P(A\cap B)\) and see if the product matches. For independent events, "and" means multiply.</p>
+<p class="tip">Independent is not the same as disjoint. Disjoint events with non-zero probability are strongly dependent: if one happens the other cannot.</p></div>
+
+<article class="q"><span class="src">Tut 2 · Q10</span>
+<p class="qt">One card from 52. A = ace, B = spade. Show A and B are independent.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>\(P(A)=\frac{4}{52}=\frac1{13}\), \(P(B)=\frac{13}{52}=\frac14\). \(A\cap B\) is the ace of spades, so \(P(A\cap B)=\frac{1}{52}\).</p>
+\[P(A)P(B)=\frac1{13}\cdot\frac14=\frac1{52}=P(A\cap B)\]
+<p class="ans">The product rule holds, so A and B are independent.</p>
+<p>In words: knowing the card is a spade leaves the chance of an ace at 1 in 13.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q13</span><span class="src">Practice · Q4</span>
+<p class="qt">Two dice. A = first die is 3, B = sum is 8, C = sum is 7. (a) Are A and B independent? (b) Are A and C independent?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>\(P(A)=\frac16\). Sum 8 has 5 outcomes \((2,6),(3,5),(4,4),(5,3),(6,2)\): \(P(B)=\frac5{36}\). Sum 7 has 6 outcomes: \(P(C)=\frac6{36}=\frac16\).</p>
+<p>(a) \(A\cap B=\{(3,5)\}\), so \(P(A\cap B)=\frac1{36}\). But \(P(A)P(B)=\frac16\cdot\frac5{36}=\frac5{216}\). Not equal.</p>
+<p>(b) \(A\cap C=\{(3,4)\}\), so \(P(A\cap C)=\frac1{36}\), and \(P(A)P(C)=\frac16\cdot\frac16=\frac1{36}\). Equal.</p>
+<p class="ans">(a) Not independent (b) Independent</p>
+<p>Why: a sum of 7 is possible whatever the first die shows, so the first die gives no hint. A sum of 8 is impossible if the first die is 1, so the first die does carry information.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q11</span>
+<p class="qt">Chip from machine A is defective with probability 0.10, from B with 0.05, independently. Find P of (a) both defective (b) both good (c) exactly one defective. Given exactly one is defective, find P it came from (d) A (e) B.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(0.10\times 0.05=0.005\)</p>
+<p>(b) \(0.90\times 0.95=0.855\)</p>
+<p>(c) Either A bad and B good, or A good and B bad: \(0.10(0.95)+0.90(0.05)=0.095+0.045=0.14\)</p>
+<p>(d) \(\dfrac{0.095}{0.14}=\dfrac{19}{28}=0.679\)</p>
+<p>(e) \(\dfrac{0.045}{0.14}=\dfrac{9}{28}=0.321\)</p>
+<p class="ans">0.005, 0.855, 0.14, 0.679, 0.321</p>
+<p>Check: (a) + (b) + (c) = 1, and (d) + (e) = 1.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q12</span><span class="src">Practice · Q5</span>
+<p class="qt">A couple plans three children, each equally likely a boy or a girl, independently. Find P of (a) all girls (b) at least one girl.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(\left(\frac12\right)^3=\frac18\)</p>
+<p>(b) "At least one" is easiest as 1 minus "none". \(P(\text{no girls})=P(\text{all boys})=\frac18\), so the answer is \(1-\frac18=\frac78\).</p>
+<p class="ans">(a) 1/8 (b) 7/8</p>
+</details></article>
+
+<h3 class="topic">Total probability and Bayes' theorem</h3>
+<div class="concept"><h4>Idea</h4>
+<p>These questions have two stages. First something hidden is decided (which coin, sick or healthy, which type of driver). Then you observe a result (heads, positive test, accident).</p>
+<p><b>Total probability</b> answers "how likely is the result overall?" Add up every route that leads to it.</p>
+<p><b>Bayes</b> runs the film backwards: "I saw the result, which hidden cause was it?" It is the share of one route among all routes that give that result.</p>
+\[P(\text{cause}\mid\text{result})=\frac{P(\text{result}\mid\text{cause})\,P(\text{cause})}{\text{sum of }P(\text{result}\mid\text{each cause})\,P(\text{each cause})}\]
+<p><b>Method that never fails</b>: draw a tree. Multiply along each branch. Add the branches that end in the observed result (that is the bottom). The branch you are asked about goes on top.</p></div>
+
+<article class="q"><span class="src">Tut 3 · Q1</span>
+<p class="qt">Two coins: one lands heads with probability 0.5, the other with 0.6. One is picked at random and flipped. (a) P(heads) (b) P(it was the fair coin | tails).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Each coin is picked with probability 0.5.</p>
+<p>(a) \(P(H)=0.5(0.5)+0.5(0.6)=0.25+0.30=0.55\)</p>
+<p>(b) Tails routes: fair then tails \(=0.5(0.5)=0.25\); biased then tails \(=0.5(0.4)=0.20\).</p>
+\[P(\text{fair}\mid T)=\frac{0.25}{0.25+0.20}=\frac{0.25}{0.45}=\frac59\]
+<p class="ans">(a) 0.55 (b) 5/9 ≈ 0.556</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q2</span><span class="src">Practice · Q6</span>
+<p class="qt">A blood test detects the disease 99% of the time when present, and gives a false positive for 2% of healthy people. 0.5% of the population has the disease. Find P(disease | positive).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Routes to a positive test:</p>
+<ul>
+<li>Sick and positive: \(0.005\times 0.99=0.00495\)</li>
+<li>Healthy and positive: \(0.995\times 0.02=0.0199\)</li>
+</ul>
+\[P(D\mid +)=\frac{0.00495}{0.00495+0.0199}=\frac{0.00495}{0.02485}=0.199\]
+<p class="ans">About 0.199, roughly 20%</p>
+<p>Why so low for a 99% test? Picture 100,000 people. 500 are sick and 495 of them test positive. 99,500 are healthy and 2% of them, 1,990 people, also test positive. So among 2,485 positives only 495 are really sick. The disease is rare, so false alarms outnumber true cases.</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q7</span>
+<p class="qt">A test is 97% accurate for both sick and healthy people. 2% of the population has the disease. Find P(disease | positive).</p>
+<details class="sol" open><summary>Solution</summary>
+<ul>
+<li>Sick and positive: \(0.02\times 0.97=0.0194\)</li>
+<li>Healthy and positive: \(0.98\times 0.03=0.0294\)</li>
+</ul>
+\[P(D\mid +)=\frac{0.0194}{0.0194+0.0294}=\frac{0.0194}{0.0488}=0.398\]
+<p class="ans">About 0.398</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q3</span>
+<p class="qt">Urn 1 has 4 red and 3 blue. Urn 2 has 2 red and 2 blue. A ball moves from urn 1 to urn 2, then a ball is drawn from urn 2. (a) P(red from urn 2) (b) P(moved ball was red | blue drawn from urn 2).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Stage one: moved ball is red with probability \(\frac47\), blue with \(\frac37\).</p>
+<p>If red moved, urn 2 has 3 red and 2 blue. If blue moved, urn 2 has 2 red and 3 blue.</p>
+<p>(a) \(P(R_2)=\frac47\cdot\frac35+\frac37\cdot\frac25=\frac{12}{35}+\frac{6}{35}=\frac{18}{35}\)</p>
+<p>(b) \(P(B_2)=1-\frac{18}{35}=\frac{17}{35}\). Route "red moved, then blue drawn" \(=\frac47\cdot\frac25=\frac{8}{35}\).</p>
+\[P(R_1\mid B_2)=\frac{8/35}{17/35}=\frac{8}{17}\]
+<p class="ans">(a) 18/35 ≈ 0.514 (b) 8/17 ≈ 0.471</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q4</span>
+<p class="qt">Accident-prone people (20% of new policyholders) have an accident in a year with probability 0.1, others with 0.05. (a) P(accident in first year) (b) P(accident-prone | accident).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(0.2(0.1)+0.8(0.05)=0.02+0.04=0.06\)</p>
+<p>(b) \(\dfrac{0.02}{0.06}=\dfrac13\)</p>
+<p class="ans">(a) 0.06 (b) 1/3</p>
+<p>The belief that the person is accident-prone rises from 20% to 33% after seeing an accident. That is what Bayes does: it updates a belief with evidence.</p>
+</details></article>
+
+<h3 class="topic">Random variables and their distributions</h3>
+<div class="concept"><h4>Idea</h4>
+<p>A <b>random variable</b> is just a number that depends on chance, such as the sum of two dice. Its <b>probability distribution</b> is a table: each possible value with its probability. The probabilities must add to 1.</p>
+<p>To build the table: list the outcomes, work out the value of X for each, and count how many outcomes give each value.</p></div>
+
+<article class="q"><span class="src">Practice · Q8</span><span class="src">Tut 3 · Q6c</span>
+<p class="qt">Two dice are rolled and X is their sum. Possible values and distribution?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>36 equally likely outcomes. The number of ways to get each sum climbs to 7 and then falls.</p>
+<div class="tw"><table>
+<tr><th>\(x\)</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+<tr><th>\(P(X=x)\)</th><td>1/36</td><td>2/36</td><td>3/36</td><td>4/36</td><td>5/36</td><td>6/36</td><td>5/36</td><td>4/36</td><td>3/36</td><td>2/36</td><td>1/36</td></tr>
+</table></div>
+<p class="ans">In one line: \(P(X=x)=\dfrac{6-|x-7|}{36}\) for x = 2, ..., 12</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q6</span><span class="src">Practice · Q9</span>
+<p class="qt">A die is rolled twice. Give the possible values and probabilities of (a) the maximum (b) the minimum (c) the sum (d) first roll minus second roll.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) <b>Maximum</b>, values 1 to 6. "Max is at most k" means both rolls are at most k: \(k^2\) outcomes. So "max equals k" has \(k^2-(k-1)^2=2k-1\) outcomes.</p>
+<div class="tw"><table>
+<tr><th>\(k\)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>\(P(\max=k)\)</th><td>1/36</td><td>3/36</td><td>5/36</td><td>7/36</td><td>9/36</td><td>11/36</td></tr>
+</table></div>
+<p>(b) <b>Minimum</b>, values 1 to 6. It is the mirror image: \(P(\min=k)=\dfrac{13-2k}{36}\).</p>
+<div class="tw"><table>
+<tr><th>\(k\)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>\(P(\min=k)\)</th><td>11/36</td><td>9/36</td><td>7/36</td><td>5/36</td><td>3/36</td><td>1/36</td></tr>
+</table></div>
+<p>(c) <b>Sum</b>, values 2 to 12: the table in the previous question.</p>
+<p>(d) <b>Difference</b>, values −5 to 5: \(P(D=d)=\dfrac{6-|d|}{36}\).</p>
+<div class="tw"><table>
+<tr><th>\(d\)</th><td>−5</td><td>−4</td><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>\(P\)</th><td>1/36</td><td>2/36</td><td>3/36</td><td>4/36</td><td>5/36</td><td>6/36</td><td>5/36</td><td>4/36</td><td>3/36</td><td>2/36</td><td>1/36</td></tr>
+</table></div>
+<p>Practice Q9 asks for the smaller of the two dice, which is table (b).</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q5</span>
+<p class="qt">Two fair dice, X is the product. Compute P(X = i) for i = 1, ..., 36.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Count the ordered pairs \((a,b)\) with \(a\times b=i\). For example \(6=1\cdot6=6\cdot1=2\cdot3=3\cdot2\), four pairs.</p>
+<div class="tw"><table>
+<tr><th>\(i\)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><th>\(P\)</th><td>1/36</td><td>2/36</td><td>2/36</td><td>3/36</td><td>2/36</td><td>4/36</td><td>2/36</td><td>1/36</td><td>2/36</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>\(i\)</th><td>12</td><td>15</td><td>16</td><td>18</td><td>20</td><td>24</td><td>25</td><td>30</td><td>36</td></tr>
+<tr><th>\(P\)</th><td>4/36</td><td>2/36</td><td>1/36</td><td>2/36</td><td>2/36</td><td>2/36</td><td>1/36</td><td>2/36</td><td>1/36</td></tr>
+</table></div>
+<p class="ans">Every other i from 1 to 36 (7, 11, 13, 14, 17, 19, 21, 22, 23, 26 to 29, 31 to 35) has probability 0.</p>
+<p>Check: the counts add to 36.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q7</span><span class="src">Tut 3 · Q11a</span><span class="src">Practice · Q16a</span>
+<p class="qt">Three fair coins are flipped. Find the probability of i heads, for i = 0, 1, 2, 3.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>8 equally likely outcomes. Count those with each number of heads: 0 heads (TTT) 1 way, 1 head 3 ways, 2 heads 3 ways, 3 heads 1 way.</p>
+<div class="tw"><table>
+<tr><th>\(i\)</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th>\(P(X=i)\)</th><td>1/8</td><td>3/8</td><td>3/8</td><td>1/8</td></tr>
+</table></div>
+<p>This is a binomial with \(n=3\), \(p=\frac12\): \(P(X=i)=\binom3i\left(\frac12\right)^3\).</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q10</span>
+<p class="qt">X takes values 1, 2, 3, 4, 5. Given P(X &lt; 3) = 0.4 and P(X &gt; 3) = 0.5, find (a) P(X = 3) (b) P(X &lt; 4).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Everything must add to 1: below 3, exactly 3, above 3.</p>
+<p>(a) \(P(X=3)=1-0.4-0.5=0.1\)</p>
+<p>(b) \(P(X\lt 4)=P(X\lt 3)+P(X=3)=0.4+0.1=0.5\). Or \(1-P(X\gt 3)=0.5\).</p>
+<p class="ans">(a) 0.1 (b) 0.5</p>
+</details></article>
+
+<h3 class="topic">Expected value and variance</h3>
+<div class="concept"><h4>Idea</h4>
+<p><b>Expected value</b> \(E[X]\) is the long-run average if you repeated the experiment forever. Multiply each value by its probability and add.</p>
+<p><b>Variance</b> measures how far X typically lands from that average. The shortcut is "mean of the squares minus square of the mean".</p>
+\[E[X]=\sum x\,p(x),\qquad E[X^2]=\sum x^2p(x),\qquad \mathrm{Var}(X)=E[X^2]-(E[X])^2,\qquad SD=\sqrt{\mathrm{Var}}\]
+</div>
+
+<article class="q"><span class="src">Tut 3 · Q8</span>
+<p class="qt">A fair die is rolled and X is the face showing. Find E[X] and Var(X).</p>
+<details class="sol" open><summary>Solution</summary>
+\[E[X]=\frac{1+2+3+4+5+6}{6}=\frac{21}{6}=3.5\]
+\[E[X^2]=\frac{1+4+9+16+25+36}{6}=\frac{91}{6}\]
+\[\mathrm{Var}(X)=\frac{91}{6}-3.5^2=15.167-12.25=\frac{35}{12}=2.917\]
+<p class="ans">E[X] = 3.5, Var(X) = 35/12 ≈ 2.92</p>
+<p>You can never roll 3.5. The expected value is an average, not a likely outcome.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q9</span><span class="src">Practice · Q11</span>
+<p class="qt">X takes values 1, 2, 3 with p(1) = 0.3 and p(2) = 0.5. Find E[X] and Var(X).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>First the missing probability: \(p(3)=1-0.3-0.5=0.2\).</p>
+\[E[X]=1(0.3)+2(0.5)+3(0.2)=1.9\]
+\[E[X^2]=1(0.3)+4(0.5)+9(0.2)=4.1\]
+\[\mathrm{Var}(X)=4.1-1.9^2=4.1-3.61=0.49\]
+<p class="ans">E[X] = 1.9, Var(X) = 0.49 (so SD = 0.7)</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q10</span>
+<p class="qt">A pair of dice is rolled. Find the expected value of (a) the smaller (b) the larger of the two faces.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Use the min and max tables from above.</p>
+\[E[\min]=\frac{1(11)+2(9)+3(7)+4(5)+5(3)+6(1)}{36}=\frac{91}{36}=2.53\]
+\[E[\max]=\frac{1(1)+2(3)+3(5)+4(7)+5(9)+6(11)}{36}=\frac{161}{36}=4.47\]
+<p class="ans">(a) 91/36 ≈ 2.53 (b) 161/36 ≈ 4.47</p>
+<p>Check: smaller + larger = sum of both dice, and \(2.53+4.47=7=3.5+3.5\).</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q11</span>
+<p class="qt">Three fair coins, X is the number of heads. Find (a) the distribution (b) E[X] (c) Var(X).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(P(0)=\frac18,\ P(1)=\frac38,\ P(2)=\frac38,\ P(3)=\frac18\).</p>
+<p>(b) \(E[X]=0\cdot\frac18+1\cdot\frac38+2\cdot\frac38+3\cdot\frac18=\frac{12}{8}=1.5\)</p>
+<p>(c) \(E[X^2]=0+\frac38+4\cdot\frac38+9\cdot\frac18=\frac{24}{8}=3\), so \(\mathrm{Var}(X)=3-1.5^2=0.75\)</p>
+<p class="ans">E[X] = 1.5, Var(X) = 0.75</p>
+<p>Shortcut once you know the binomial: \(np=3(0.5)=1.5\), \(np(1-p)=3(0.5)(0.5)=0.75\).</p>
+</details></article>
+
+<h3 class="topic">Rules for E and Var</h3>
+<div class="concept"><h4>Idea</h4>
+<p>You rarely need the whole distribution. These rules do the work:</p>
+\[E[aX+b]=aE[X]+b\qquad E[X+Y]=E[X]+E[Y]\ \text{(always true)}\]
+\[\mathrm{Var}(aX+b)=a^2\,\mathrm{Var}(X)\qquad \mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)\ \text{(only if independent)}\]
+<p>Why: adding a constant slides everything along, so the spread does not change. Multiplying by \(a\) stretches distances by \(a\), and variance is distance squared, hence \(a^2\). For standard deviation the factor is \(|a|\).</p>
+<p>Handy rearrangement: \(E[X^2]=\mathrm{Var}(X)+(E[X])^2\).</p></div>
+
+<article class="q"><span class="src">Practice · Q13</span>
+<p class="qt">E[X] = 5 and E[Y] = 12. Find E[3X + 4Y] and E[2 + 5Y + X].</p>
+<details class="sol" open><summary>Solution</summary>
+\[E[3X+4Y]=3(5)+4(12)=63\qquad E[2+5Y+X]=2+5(12)+5=67\]
+<p class="ans">63 and 67</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q7</span>
+<p class="qt">E[X] = 1 and Var(X) = 5. Find (a) E[(2 + X)²] (b) Var(4 + 3X).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) Expand: \(E[(2+X)^2]=E[4+4X+X^2]=4+4E[X]+E[X^2]\). And \(E[X^2]=\mathrm{Var}(X)+(E[X])^2=5+1=6\).</p>
+\[4+4(1)+6=14\]
+<p>(b) \(\mathrm{Var}(4+3X)=3^2\,\mathrm{Var}(X)=9(5)=45\). The +4 does nothing.</p>
+<p class="ans">(a) 14 (b) 45</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q15</span>
+<p class="qt">(a) If Var(2X + 3) = 16, what is SD(X)? (b) If Var(X) = 4, what is SD(3X)?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(\mathrm{Var}(2X+3)=4\,\mathrm{Var}(X)=16\Rightarrow \mathrm{Var}(X)=4\Rightarrow SD(X)=2\)</p>
+<p>(b) \(\mathrm{Var}(3X)=9(4)=36\Rightarrow SD(3X)=6\). Or directly \(3\times SD(X)=3\times 2\).</p>
+<p class="ans">(a) 2 (b) 6</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q14</span>
+<p class="qt">Find the variance of the sum when a pair of fair dice is rolled.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The two dice are independent, so variances add. One die has variance \(\frac{35}{12}\) (found above).</p>
+\[\mathrm{Var}(X_1+X_2)=\frac{35}{12}+\frac{35}{12}=\frac{35}{6}=5.83\]
+<p class="ans">35/6 ≈ 5.83</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q12</span>
+<p class="qt">Two people are chosen from 10 men and 20 women. X = number of men, Y = number of women. Find E[X], E[Y], E[X + Y].</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Easy way: each of the two chosen people is a man with probability \(\frac{10}{30}=\frac13\). Expectations add even when the picks are not independent.</p>
+\[E[X]=\frac13+\frac13=\frac23,\qquad E[Y]=\frac23+\frac23=\frac43\]
+<p>And \(X+Y\) is always 2, so \(E[X+Y]=2\), which agrees with \(\frac23+\frac43\).</p>
+<p class="ans">E[X] = 2/3, E[Y] = 4/3, E[X + Y] = 2</p>
+<p>Long way to check: \(P(X=1)=\frac{10\cdot 20}{\binom{30}{2}}=\frac{200}{435}\), \(P(X=2)=\frac{45}{435}\), so \(E[X]=\frac{200+90}{435}=\frac23\).</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q6</span>
+<p class="qt">Two coins: the first lands heads with probability 0.6, the second with 0.7, independently. X = total heads. Find (a) P(X = 1) (b) E[X].</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) Exactly one head: first H and second T, or first T and second H.</p>
+\[0.6(0.3)+0.4(0.7)=0.18+0.28=0.46\]
+<p>(b) Each coin contributes its own chance of heads: \(E[X]=0.6+0.7=1.3\).</p>
+<p class="ans">(a) 0.46 (b) 1.3</p>
+<p class="tip">This is not a binomial, because the two coins have different p. Do it from first principles.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q15</span>
+<p class="qt">E[X] = μ and SD(X) = σ. Let Y = (X − μ)/σ. Show that E[Y] = 0 and Var(Y) = 1.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Write \(Y=\dfrac1\sigma X-\dfrac\mu\sigma\). This is \(aX+b\) with \(a=\frac1\sigma\), \(b=-\frac\mu\sigma\).</p>
+\[E[Y]=\frac1\sigma E[X]-\frac\mu\sigma=\frac\mu\sigma-\frac\mu\sigma=0\]
+\[\mathrm{Var}(Y)=\frac1{\sigma^2}\mathrm{Var}(X)=\frac{\sigma^2}{\sigma^2}=1\]
+<p class="ans">Standardising always gives mean 0 and variance 1.</p>
+<p>This is exactly the z score. It answers "how many standard deviations above the average is this value?" and it is the key step in every normal distribution question.</p>
+</details></article>
+
+<h3 class="topic">Programming exercises</h3>
+<article class="q"><span class="src">Tut 3 · Programming</span>
+<p class="qt">Simulate 6000 die rolls, and 6000 repeats of 10 coin flips. Frequencies, histogram, mean, variance.</p>
+<details class="sol" open><summary>Solution</summary>
+<pre>import numpy as np, matplotlib.pyplot as plt
+rng = np.random.default_rng(0)
+
+# Die: 6000 rolls
+rolls = rng.integers(1, 7, 6000)
+vals, freq = np.unique(rolls, return_counts=True)
+print(dict(zip(vals, freq)))             # each close to 1000
+plt.bar(vals, freq); plt.xlabel("Face"); plt.ylabel("Frequency"); plt.show()
+print(rolls.mean(), rolls.var())         # close to 3.5 and 2.92
+
+# Coins: 10 flips, repeated 6000 times
+heads = rng.integers(0, 2, (6000, 10)).sum(axis=1)
+vals, freq = np.unique(heads, return_counts=True)
+print(dict(zip(vals, freq)))
+plt.bar(vals, freq); plt.xlabel("Heads in 10 flips"); plt.ylabel("Frequency"); plt.show()
+print(heads.mean(), heads.var())         # close to 5 and 2.5</pre>
+<p>What to expect: the die histogram is flat (uniform). The coin histogram is a bell shape centred at 5, a binomial with \(n=10\), \(p=0.5\), mean \(np=5\), variance \(np(1-p)=2.5\).</p>
+</details></article>
+</section>
+
+<section class="view" id="distributions">
+<h2>Distributions</h2>
+<p class="lede">Tutorials 4 and 5, Practice set Q16 to Q20. Ready-made probability tables for situations that keep coming up.</p>
+<div class="bar"><button class="toggle" type="button">Hide solutions</button></div>
+
+<div class="concept"><h4>Which distribution is it?</h4>
+<ul>
+<li><b>Binomial</b>: a fixed number of tries, each one succeeds or fails with the same chance, and you count the successes. "6 games, each goes to overtime with probability 0.1."</li>
+<li><b>Poisson</b>: counting events in a stretch of time or space when you only know the average rate. "On average 3 accidents a day."</li>
+<li><b>Discrete uniform</b>: a list of whole numbers, all equally likely. "Pick an integer from 1 to 20."</li>
+<li><b>Normal</b>: a measured quantity with a bell shape, described by a mean and standard deviation. "Heights have mean 64.5 and SD 2.4."</li>
+</ul></div>
+
+<h3 class="topic">Binomial distribution</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Do \(n\) independent tries, each succeeding with probability \(p\). X is the number of successes.</p>
+\[P(X=k)=\binom nk p^k(1-p)^{n-k},\qquad E[X]=np,\qquad \mathrm{Var}(X)=np(1-p)\]
+<p>Reading the formula: \(p^k\) is the chance of k successes, \((1-p)^{n-k}\) is the chance the rest fail, and \(\binom nk=\frac{n!}{k!(n-k)!}\) counts in how many orders that can happen.</p>
+<p class="tip">"At least one" is always \(1-P(X=0)\). Careful with wording: "at most 1" is \(P(0)+P(1)\), "more than 6" starts at 7, "fewer than 10" stops at 9.</p></div>
+
+<article class="q"><span class="src">Tut 4 · Q1</span><span class="src">Practice · Q16b</span>
+<p class="qt">X is binomial with n = 8, p = 0.4. Find P(X = 3), P(X = 5), P(X ≤ 5), P(X &gt; 6).</p>
+<details class="sol" open><summary>Solution</summary>
+\[P(X=3)=\binom83(0.4)^3(0.6)^5=56(0.064)(0.07776)=0.2787\]
+\[P(X=5)=\binom85(0.4)^5(0.6)^3=56(0.01024)(0.216)=0.1239\]
+<p>For \(P(X\le5)\) it is quicker to subtract the top end:</p>
+\[P(X=6)=28(0.4)^6(0.6)^2=0.0413,\quad P(X=7)=8(0.4)^7(0.6)=0.0079,\quad P(X=8)=(0.4)^8=0.0007\]
+\[P(X\le 5)=1-(0.0413+0.0079+0.0007)=0.9502\]
+\[P(X\gt 6)=P(7)+P(8)=0.0079+0.0007=0.0085\]
+<p class="ans">P(X = 3) = 0.2787, P(X = 5) = 0.1239, P(X ≤ 5) = 0.9502, P(X &gt; 6) = 0.0085</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q2</span>
+<p class="qt">6 hockey games, each goes to overtime with probability 0.10 independently. Find P of (a) at least 1 overtime (b) at most 1 overtime.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Binomial, \(n=6\), \(p=0.1\).</p>
+<p>(a) \(1-P(X=0)=1-(0.9)^6=1-0.5314=0.4686\)</p>
+<p>(b) \(P(0)+P(1)=(0.9)^6+6(0.1)(0.9)^5=0.5314+0.3543=0.8857\)</p>
+<p class="ans">(a) 0.4686 (b) 0.8857</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q3</span>
+<p class="qt">5 multiple-choice questions with 3 options each. Find P(4 or more correct by pure guessing).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Binomial, \(n=5\), \(p=\frac13\).</p>
+\[P(X=4)=5\left(\tfrac13\right)^4\left(\tfrac23\right)=\frac{10}{243},\qquad P(X=5)=\left(\tfrac13\right)^5=\frac1{243}\]
+<p class="ans">P(X ≥ 4) = 11/243 ≈ 0.045</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q4</span>
+<p class="qt">X is binomial with n = 20, p = 0.6. Find (a) P(X ≤ 14) (b) P(X &lt; 10) (c) P(X ≥ 13) (d) P(X &gt; 10) (e) P(9 ≤ X ≤ 16) (f) P(7 &lt; X &lt; 15).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Too many terms to add by hand, so use a binomial table or a calculator for the cumulative value \(F(k)=P(X\le k)\). The skill being tested is turning each question into \(F\) values. Because X is a whole number, shift strict inequalities by one.</p>
+<div class="tw"><table>
+<tr><th>Part</th><th class="l">Rewrite</th><th>Value</th></tr>
+<tr><td>(a)</td><td class="l">\(F(14)\)</td><td>0.8744</td></tr>
+<tr><td>(b)</td><td class="l">\(P(X\le 9)=F(9)\)</td><td>0.1275</td></tr>
+<tr><td>(c)</td><td class="l">\(1-F(12)\)</td><td>0.4159</td></tr>
+<tr><td>(d)</td><td class="l">\(1-F(10)\)</td><td>0.7553</td></tr>
+<tr><td>(e)</td><td class="l">\(F(16)-F(8)\)</td><td>0.9275</td></tr>
+<tr><td>(f)</td><td class="l">\(P(8\le X\le 14)=F(14)-F(7)\)</td><td>0.8534</td></tr>
+</table></div>
+<p class="tip">If your table only goes up to p = 0.5, count failures instead. Y = 20 − X is binomial with p = 0.4, and for example P(X ≤ 14) = P(Y ≥ 6).</p>
+<p>In Python: <code>from scipy.stats import binom; binom.cdf(14, 20, 0.6)</code>.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q5</span>
+<p class="qt">X is binomial with expected value 4.5 and variance 0.45. Find (a) P(X = 3) (b) P(X ≥ 4).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>First recover n and p. \(np=4.5\) and \(np(1-p)=0.45\). Divide the second by the first:</p>
+\[1-p=\frac{0.45}{4.5}=0.1\ \Rightarrow\ p=0.9,\qquad n=\frac{4.5}{0.9}=5\]
+<p>(a) \(P(X=3)=\binom53(0.9)^3(0.1)^2=10(0.729)(0.01)=0.0729\)</p>
+<p>(b) \(P(X=4)+P(X=5)=5(0.9)^4(0.1)+(0.9)^5=0.3281+0.5905=0.9185\)</p>
+<p class="ans">n = 5, p = 0.9. (a) 0.0729 (b) 0.9185</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q8</span>
+<p class="qt">Roulette with 38 numbers. Smith always bets on 1 to 12. Find P that (a) he loses his first 5 bets (b) his first win is on the fourth bet.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Each bet wins with \(p=\frac{12}{38}=\frac6{19}\) and loses with \(\frac{13}{19}\). Bets are independent, so multiply.</p>
+<p>(a) Five losses in a row: \(\left(\frac{13}{19}\right)^5=0.150\)</p>
+<p>(b) Lose, lose, lose, win: \(\left(\frac{13}{19}\right)^3\left(\frac6{19}\right)=0.101\)</p>
+<p class="ans">(a) 0.150 (b) 0.101</p>
+<p>Part (b) is the geometric pattern: \(P(\text{first success on try }k)=(1-p)^{k-1}p\).</p>
+</details></article>
+
+<h3 class="topic">Poisson distribution</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Use it when you count how many times something happens in a fixed window and you know only the average count \(\lambda\). Calls per hour, accidents per day, typos per page.</p>
+\[P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!},\qquad E[X]=\lambda,\qquad \mathrm{Var}(X)=\lambda\]
+<p>The first few terms: \(P(0)=e^{-\lambda}\), \(P(1)=\lambda e^{-\lambda}\), \(P(2)=\frac{\lambda^2}{2}e^{-\lambda}\). "At least" questions use 1 minus the small terms.</p></div>
+
+<article class="q"><span class="src">Tut 4 · Q9</span>
+<p class="qt">Accidents per day are Poisson with λ = 3. Find P(3 or more accidents today).</p>
+<details class="sol" open><summary>Solution</summary>
+\[P(X\ge3)=1-[P(0)+P(1)+P(2)]=1-e^{-3}\left(1+3+\frac{9}{2}\right)=1-8.5\,e^{-3}\]
+<p>With \(e^{-3}=0.0498\): \(1-0.4232=0.5768\).</p>
+<p class="ans">0.577</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q10</span>
+<p class="qt">On average 2.2 cars are abandoned per week. Find P of (a) none next week (b) at least 2 next week.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Poisson with \(\lambda=2.2\), \(e^{-2.2}=0.1108\).</p>
+<p>(a) \(P(0)=e^{-2.2}=0.1108\)</p>
+<p>(b) \(1-P(0)-P(1)=1-e^{-2.2}(1+2.2)=1-3.2(0.1108)=0.6454\)</p>
+<p class="ans">(a) 0.111 (b) 0.645</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q17</span>
+<p class="qt">(a) Average 1.2 accidents a week. P(at least one this week)? (b) X is Poisson with mean 4. Find P(X = 2) and P(X &gt; 2).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(1-P(0)=1-e^{-1.2}=1-0.3012=0.6988\)</p>
+<p>(b) \(e^{-4}=0.0183\).</p>
+\[P(X=2)=e^{-4}\frac{4^2}{2!}=8e^{-4}=0.1465\]
+\[P(X\gt 2)=1-e^{-4}(1+4+8)=1-13e^{-4}=0.7619\]
+<p class="ans">(a) 0.699 (b) 0.147 and 0.762</p>
+</details></article>
+
+<h3 class="topic">Discrete uniform distribution</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Every whole number from \(a\) to \(b\) is equally likely. There are \(n=b-a+1\) of them, each with probability \(\frac1n\). Any probability is just "count the numbers that qualify, divide by n".</p>
+\[E[X]=\frac{a+b}{2},\qquad \mathrm{Var}(X)=\frac{n^2-1}{12}\]
+<p class="tip">Count carefully. From 15 to 25 there are 25 − 15 + 1 = 11 numbers, not 10.</p></div>
+
+<article class="q"><span class="src">Tut 4 · Q11</span>
+<p class="qt">X is uniform on 1, 2, ..., 12. Find (a) P(X = 5) (b) P(X ≤ 4) (c) P(X &gt; 8) (d) P(3 ≤ X ≤ 9).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(\frac1{12}\). (b) Values 1 to 4: \(\frac4{12}=\frac13\). (c) Values 9 to 12: \(\frac4{12}=\frac13\). (d) Values 3 to 9, seven of them: \(\frac7{12}\).</p>
+<p class="ans">1/12, 1/3, 1/3, 7/12</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q12</span>
+<p class="qt">X is uniform on 2, 3, ..., 10. Find (a) E[X] (b) Var(X) (c) P(X ≥ 7).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>\(n=10-2+1=9\) values.</p>
+<p>(a) \(E[X]=\frac{2+10}{2}=6\)</p>
+<p>(b) \(\mathrm{Var}(X)=\frac{9^2-1}{12}=\frac{80}{12}=6.67\)</p>
+<p>(c) Values 7, 8, 9, 10: \(\frac49\)</p>
+<p class="ans">(a) 6 (b) 20/3 ≈ 6.67 (c) 4/9</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q13</span>
+<p class="qt">An integer is chosen uniformly from 10, 11, ..., 30. Find (a) P(X = 18) (b) P(X &lt; 20) (c) P(15 ≤ X ≤ 25) (d) E[X].</p>
+<details class="sol" open><summary>Solution</summary>
+<p>\(n=30-10+1=21\) values.</p>
+<p>(a) \(\frac1{21}\). (b) Values 10 to 19, ten of them: \(\frac{10}{21}\). (c) Values 15 to 25, eleven of them: \(\frac{11}{21}\). (d) \(\frac{10+30}{2}=20\).</p>
+<p class="ans">1/21, 10/21, 11/21, 20</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q14</span>
+<p class="qt">A number is chosen uniformly from 1 to 20. Find (a) P(X ≥ 16) (b) P(5 &lt; X &lt; 15) (c) P(X divisible by 3) (d) E[X] (e) Var(X).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) Values 16 to 20: \(\frac5{20}=\frac14\)</p>
+<p>(b) Values 6 to 14, nine of them: \(\frac9{20}\)</p>
+<p>(c) 3, 6, 9, 12, 15, 18: \(\frac6{20}=\frac3{10}\)</p>
+<p>(d) \(\frac{1+20}{2}=10.5\)</p>
+<p>(e) \(\frac{20^2-1}{12}=\frac{399}{12}=33.25\)</p>
+<p class="ans">1/4, 9/20, 3/10, 10.5, 33.25</p>
+</details></article>
+
+<h3 class="topic">Standard normal Z and the z table</h3>
+<div class="concept"><h4>Idea</h4>
+<p>The normal distribution is the bell curve. The <b>standard normal</b> Z is the bell with mean 0 and standard deviation 1. The z table gives \(\Phi(z)=P(Z\lt z)\), the area to the <b>left</b> of z.</p>
+<p>Every question reduces to left areas using three moves:</p>
+<ul>
+<li>Right tail: \(P(Z\gt a)=1-\Phi(a)\)</li>
+<li>Between: \(P(a\lt Z\lt b)=\Phi(b)-\Phi(a)\)</li>
+<li>Negative z, by symmetry: \(\Phi(-a)=1-\Phi(a)\)</li>
+</ul>
+<p>Two-sided: \(P(|Z|\gt a)=2[1-\Phi(a)]\) and \(P(|Z|\lt a)=2\Phi(a)-1\).</p>
+<p>For a continuous variable, \(\lt\) and \(\le\) give the same answer.</p>
+<p class="tip">Always sketch the bell and shade the area asked for. It takes five seconds and stops most sign mistakes.</p></div>
+
+<article class="q"><span class="src">Tut 5 · Q1</span><span class="src">Practice · Q18</span>
+<p class="qt">Z is standard normal. Find (a) P(Z &lt; 1.5) (b) P(Z ≥ 0.8) (c) P(1 &lt; Z &lt; 2) (d) P(−1.5 &lt; Z &lt; 2.5) (e) P(|Z| &gt; 1.8) (f) P(Z &gt; 0.84).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Table values: \(\Phi(0.8)=0.7881\), \(\Phi(0.84)=0.7995\), \(\Phi(1)=0.8413\), \(\Phi(1.5)=0.9332\), \(\Phi(1.8)=0.9641\), \(\Phi(2)=0.9772\), \(\Phi(2.5)=0.9938\).</p>
+<p>(a) \(\Phi(1.5)=0.9332\)</p>
+<p>(b) \(1-\Phi(0.8)=1-0.7881=0.2119\)</p>
+<p>(c) \(\Phi(2)-\Phi(1)=0.9772-0.8413=0.1359\)</p>
+<p>(d) \(\Phi(2.5)-\Phi(-1.5)=0.9938-(1-0.9332)=0.9938-0.0668=0.9270\)</p>
+<p>(e) \(2[1-\Phi(1.8)]=2(0.0359)=0.0718\)</p>
+<p>(f) \(1-\Phi(0.84)=1-0.7995=0.2005\)</p>
+<p class="ans">0.9332, 0.2119, 0.1359, 0.9270, 0.0718, 0.2005</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 5 · Q2</span><span class="src">Practice · Q19</span>
+<p class="qt">Find x, to two decimals, for each probability statement about Z.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>This is the table read backwards: turn the statement into a left area \(\Phi(x)\), then look for that area inside the table and read off z.</p>
+<div class="tw"><table>
+<tr><th class="l">Statement</th><th class="l">Left area needed</th><th>x</th></tr>
+<tr><td class="l">\(P(Z\gt x)=0.05\)</td><td class="l">\(\Phi(x)=0.95\)</td><td>1.645 (write 1.64 or 1.65)</td></tr>
+<tr><td class="l">\(P(Z\gt x)=0.025\)</td><td class="l">\(\Phi(x)=0.975\)</td><td>1.96</td></tr>
+<tr><td class="l">\(P(Z\gt x)=0.005\)</td><td class="l">\(\Phi(x)=0.995\)</td><td>2.58</td></tr>
+<tr><td class="l">\(P(Z\lt x)=0.50\)</td><td class="l">\(\Phi(x)=0.50\)</td><td>0</td></tr>
+<tr><td class="l">\(P(Z\lt x)=0.66\)</td><td class="l">\(\Phi(x)=0.66\)</td><td>0.41</td></tr>
+<tr><td class="l">\(P(Z\lt x)=0.05\)</td><td class="l">mirror of 0.95</td><td>−1.645</td></tr>
+<tr><td class="l">\(P(Z\lt x)=0.025\)</td><td class="l">mirror of 0.975</td><td>−1.96</td></tr>
+<tr><td class="l">\(P(|Z|\lt x)=0.99\)</td><td class="l">0.005 in each tail, \(\Phi(x)=0.995\)</td><td>2.58</td></tr>
+<tr><td class="l">\(P(|Z|\lt x)=0.75\)</td><td class="l">0.125 in each tail, \(\Phi(x)=0.875\)</td><td>1.15</td></tr>
+<tr><td class="l">\(P(|Z|\gt x)=0.90\)</td><td class="l">0.45 in each tail, \(\Phi(x)=0.55\)</td><td>0.13</td></tr>
+<tr><td class="l">\(P(|Z|\gt x)=0.50\)</td><td class="l">0.25 in each tail, \(\Phi(x)=0.75\)</td><td>0.67</td></tr>
+</table></div>
+<p class="tip">Memorise 1.645, 1.96 and 2.576. They are the cut-offs for 90, 95 and 99 percent and appear in every confidence interval and test.</p>
+</details></article>
+
+<h3 class="topic">Any normal variable: standardise first</h3>
+<div class="concept"><h4>Idea</h4>
+<p>If X is normal with mean \(\mu\) and standard deviation \(\sigma\), convert the value to a z score and then use the table.</p>
+\[Z=\frac{X-\mu}{\sigma}\]
+<p>The z score says how many standard deviations the value is above (positive) or below (negative) the mean. Steps: write the question as \(P(X\lt\ldots)\), convert each number to z, sketch, use the table.</p></div>
+
+<article class="q"><span class="src">Tut 5 · Q3</span>
+<p class="qt">X is normal with mean 10 and SD 3. Find (a) P(X &gt; 12) (b) P(X &lt; 13) (c) P(8 &lt; X &lt; 11) (d) P(X &gt; 7) (e) P(|X − 10| &gt; 5) (f) P(X &gt; 10) (g) P(X &gt; 20).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(z=\frac{12-10}{3}=0.67\). \(1-\Phi(0.67)=1-0.7486=0.2514\)</p>
+<p>(b) \(z=\frac{13-10}{3}=1\). \(\Phi(1)=0.8413\)</p>
+<p>(c) \(z=-0.67\) and \(0.33\). \(\Phi(0.33)-\Phi(-0.67)=0.6293-0.2514=0.3779\)</p>
+<p>(d) \(z=-1\). \(P(Z\gt -1)=\Phi(1)=0.8413\)</p>
+<p>(e) More than 5 away from the mean means \(|Z|\gt\frac53=1.67\). \(2[1-\Phi(1.67)]=2(0.0475)=0.0950\)</p>
+<p>(f) 10 is the mean, and half the bell lies above the mean: \(0.5\)</p>
+<p>(g) \(z=\frac{20-10}{3}=3.33\). \(1-\Phi(3.33)=1-0.9996=0.0004\)</p>
+<p class="ans">0.2514, 0.8413, 0.3779, 0.8413, 0.0950, 0.5, 0.0004</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 5 · Q4</span>
+<p class="qt">Women's heights are normal with mean 64.5 in and SD 2.4 in. Find P of (a) under 63 (b) under 70 (c) between 63 and 70. (d) Alice is 72 in: what percent are shorter? (e) P(average height of two random women exceeds 67.5).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(z=\frac{63-64.5}{2.4}=-0.625\). \(\Phi(-0.625)\approx 0.266\) (the table gives 0.2676 at −0.62 and 0.2643 at −0.63).</p>
+<p>(b) \(z=\frac{70-64.5}{2.4}=2.29\). \(\Phi(2.29)=0.9890\)</p>
+<p>(c) \(0.9890-0.266=0.723\)</p>
+<p>(d) \(z=\frac{72-64.5}{2.4}=3.125\). \(\Phi(3.13)=0.9991\), so about 99.9% of women are shorter than Alice.</p>
+<p>(e) An average of \(n=2\) women is less spread out than one woman. Its standard deviation is \(\frac{\sigma}{\sqrt n}=\frac{2.4}{\sqrt2}=1.697\).</p>
+\[z=\frac{67.5-64.5}{1.697}=1.77,\qquad 1-\Phi(1.77)=1-0.9616=0.0384\]
+<p class="ans">(a) 0.266 (b) 0.989 (c) 0.723 (d) 99.9% (e) 0.038</p>
+<p class="tip">Part (e) is the bridge to the next topic. The moment a question says "average of n" or "sample mean", divide σ by √n before computing z.</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q20</span>
+<p class="qt">(a) Monthly shampoo sales are normal with mean 212 and SD 40. Find P(sales &gt; 200), P(sales &lt; 250), P(200 &lt; sales &lt; 250). (b) Tyre life is normal with mean 35,000 and SD 5,000 miles. What proportion last between 30,000 and 40,000? Over 40,000?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(z_{200}=\frac{200-212}{40}=-0.30\) and \(z_{250}=\frac{250-212}{40}=0.95\).</p>
+<ul>
+<li>\(P(X\gt200)=P(Z\gt-0.30)=\Phi(0.30)=0.6179\)</li>
+<li>\(P(X\lt250)=\Phi(0.95)=0.8289\)</li>
+<li>\(P(200\lt X\lt250)=0.8289-(1-0.6179)=0.8289-0.3821=0.4468\)</li>
+</ul>
+<p>(b) \(z=\frac{30000-35000}{5000}=-1\) and \(z=\frac{40000-35000}{5000}=1\).</p>
+<ul>
+<li>Between: \(\Phi(1)-\Phi(-1)=2(0.8413)-1=0.6826\)</li>
+<li>Over 40,000: \(1-\Phi(1)=0.1587\)</li>
+</ul>
+<p class="ans">(a) 0.6179, 0.8289, 0.4468 (b) 0.6826 and 0.1587</p>
+<p>Good to know: about 68% of a normal population lies within 1 SD of the mean, 95% within 2 SD, and 99.7% within 3 SD.</p>
+</details></article>
+</section>
+
+<section class="view" id="sampling">
+<h2>Sampling and tests</h2>
+<p class="lede">Tutorial 6, Sampling set, Hypothesis testing set. What a sample can tell you about the whole population, and how sure you can be.</p>
+<div class="bar"><button class="toggle" type="button">Hide solutions</button></div>
+
+<h3 class="topic">Sample mean and the central limit theorem</h3>
+<div class="concept"><h4>Idea</h4>
+<p>One person's cholesterol can be far from the population average. The average of 36 people is much steadier, because highs and lows cancel out. The bigger the sample, the steadier the average.</p>
+<p>If the population has mean \(\mu\) and standard deviation \(\sigma\), then the sample mean \(\bar X\) of \(n\) values has</p>
+\[E[\bar X]=\mu,\qquad SD(\bar X)=\frac{\sigma}{\sqrt n}\quad\text{(called the standard error)}\]
+<p>The <b>central limit theorem</b> adds: for a reasonably large n, \(\bar X\) is approximately normal, whatever the shape of the population. So</p>
+\[Z=\frac{\bar X-\mu}{\sigma/\sqrt n}\]
+<p>For a <b>total</b> of n values instead of an average: mean \(n\mu\), standard deviation \(\sigma\sqrt n\).</p>
+<p class="tip">Average: divide σ by √n. Total: multiply σ by √n. Mixing these up is the most common mistake in this chapter.</p></div>
+
+<article class="q"><span class="src">Tut 6 · Q1</span>
+<p class="qt">Population mean 128, SD 16. Find P(124 &lt; sample mean &lt; 132) for (a) n = 9 (b) n = 25 (c) n = 100.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The interval is the mean plus or minus 4, so \(z=\pm\dfrac{4}{16/\sqrt n}\) and the answer is \(2\Phi(z)-1\).</p>
+<div class="tw"><table>
+<tr><th>n</th><th>\(\sigma/\sqrt n\)</th><th>z</th><th>\(\Phi(z)\)</th><th>Probability</th></tr>
+<tr><td>9</td><td>5.33</td><td>0.75</td><td>0.7734</td><td>0.5468</td></tr>
+<tr><td>25</td><td>3.2</td><td>1.25</td><td>0.8944</td><td>0.7888</td></tr>
+<tr><td>100</td><td>1.6</td><td>2.50</td><td>0.9938</td><td>0.9876</td></tr>
+</table></div>
+<p class="ans">(a) 0.547 (b) 0.789 (c) 0.988</p>
+<p>Lesson: a larger sample makes it far more likely that the sample mean is close to the true mean.</p>
+</details></article>
+
+<article class="q"><span class="src">Sampling · Q1</span>
+<p class="qt">Cholesterol has mean 202 and SD 14. Find P(198 &lt; sample mean &lt; 206) for (a) n = 36 (b) n = 64.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) Standard error \(=\frac{14}{6}=2.333\). \(z=\frac{4}{2.333}=1.71\). \(2\Phi(1.71)-1=2(0.9564)-1=0.9128\)</p>
+<p>(b) Standard error \(=\frac{14}{8}=1.75\). \(z=\frac{4}{1.75}=2.29\). \(2\Phi(2.29)-1=2(0.9890)-1=0.9780\)</p>
+<p class="ans">(a) 0.913 (b) 0.978</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 6 · Q4</span>
+<p class="qt">Sample of 16 from a population with mean 100 and SD σ. Find P(96 &lt; sample mean &lt; 104) for σ = 16, 8, 4, 2, 1.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Standard error \(=\frac\sigma4\), so \(z=\dfrac{4}{\sigma/4}=\dfrac{16}{\sigma}\).</p>
+<div class="tw"><table>
+<tr><th>σ</th><th>z</th><th>\(2\Phi(z)-1\)</th></tr>
+<tr><td>16</td><td>1</td><td>0.6826</td></tr>
+<tr><td>8</td><td>2</td><td>0.9544</td></tr>
+<tr><td>4</td><td>4</td><td>0.9999</td></tr>
+<tr><td>2</td><td>8</td><td>≈ 1</td></tr>
+<tr><td>1</td><td>16</td><td>≈ 1</td></tr>
+</table></div>
+<p>Lesson: the less the population varies, the more a sample mean can be trusted.</p>
+</details></article>
+
+<article class="q"><span class="src">Sampling · Q4</span>
+<p class="qt">Nicotine content has mean 2.4 mg and SD 0.2 mg. For a sample of 100 cigarettes find P(sample mean &gt; 2.5) and P(sample mean &lt; 2.25).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Standard error \(=\frac{0.2}{\sqrt{100}}=0.02\).</p>
+<p>(a) \(z=\frac{2.5-2.4}{0.02}=5\). \(P(Z\gt5)\approx 0\) (about 0.0000003).</p>
+<p>(b) \(z=\frac{2.25-2.4}{0.02}=-7.5\). \(P(Z\lt-7.5)\approx 0\).</p>
+<p class="ans">Both are essentially 0.</p>
+<p>So if a sample of 100 really did average above 2.5, you would doubt the producer's claim. That reasoning is hypothesis testing.</p>
+</details></article>
+
+<article class="q"><span class="src">Sampling · Q5</span>
+<p class="qt">Bulb lifetime has mean 500 h and SD 60 h. Find P(sample mean of 20 bulbs &lt; 480).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Standard error \(=\frac{60}{\sqrt{20}}=13.42\). \(z=\frac{480-500}{13.42}=-1.49\).</p>
+\[P(Z\lt-1.49)=1-\Phi(1.49)=1-0.9319=0.0681\]
+<p class="ans">0.068</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 6 · Q2</span><span class="src">Sampling · Q2</span>
+<p class="qt">Developing one print takes mean 17 s with SD 0.8 s. For 100 prints find P(total time &gt; 1720 s) and P(1690 &lt; total &lt; 1710).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>A total, so mean \(=100(17)=1700\) and SD \(=0.8\sqrt{100}=8\).</p>
+<p>(a) \(z=\frac{1720-1700}{8}=2.5\). \(1-\Phi(2.5)=1-0.9938=0.0062\)</p>
+<p>(b) \(z=\pm\frac{10}{8}=\pm1.25\). \(2\Phi(1.25)-1=2(0.8944)-1=0.7888\)</p>
+<p class="ans">(a) 0.0062 (b) 0.789</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 6 · Q3</span><span class="src">Sampling · Q3</span>
+<p class="qt">Paper per job has mean 200 pages and SD 50. There are 2300 sheets and 10 jobs. Find P(the 10 jobs can be filled).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The jobs can be filled if the total paper needed is at most 2300.</p>
+<p>Total: mean \(=10(200)=2000\), SD \(=50\sqrt{10}=158.1\).</p>
+\[z=\frac{2300-2000}{158.1}=1.90,\qquad \Phi(1.90)=0.9713\]
+<p class="ans">About 0.971</p>
+</details></article>
+
+<h3 class="topic">Estimating variance from a sample</h3>
+<div class="concept"><h4>Idea</h4>
+<p>You usually cannot measure the whole population, so you estimate its variance from the sample using \(s^2\) with \(n-1\) on the bottom. Dividing by \(n-1\) corrects for the fact that a sample tends to look slightly less spread out than the population it came from.</p></div>
+
+<article class="q"><span class="src">Sampling · Q6</span>
+<p class="qt">Nine component sizes: 1211, 1224, 1197, 1208, 1220, 1216, 1213, 1198, 1197. Estimate the population variance and standard deviation.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Trick to keep numbers small: subtract 1200 from everything. Shifting does not change the spread.</p>
+<p>Shifted data: 11, 24, −3, 8, 20, 16, 13, −2, −3. Sum \(=84\), mean \(=\frac{84}{9}=9.33\) (so \(\bar x=1209.33\)).</p>
+<p>Sum of squares \(=121+576+9+64+400+256+169+4+9=1608\).</p>
+\[\sum(x_i-\bar x)^2=1608-\frac{84^2}{9}=1608-784=824\]
+\[s^2=\frac{824}{8}=103,\qquad s=\sqrt{103}=10.15\]
+<p class="ans">Variance ≈ 103, standard deviation ≈ 10.15</p>
+<p>Shortcut used: \(\sum(x-\bar x)^2=\sum x^2-\dfrac{(\sum x)^2}{n}\).</p>
+</details></article>
+
+<h3 class="topic">Confidence intervals for the mean (σ known)</h3>
+<div class="concept"><h4>Idea</h4>
+<p>A sample mean is a single best guess. A confidence interval turns it into a range: "the true mean is probably between here and here". A wider range lets you be more confident.</p>
+\[\bar x\ \pm\ z_{\alpha/2}\,\frac{\sigma}{\sqrt n}\]
+<div class="tw"><table>
+<tr><th>Confidence</th><td>90%</td><td>95%</td><td>99%</td></tr>
+<tr><th>\(z_{\alpha/2}\)</th><td>1.645</td><td>1.96</td><td>2.576</td></tr>
+</table></div>
+<p>The part after ± is the <b>margin of error</b>. The length of the interval is twice the margin.</p>
+<p>What "95% confident" means: if you repeated the sampling many times, about 95 out of 100 intervals built this way would contain the true mean.</p>
+<p><b>Sample size</b> for a margin of error at most E: \(n\ge\left(\dfrac{z\,\sigma}{E}\right)^2\), always rounded up.</p></div>
+
+<article class="q"><span class="src">Tut 6 · Q5</span>
+<p class="qt">A scale has normal error with SD 0.1. Five readings: 3.142, 3.163, 3.155, 3.150, 3.141. Find (a) 95% and (b) 99% confidence intervals for the true weight.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>\(\bar x=\dfrac{15.751}{5}=3.1502\). Standard error \(=\dfrac{0.1}{\sqrt5}=0.0447\).</p>
+<p>(a) \(3.1502\pm1.96(0.0447)=3.1502\pm0.0877\)</p>
+<p>(b) \(3.1502\pm2.576(0.0447)=3.1502\pm0.1152\)</p>
+<p class="ans">(a) (3.063, 3.238) (b) (3.035, 3.265)</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 6 · Q6</span><span class="src">Sampling · Q8</span>
+<p class="qt">Bulb lifetime SD is 100 h. A sample of 169 bulbs averaged 1350 h. Find 90%, 95% and 99% confidence intervals for the mean life.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Standard error \(=\dfrac{100}{\sqrt{169}}=\dfrac{100}{13}=7.692\).</p>
+<div class="tw"><table>
+<tr><th>Level</th><th>z</th><th>Margin</th><th>Interval</th></tr>
+<tr><td>90%</td><td>1.645</td><td>12.65</td><td>(1337.35, 1362.65)</td></tr>
+<tr><td>95%</td><td>1.96</td><td>15.08</td><td>(1334.92, 1365.08)</td></tr>
+<tr><td>99%</td><td>2.576</td><td>19.82</td><td>(1330.18, 1369.82)</td></tr>
+</table></div>
+<p>More confidence costs a wider interval.</p>
+</details></article>
+
+<article class="q"><span class="src">Sampling · Q7</span>
+<p class="qt">44 cigarettes average 1.74 mg nicotine and σ = 0.7 mg. (a) 95% confidence interval for μ? (b) How large a sample makes the 95% interval at most 0.3 mg long?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) Margin \(=1.96\cdot\dfrac{0.7}{\sqrt{44}}=1.96(0.1055)=0.207\).</p>
+\[1.74\pm0.207=(1.533,\ 1.947)\]
+<p>(b) Length \(=2(1.96)\dfrac{0.7}{\sqrt n}\le0.3\).</p>
+\[\sqrt n\ge\frac{2(1.96)(0.7)}{0.3}=9.147\ \Rightarrow\ n\ge83.7\]
+<p class="ans">(a) (1.533, 1.947) (b) n = 84</p>
+<p class="tip">Read carefully whether the question gives the length (full width) or the margin (half width). Here 0.3 is the full length. Always round n up.</p>
+</details></article>
+
+<article class="q"><span class="src">Sampling · Q9</span>
+<p class="qt">10 tyres average 28,400 miles. Lifetimes are normal with SD 3,300. Find a 95% confidence interval for the mean life.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Margin \(=1.96\cdot\dfrac{3300}{\sqrt{10}}=1.96(1043.6)=2045.4\)</p>
+<p class="ans">28,400 ± 2,045, that is (26,355, 30,445)</p>
+<p>The sample is small, but the population is stated to be normal and σ is known, so z is still correct.</p>
+</details></article>
+
+<article class="q"><span class="src">Sampling · Q10</span>
+<p class="qt">Test score SD is 11.3. A sample of 81 students has mean 74.6. Find a 90% confidence interval for the average score.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Margin \(=1.645\cdot\dfrac{11.3}{9}=1.645(1.2556)=2.065\)</p>
+<p class="ans">74.6 ± 2.07, that is (72.53, 76.67)</p>
+</details></article>
+
+<h3 class="topic">Hypothesis testing with the z test</h3>
+<div class="concept"><h4>Idea</h4>
+<p>It works like a court trial. The <b>null hypothesis</b> \(H_0\) is "nothing special is going on" and is presumed true, like innocence. You reject it only if the data would be very surprising under \(H_0\).</p>
+<p><b>Recipe</b></p>
+<ol>
+<li>Write \(H_0\) and \(H_1\). The thing someone is trying to <i>prove</i> goes in \(H_1\). The = sign always sits in \(H_0\).</li>
+<li>Compute the test statistic: how many standard errors is the sample mean from the claimed mean?
+\[z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}\]</li>
+<li>Find the <b>p value</b>: the probability, if \(H_0\) were true, of a result at least this extreme.
+<ul>
+<li>\(H_1:\mu\ne\mu_0\) (two-sided): \(p=2\,P(Z\gt|z|)\)</li>
+<li>\(H_1:\mu\gt\mu_0\): \(p=P(Z\gt z)\)</li>
+<li>\(H_1:\mu\lt\mu_0\): \(p=P(Z\lt z)\)</li>
+</ul></li>
+<li>Decide: if \(p\le\alpha\) (the significance level, usually 0.05 or 0.01) reject \(H_0\). Otherwise do not reject.</li>
+</ol>
+<p>Small p value means the data is hard to explain by chance alone, so the null hypothesis looks wrong.</p>
+<p>Same decision using critical values: two-sided, reject if \(|z|\gt1.96\) at 5% or \(|z|\gt2.576\) at 1%. One-sided, compare with 1.645 at 5% or 2.33 at 1%.</p>
+<p class="tip">Never write "accept H0" or "H0 is proved". Write "there is not enough evidence to reject H0".</p></div>
+
+<article class="q"><span class="src">Hypothesis · Q1</span>
+<p class="qt">Test H0: μ = 105 against H1: μ ≠ 105 with n = 9 and sample mean 100. Find the p value for σ = 5, 10, 15. When is H0 rejected at 5%? At 1%?</p>
+<details class="sol" open><summary>Solution</summary>
+\[z=\frac{100-105}{\sigma/\sqrt9}=\frac{-15}{\sigma},\qquad p=2P(Z\gt|z|)\]
+<div class="tw"><table>
+<tr><th>σ</th><th>z</th><th>p value</th><th>At 5%</th><th>At 1%</th></tr>
+<tr><td>5</td><td>−3.0</td><td>2(0.0013) = 0.0026</td><td>Reject</td><td>Reject</td></tr>
+<tr><td>10</td><td>−1.5</td><td>2(0.0668) = 0.1336</td><td>Do not reject</td><td>Do not reject</td></tr>
+<tr><td>15</td><td>−1.0</td><td>2(0.1587) = 0.3174</td><td>Do not reject</td><td>Do not reject</td></tr>
+</table></div>
+<p>The same gap of 5 is convincing when the data is tight (σ = 5) and unconvincing when it is noisy.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q2</span>
+<p class="qt">Repeat Q1 with the same sample mean but n = 36.</p>
+<details class="sol" open><summary>Solution</summary>
+\[z=\frac{100-105}{\sigma/6}=\frac{-30}{\sigma}\]
+<div class="tw"><table>
+<tr><th>σ</th><th>z</th><th>p value</th><th>At 5%</th><th>At 1%</th></tr>
+<tr><td>5</td><td>−6.0</td><td>≈ 0</td><td>Reject</td><td>Reject</td></tr>
+<tr><td>10</td><td>−3.0</td><td>0.0026</td><td>Reject</td><td>Reject</td></tr>
+<tr><td>15</td><td>−2.0</td><td>2(0.0228) = 0.0456</td><td>Reject</td><td>Do not reject</td></tr>
+</table></div>
+<p>With four times the data, z doubles. More data makes the same difference more convincing.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q10</span>
+<p class="qt">Test H0: μ = 15 against H1: μ ≠ 15 with n = 12 and sample mean 14.4. Find the p value for σ = 0.5, 1.0, 2.0.</p>
+<details class="sol" open><summary>Solution</summary>
+\[z=\frac{14.4-15}{\sigma/\sqrt{12}}=\frac{-0.6(3.464)}{\sigma}=\frac{-2.078}{\sigma}\]
+<div class="tw"><table>
+<tr><th>σ</th><th>z</th><th>p value</th></tr>
+<tr><td>0.5</td><td>−4.16</td><td>≈ 0.00003</td></tr>
+<tr><td>1.0</td><td>−2.08</td><td>2(0.0188) = 0.0376</td></tr>
+<tr><td>2.0</td><td>−1.04</td><td>2(0.1492) = 0.2984</td></tr>
+</table></div>
+<p class="ans">Reject at 5% for σ = 0.5 and σ = 1.0. At 1% only for σ = 0.5.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q5</span>
+<p class="qt">Population SD is 20. Test that the mean equals 50 using 64 observations. Find the p value if the sample mean is (a) 52.5 (b) 55.0 (c) 57.5.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>"Equal to 50" with no direction mentioned means a two-sided test. Standard error \(=\frac{20}{8}=2.5\).</p>
+<div class="tw"><table>
+<tr><th>Sample mean</th><th>z</th><th>p value</th></tr>
+<tr><td>52.5</td><td>1</td><td>0.3174</td></tr>
+<tr><td>55.0</td><td>2</td><td>0.0456</td></tr>
+<tr><td>57.5</td><td>3</td><td>0.0026</td></tr>
+</table></div>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q4</span>
+<p class="qt">Water use was normal with mean 360 and SD 40 gallons a day. A sample of 200 households averages 374. (a) Is this consistent with the historical mean at 5%? (b) p value?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>\(H_0:\mu=360\), \(H_1:\mu\ne360\) (we only ask whether it changed).</p>
+\[z=\frac{374-360}{40/\sqrt{200}}=\frac{14}{2.828}=4.95\]
+<p>(a) \(4.95\gt1.96\), so reject \(H_0\). The data is not consistent with a mean of 360.</p>
+<p>(b) \(p=2P(Z\gt4.95)\approx0.0000007\), practically 0.</p>
+<p class="ans">Reject H0. Water use has changed. p value ≈ 0.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q3</span>
+<p class="qt">Usual tomatoes have mean diameter 8.2 cm and SD 2.4 cm. A farmer claims larger ones. 36 of his tomatoes average 9.1 cm. Is the mean larger, at 5%?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The farmer wants to show "larger", so that is \(H_1\). \(H_0:\mu\le8.2\), \(H_1:\mu\gt8.2\).</p>
+\[z=\frac{9.1-8.2}{2.4/\sqrt{36}}=\frac{0.9}{0.4}=2.25\]
+\[p=P(Z\gt2.25)=1-0.9878=0.0122\]
+<p class="ans">p = 0.012 &lt; 0.05, so reject H0. The data supports the claim that the tomatoes are larger.</p>
+<p>Equivalent check: \(2.25\gt1.645\). About the word "prove" in the question: a test gives strong evidence, never certainty. There is still about a 1% chance of seeing this by luck.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q6</span>
+<p class="qt">A firm claims its cigarettes average less than 1.5 mg nicotine. 20 cigarettes average 1.42 mg and σ = 0.7. What can be concluded at 5%?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The firm wants to show "less than 1.5". \(H_0:\mu\ge1.5\), \(H_1:\mu\lt1.5\).</p>
+\[z=\frac{1.42-1.5}{0.7/\sqrt{20}}=\frac{-0.08}{0.1565}=-0.51\]
+\[p=P(Z\lt-0.51)=1-0.6950=0.305\]
+<p class="ans">p = 0.305 &gt; 0.05, so do not reject H0. The data does not establish the firm's claim.</p>
+<p>1.42 is below 1.5, but with only 20 cigarettes and this much variation, a result like that happens about 30% of the time by chance alone.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q7</span>
+<p class="qt">Salmon weights are normal with SD 1.2 lb. The hatchery claims the mean is at least 7.6 lb. 16 fish average 7.2 lb. Is this strong enough to reject the claim at (a) 5% (b) 1%? (c) p value?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Here the claim itself contains "at least", so the claim is \(H_0:\mu\ge7.6\) and we look for evidence of \(H_1:\mu\lt7.6\).</p>
+\[z=\frac{7.2-7.6}{1.2/\sqrt{16}}=\frac{-0.4}{0.3}=-1.33\]
+\[p=P(Z\lt-1.33)=1-0.9082=0.0918\]
+<p class="ans">(a) 0.092 &gt; 0.05, do not reject. (b) 0.092 &gt; 0.01, do not reject. (c) p ≈ 0.092</p>
+<p>The evidence is suggestive but not strong enough at either level.</p>
+</details></article>
+
+<h3 class="topic">Testing a proportion</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Same recipe, but the data is a count of yes or no items (defective or not). If the claimed proportion is \(p_0\) and the sample shows \(\hat p\) out of \(n\):</p>
+\[z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}\qquad\text{or equally}\qquad z=\frac{X-np_0}{\sqrt{np_0(1-p_0)}}\]
+<p>This comes from the binomial: the count X has mean \(np_0\) and variance \(np_0(1-p_0)\), and for large n it is approximately normal.</p></div>
+
+<article class="q"><span class="src">Hypothesis · Q8</span>
+<p class="qt">A manufacturer claims at most 2% of chips are defective. A sample of 400 has 13 defective (3.25%). Does this disprove the claim at 5%?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>\(H_0:p\le0.02\), \(H_1:p\gt0.02\). Under \(H_0\) the expected count is \(400(0.02)=8\) with SD \(\sqrt{400(0.02)(0.98)}=\sqrt{7.84}=2.8\).</p>
+\[z=\frac{13-8}{2.8}=1.79,\qquad p=P(Z\gt1.79)=1-0.9633=0.0367\]
+<p class="ans">p ≈ 0.037 &lt; 0.05, so reject H0. The sample is significant evidence against the 2% claim.</p>
+<p class="tip">This one is borderline. The exact binomial calculation gives P(X ≥ 13) = 0.062, which would not reject. The sheet says to assume a normal distribution, so present the z test above, and mention that the result is close to the cut-off if you have time.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q9</span>
+<p class="qt">Historically 4% of components are defective. After a labour dispute a sample of 500 has 16 defective (3.2%). Is there significant evidence of a change at 5%?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>"Any change" means two-sided. \(H_0:p=0.04\), \(H_1:p\ne0.04\).</p>
+<p>Expected count \(=500(0.04)=20\), SD \(=\sqrt{500(0.04)(0.96)}=\sqrt{19.2}=4.38\).</p>
+\[z=\frac{16-20}{4.38}=-0.91,\qquad p=2P(Z\gt0.91)=2(0.1814)=0.363\]
+<p class="ans">p ≈ 0.36 &gt; 0.05, so do not reject H0. No significant evidence that the defect rate changed.</p>
+</details></article>
+</section>
+
+<section class="view" id="calculus">
+<h2>Calculus</h2>
+<p class="lede">Tutorials 7 and 8. Slopes, how to find the lowest point of a function, and how machines learn by walking downhill.</p>
+<div class="bar"><button class="toggle" type="button">Hide solutions</button></div>
+
+<h3 class="topic">Straight lines and slope</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Slope is "rise over run": how much y goes up when x goes one step right.</p>
+\[m=\frac{y_2-y_1}{x_2-x_1}=\tan\theta\]
+<p>\(\theta\) is the angle the line makes with the x axis. Two ways to write the line: point-slope \(y-y_1=m(x-x_1)\) and slope-intercept \(y=mx+c\). A bigger \(|m|\) is a steeper line. Parallel lines have equal slopes.</p></div>
+
+<article class="q"><span class="src">Tut 7 · Q1</span>
+<p class="qt">A line passes through (2, −1) and (5, 8). (a) Slope (b) angle of inclination (c) equation in both forms (d) a second line passes through (0, 0) and (5, 8): which is steeper, and when would they be parallel?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(m=\dfrac{8-(-1)}{5-2}=\dfrac93=3\)</p>
+<p>(b) \(\theta=\tan^{-1}(3)=71.6^\circ\)</p>
+<p>(c) Point-slope using (2, −1): \(y+1=3(x-2)\). Expanding: \(y=3x-7\).</p>
+<p>(d) Second slope \(=\dfrac{8-0}{5-0}=1.6\). Since \(3\gt1.6\), the first line is steeper. They would be parallel only if the slopes were equal, \(m_1=m_2\).</p>
+<p class="ans">m = 3, θ = 71.6°, y + 1 = 3(x − 2), y = 3x − 7. First line is steeper.</p>
+</details></article>
+
+<h3 class="topic">Derivative from first principles</h3>
+<div class="concept"><h4>Idea</h4>
+<p>On a curve the slope changes from point to point. The derivative \(f'(x)\) is the slope at one exact point. To get it, take the slope between x and a nearby point \(x+h\), then let the gap h shrink to zero.</p>
+\[f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\]
+<p><b>Routine</b>: (1) write \(f(x+h)\), (2) subtract \(f(x)\), (3) simplify until an h cancels with the h underneath, (4) then put \(h=0\).</p>
+<p>Standard tricks for step 3: expand brackets (polynomials), common denominator (fractions), multiply by the conjugate (square roots), and for exponentials use \(\lim_{u\to0}\dfrac{e^u-1}{u}=1\).</p></div>
+
+<article class="q"><span class="src">Tut 7 · Q2</span>
+<p class="qt">Using only the definition, find \(f'(x)\) for (a) \(3x^2-5x+2\) (b) \(e^{2x}\) (c) \(\dfrac{1}{x+2}\) (d) \(\sqrt{3x+1}\).</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b> \(f(x+h)=3(x+h)^2-5(x+h)+2=3x^2+6xh+3h^2-5x-5h+2\)</p>
+\[\frac{f(x+h)-f(x)}{h}=\frac{6xh+3h^2-5h}{h}=6x+3h-5\ \to\ 6x-5\]
+<p><b>(b)</b> \(e^{2(x+h)}=e^{2x}e^{2h}\), so</p>
+\[\frac{e^{2x}e^{2h}-e^{2x}}{h}=e^{2x}\cdot\frac{e^{2h}-1}{h}=e^{2x}\cdot2\cdot\frac{e^{2h}-1}{2h}\ \to\ 2e^{2x}\]
+<p>because \(\dfrac{e^{u}-1}{u}\to1\) with \(u=2h\).</p>
+<p><b>(c)</b> Common denominator:</p>
+\[\frac1h\left[\frac{1}{x+h+2}-\frac{1}{x+2}\right]=\frac1h\cdot\frac{(x+2)-(x+h+2)}{(x+h+2)(x+2)}=\frac{-1}{(x+h+2)(x+2)}\ \to\ -\frac{1}{(x+2)^2}\]
+<p><b>(d)</b> Multiply top and bottom by the conjugate:</p>
+\[\frac{\sqrt{3x+3h+1}-\sqrt{3x+1}}{h}\cdot\frac{\sqrt{3x+3h+1}+\sqrt{3x+1}}{\sqrt{3x+3h+1}+\sqrt{3x+1}}=\frac{3h}{h\left(\sqrt{3x+3h+1}+\sqrt{3x+1}\right)}\ \to\ \frac{3}{2\sqrt{3x+1}}\]
+<p class="ans">(a) \(6x-5\) (b) \(2e^{2x}\) (c) \(-\dfrac{1}{(x+2)^2}\) (d) \(\dfrac{3}{2\sqrt{3x+1}}\)</p>
+<p>Check each with the ordinary rules. For example (d) is the chain rule: \(\frac12(3x+1)^{-1/2}\cdot3\).</p>
+</details></article>
+
+<h3 class="topic">Differentiation rules</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Nobody uses the limit every time. These rules cover almost everything:</p>
+<div class="tw"><table>
+<tr><th class="l">Rule</th><th class="l">Formula</th><th class="l">When</th></tr>
+<tr><td class="l">Power</td><td class="l">\((x^n)'=nx^{n-1}\)</td><td class="l">powers of x</td></tr>
+<tr><td class="l">Product</td><td class="l">\((uv)'=u'v+uv'\)</td><td class="l">two functions multiplied</td></tr>
+<tr><td class="l">Quotient</td><td class="l">\(\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}\)</td><td class="l">one function divided by another</td></tr>
+<tr><td class="l">Chain</td><td class="l">\(\big(f(g(x))\big)'=f'(g(x))\,g'(x)\)</td><td class="l">a function inside a function</td></tr>
+</table></div>
+<p>Basic derivatives: \((e^x)'=e^x\), \((\ln x)'=\frac1x\), \((\sin x)'=\cos x\), \((\cos x)'=-\sin x\).</p>
+<p>Chain rule in words: differentiate the outside, keep the inside as it is, then multiply by the derivative of the inside. So \((e^{g})'=e^{g}g'\) and \((\ln g)'=\dfrac{g'}{g}\).</p></div>
+
+<article class="q"><span class="src">Tut 7 · Q3</span>
+<p class="qt">Find \(f'(x)\) for (a) \(x^3e^{-2x}\) (b) \(\dfrac{\sin x}{1+\cos x}\) (c) \(\ln(1+e^{-x})\) (d) \(e^{-x^2/2}\).</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a) Product rule</b> with \(u=x^3\), \(v=e^{-2x}\), so \(u'=3x^2\), \(v'=-2e^{-2x}\):</p>
+\[f'(x)=3x^2e^{-2x}-2x^3e^{-2x}=x^2e^{-2x}(3-2x)\]
+<p><b>(b) Quotient rule</b> with \(u=\sin x\), \(v=1+\cos x\), so \(u'=\cos x\), \(v'=-\sin x\):</p>
+\[f'(x)=\frac{\cos x(1+\cos x)+\sin^2x}{(1+\cos x)^2}=\frac{\cos x+\cos^2x+\sin^2x}{(1+\cos x)^2}=\frac{1+\cos x}{(1+\cos x)^2}=\frac{1}{1+\cos x}\]
+<p>using \(\sin^2x+\cos^2x=1\).</p>
+<p><b>(c) Chain rule</b>, \(\ln g\) with \(g=1+e^{-x}\), \(g'=-e^{-x}\):</p>
+\[f'(x)=\frac{-e^{-x}}{1+e^{-x}}=-\frac{1}{1+e^{x}}\]
+<p>(multiply top and bottom by \(e^{x}\) for the second form).</p>
+<p><b>(d) Chain rule</b>, \(e^{g}\) with \(g=-\frac{x^2}2\), \(g'=-x\):</p>
+\[f'(x)=-x\,e^{-x^2/2}\]
+<p class="ans">(a) \(x^2e^{-2x}(3-2x)\) (b) \(\dfrac{1}{1+\cos x}\) (c) \(-\dfrac{1}{1+e^{x}}\) (d) \(-x\,e^{-x^2/2}\)</p>
+<p>Part (d) is the shape of the normal bell curve. Its slope is zero at x = 0, the top of the bell.</p>
+</details></article>
+
+<h3 class="topic">The sigmoid function</h3>
+<div class="concept"><h4>Idea</h4>
+<p>The sigmoid squashes any number into the range 0 to 1, so its output can be read as a probability. Large positive inputs go near 1, large negative inputs go near 0, and 0 goes to exactly 0.5. It is the heart of logistic regression and a classic neural network activation.</p>
+\[\sigma(x)=\frac{1}{1+e^{-x}},\qquad \sigma'(x)=\sigma(x)\big(1-\sigma(x)\big)\]
+<p>The derivative is special because it can be written using σ itself, which makes training cheap to compute.</p></div>
+
+<article class="q"><span class="src">Tut 7 · Q4</span>
+<p class="qt">For \(\sigma(x)=\dfrac{1}{1+e^{-x}}\): (a) find σ′(x) (b) draw σ and σ′ (c) prove σ(−x) = 1 − σ(x) (d) show σ″ = σ′(1 − 2σ) and prove that σ′ has maximum 1/4 at x = 0.</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b> Write \(\sigma=(1+e^{-x})^{-1}\) and use the chain rule:</p>
+\[\sigma'(x)=-(1+e^{-x})^{-2}\cdot(-e^{-x})=\frac{e^{-x}}{(1+e^{-x})^2}\]
+<p>Split it into two factors:</p>
+\[\sigma'(x)=\frac{1}{1+e^{-x}}\cdot\frac{e^{-x}}{1+e^{-x}}=\sigma(x)\big(1-\sigma(x)\big)\]
+<p>since \(1-\sigma(x)=\dfrac{1+e^{-x}-1}{1+e^{-x}}=\dfrac{e^{-x}}{1+e^{-x}}\).</p>
+<p><b>(b)</b> σ is an S-shaped curve rising from 0 to 1 through the point (0, 0.5). σ′ is a small bell, always positive, with its peak of 0.25 at x = 0 and almost 0 far from the origin.</p>
+<svg class="plot" viewBox="0 0 520 240" data-x="-7,7" data-y="-0.1,1.1" data-xt="-6,-4,-2,0,2,4,6" data-yt="0,0.25,0.5,1" data-f='[["σ(x)","1/(1+Math.exp(-x))"],["σ′(x)","Math.exp(-x)/Math.pow(1+Math.exp(-x),2)"]]' role="img" aria-label="Graph of the sigmoid and its derivative"></svg>
+<p><b>(c)</b></p>
+\[\sigma(-x)=\frac{1}{1+e^{x}}=\frac{e^{-x}}{e^{-x}+1}=1-\sigma(x)\]
+<p>(multiply top and bottom by \(e^{-x}\), then use the expression for \(1-\sigma\) from part a). Meaning: the curve is symmetric about the point (0, 0.5).</p>
+<p><b>(d)</b> Differentiate \(\sigma'=\sigma(1-\sigma)=\sigma-\sigma^2\):</p>
+\[\sigma''=\sigma'-2\sigma\sigma'=\sigma'(1-2\sigma)\]
+<p>Now find where σ′ is largest. Set its derivative σ″ to zero. Since \(\sigma'\gt0\) always, we need \(1-2\sigma=0\), so \(\sigma(x)=\frac12\), which happens only at \(x=0\).</p>
+<ul>
+<li>For \(x\lt0\): \(\sigma\lt\frac12\), so \(\sigma''\gt0\) and σ′ is increasing.</li>
+<li>For \(x\gt0\): \(\sigma\gt\frac12\), so \(\sigma''\lt0\) and σ′ is decreasing.</li>
+</ul>
+<p>σ′ rises up to x = 0 and falls after it, so x = 0 is its maximum, with value</p>
+\[\sigma'(0)=\sigma(0)\big(1-\sigma(0)\big)=\tfrac12\cdot\tfrac12=\tfrac14\]
+<p class="ans">σ′ = σ(1 − σ), with maximum value 1/4 at x = 0.</p>
+<p>Why this matters in AI: the slope of the sigmoid is never more than 0.25, and is nearly 0 for large inputs. Multiplying many such small slopes through a deep network is the vanishing gradient problem.</p>
+</details></article>
+
+<h3 class="topic">Maxima and minima of one variable</h3>
+<div class="concept"><h4>Idea</h4>
+<p>At the top of a hill or the bottom of a valley the ground is flat, so the slope is zero. These flat spots are <b>critical points</b>: solve \(f'(x)=0\).</p>
+<p>The <b>second derivative test</b> tells you which kind:</p>
+<ul>
+<li>\(f''\gt0\): the curve bends upward like a cup, a <b>minimum</b>.</li>
+<li>\(f''\lt0\): bends downward like a cap, a <b>maximum</b>.</li>
+<li>\(f''=0\): the test says nothing. Check the sign of \(f'\) just before and just after the point.</li>
+</ul></div>
+
+<article class="q"><span class="src">Tut 7 · Q5</span>
+<p class="qt">Find and classify the critical points of (a) f(x) = x⁴ − 4x³ + 10 (b) f(x) = x + 4/x on x &gt; 0, then on x &lt; 0.</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b> \(f'(x)=4x^3-12x^2=4x^2(x-3)=0\) gives \(x=0\) and \(x=3\).</p>
+<p>\(f''(x)=12x^2-24x\).</p>
+<ul>
+<li>\(x=3\): \(f''(3)=108-72=36\gt0\), a local minimum, with \(f(3)=81-108+10=-17\).</li>
+<li>\(x=0\): \(f''(0)=0\), the test fails. Look at \(f'=4x^2(x-3)\): just left of 0 it is negative, just right of 0 it is still negative. The function goes down, flattens, and keeps going down. So x = 0 is neither a maximum nor a minimum. It is a flat inflection point.</li>
+</ul>
+<p class="ans">(a) Minimum at x = 3 with f = −17 (also the global minimum). x = 0 is a critical point but not an extremum.</p>
+<p><b>(b)</b> \(f'(x)=1-\dfrac4{x^2}=0\) gives \(x^2=4\), so \(x=\pm2\). \(f''(x)=\dfrac{8}{x^3}\).</p>
+<ul>
+<li>On \(x\gt0\): \(x=2\), \(f''(2)=1\gt0\), a minimum, with \(f(2)=2+2=4\).</li>
+<li>On \(x\lt0\): \(x=-2\), \(f''(-2)=-1\lt0\), a maximum, with \(f(-2)=-2-2=-4\).</li>
+</ul>
+<p class="ans">(b) Minimum 4 at x = 2. Maximum −4 at x = −2.</p>
+<p>Odd but true: the "maximum" value −4 is smaller than the "minimum" value 4. They live on separate pieces of the graph, because the function is not defined at x = 0.</p>
+</details></article>
+
+<h3 class="topic">Partial derivatives</h3>
+<div class="concept"><h4>Idea</h4>
+<p>When a function depends on several variables, a partial derivative asks: if I change only x and freeze everything else, how fast does f change? So \(f_x\) is found by treating y as an ordinary constant, and \(f_y\) by treating x as a constant.</p>
+<p>Second partials: \(f_{xx}\) (differentiate with respect to x twice), \(f_{yy}\), and the mixed ones \(f_{xy}\), \(f_{yx}\), which come out equal for all normal functions.</p>
+<p>The <b>gradient</b> is the list of first partials \(\nabla f=(f_x,f_y)\). It points in the direction of steepest uphill. The <b>Hessian</b> is the table of second partials:</p>
+\[H=\begin{bmatrix}f_{xx} & f_{xy}\\ f_{yx} & f_{yy}\end{bmatrix}\]</div>
+
+<article class="q"><span class="src">Tut 8 · Q1a</span>
+<p class="qt">For f(x, y) = x³y² − 4xy + y³ compute f_x, f_y, f_xx, f_yy, f_xy, f_yx.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Treat y as a number: \(f_x=3x^2y^2-4y\).</p>
+<p>Treat x as a number: \(f_y=2x^3y-4x+3y^2\).</p>
+<p>Differentiate again:</p>
+\[f_{xx}=6xy^2,\qquad f_{yy}=2x^3+6y,\qquad f_{xy}=6x^2y-4,\qquad f_{yx}=6x^2y-4\]
+<p class="ans">f_xy = f_yx = 6x²y − 4, as expected.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 8 · Q1b</span>
+<p class="qt">For \(f(x,y)=e^{x^2-y}\) compute both first partials and write the Hessian.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Chain rule: the derivative of \(e^{g}\) is \(e^{g}\) times the derivative of g, where \(g=x^2-y\).</p>
+\[f_x=2x\,e^{x^2-y},\qquad f_y=-e^{x^2-y}\]
+<p>Second partials (product rule for \(f_{xx}\)):</p>
+\[f_{xx}=2e^{x^2-y}+2x\cdot2x\,e^{x^2-y}=(2+4x^2)e^{x^2-y},\qquad f_{xy}=-2x\,e^{x^2-y},\qquad f_{yy}=e^{x^2-y}\]
+\[H=e^{x^2-y}\begin{bmatrix}2+4x^2 & -2x\\ -2x & 1\end{bmatrix}\]
+</details></article>
+
+<article class="q"><span class="src">Tut 8 · Q1c</span>
+<p class="qt">Loss L(w₁, w₂, b) = (w₁x₁ + w₂x₂ + b − y)². Find the three partial derivatives, then evaluate at w₁ = w₂ = b = 0 for x₁ = 2, x₂ = −1, y = 3.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Call the inside the error: \(e=w_1x_1+w_2x_2+b-y\), so \(L=e^2\). By the chain rule each partial is \(2e\) times the derivative of e with respect to that variable.</p>
+\[\frac{\partial L}{\partial w_1}=2e\,x_1,\qquad \frac{\partial L}{\partial w_2}=2e\,x_2,\qquad \frac{\partial L}{\partial b}=2e\]
+<p>At the given point: \(e=0+0+0-3=-3\).</p>
+\[\frac{\partial L}{\partial w_1}=2(-3)(2)=-12,\qquad \frac{\partial L}{\partial w_2}=2(-3)(-1)=6,\qquad \frac{\partial L}{\partial b}=2(-3)=-6\]
+<p class="ans">Gradient = (−12, 6, −6)</p>
+<p>Reading it: the prediction (0) is below the target (3). Gradient descent moves against the gradient, so it will raise \(w_1\), lower \(w_2\) and raise b. All three changes push the prediction up, which is what we want.</p>
+</details></article>
+
+<h3 class="topic">Gradient descent</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Imagine standing on a hillside in fog and wanting to reach the valley. You feel the slope under your feet and take a step downhill. Repeat. That is gradient descent.</p>
+\[x_{k+1}=x_k-\alpha\,f'(x_k)\]
+<ul>
+<li>\(f'(x_k)\) is the slope where you stand. Subtracting it moves you downhill.</li>
+<li>\(\alpha\) is the <b>learning rate</b>, the step size. Too small is slow. Too large overshoots and can diverge.</li>
+<li>Near the minimum the slope is close to zero, so the steps shrink by themselves.</li>
+</ul>
+<p>With many variables, replace \(f'\) by the gradient. <b>Stochastic</b> gradient descent uses the gradient from one random training example (or a small batch) per step instead of the whole dataset: noisier steps, but much cheaper.</p></div>
+
+<article class="q"><span class="src">Tut 8 · Q2</span>
+<p class="qt">f(x) = x² − 4x + 5. (a) Find the exact minimiser and minimum value. (b) With x₀ = 0 and α = 0.1 carry out five iterations and tabulate k, x_k, f′(x_k), f(x_k).</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b> \(f'(x)=2x-4=0\) gives \(x=2\). \(f''(x)=2\gt0\), so it is a minimum. \(f(2)=4-8+5=1\).</p>
+<p class="ans">Minimum value 1 at x = 2</p>
+<p><b>(b)</b> Update: \(x_{k+1}=x_k-0.1(2x_k-4)\). First step: \(x_1=0-0.1(-4)=0.4\).</p>
+<div class="tw"><table>
+<tr><th>k</th><th>\(x_k\)</th><th>\(f'(x_k)=2x_k-4\)</th><th>\(f(x_k)\)</th></tr>
+<tr><td>0</td><td>0.0000</td><td>−4.0000</td><td>5.0000</td></tr>
+<tr><td>1</td><td>0.4000</td><td>−3.2000</td><td>3.5600</td></tr>
+<tr><td>2</td><td>0.7200</td><td>−2.5600</td><td>2.6384</td></tr>
+<tr><td>3</td><td>0.9760</td><td>−2.0480</td><td>2.0486</td></tr>
+<tr><td>4</td><td>1.1808</td><td>−1.6384</td><td>1.6711</td></tr>
+<tr><td>5</td><td>1.3446</td><td>−1.3107</td><td>1.4295</td></tr>
+</table></div>
+<p>The iterates creep towards 2 and f falls towards 1. Each step closes 20% of the remaining gap: the update simplifies to \(x_{k+1}=0.8x_k+0.4\), so the distance to 2 is multiplied by 0.8 every time.</p>
+<p class="tip">Fast way to fill the table: each new slope is 0.8 times the previous slope, and f(x) = (x − 2)² + 1.</p>
+</details></article>
+
+<h3 class="topic">Least squares line and the two-variable minimum test</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Fitting a line \(y=mx+b\) to data means choosing m and b so the line passes as close to the points as possible. "Close" is measured by the vertical gaps (residuals), squared and added up:</p>
+\[E(m,b)=\sum\big(mx_i+b-y_i\big)^2\]
+<p>To minimise a function of two variables, set <b>both</b> partial derivatives to zero and solve the two equations together. This is linear regression.</p>
+<p><b>Second derivative test in two variables</b>: compute \(D=E_{mm}E_{bb}-E_{mb}^2\) at the point.</p>
+<ul>
+<li>\(D\gt0\) and \(E_{mm}\gt0\): minimum.</li>
+<li>\(D\gt0\) and \(E_{mm}\lt0\): maximum.</li>
+<li>\(D\lt0\): saddle point (a mountain pass, up one way and down another).</li>
+<li>\(D=0\): no conclusion.</li>
+</ul></div>
+
+<article class="q"><span class="src">Tut 8 · Q3</span>
+<p class="qt">Data (x, y): (0, 1), (1, 3), (2, 4), (3, 6). Fit y = mx + b by least squares. (a) Expand E(m, b) (b) solve for m and b (c) confirm a minimum with the second derivative test (d) find the minimum cost and the residuals.</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b> One squared gap per data point:</p>
+\[E=(b-1)^2+(m+b-3)^2+(2m+b-4)^2+(3m+b-6)^2\]
+<p>Collect terms by type:</p>
+<ul>
+<li>\(m^2\): \(0+1+4+9=14\)</li>
+<li>\(b^2\): \(1+1+1+1=4\)</li>
+<li>\(mb\): \(2(0+1+2+3)=12\)</li>
+<li>\(m\): \(-2(0\cdot1+1\cdot3+2\cdot4+3\cdot6)=-58\)</li>
+<li>\(b\): \(-2(1+3+4+6)=-28\)</li>
+<li>constant: \(1+9+16+36=62\)</li>
+</ul>
+\[E(m,b)=14m^2+4b^2+12mb-58m-28b+62\]
+<p><b>(b)</b></p>
+\[\frac{\partial E}{\partial m}=28m+12b-58=0,\qquad \frac{\partial E}{\partial b}=12m+8b-28=0\]
+<p>Simplify to \(14m+6b=29\) and \(3m+2b=7\). Multiply the second by 3: \(9m+6b=21\). Subtract: \(5m=8\), so \(m=1.6\). Then \(2b=7-4.8\), so \(b=1.1\).</p>
+<p class="ans">Best line: y = 1.6x + 1.1</p>
+<p><b>(c)</b> \(E_{mm}=28\), \(E_{bb}=8\), \(E_{mb}=12\).</p>
+\[D=28(8)-12^2=224-144=80\gt0,\qquad E_{mm}=28\gt0\]
+<p>So the point is a minimum.</p>
+<p><b>(d)</b> Residual = actual y minus predicted y.</p>
+<div class="tw"><table>
+<tr><th>x</th><th>y</th><th>predicted \(1.6x+1.1\)</th><th>residual</th><th>squared</th></tr>
+<tr><td>0</td><td>1</td><td>1.1</td><td>−0.1</td><td>0.01</td></tr>
+<tr><td>1</td><td>3</td><td>2.7</td><td>0.3</td><td>0.09</td></tr>
+<tr><td>2</td><td>4</td><td>4.3</td><td>−0.3</td><td>0.09</td></tr>
+<tr><td>3</td><td>6</td><td>5.9</td><td>0.1</td><td>0.01</td></tr>
+</table></div>
+<p class="ans">Minimum cost E = 0.2. The points at x = 1 and x = 2 are fitted worst (gap 0.3 each).</p>
+<p>Checks: the residuals add to 0, which is always true for a least squares line with an intercept. Shortcut formulas give the same line: \(m=\dfrac{S_{xy}}{S_{xx}}=\dfrac{8}{5}=1.6\) and \(b=\bar y-m\bar x=3.5-1.6(1.5)=1.1\).</p>
+</details></article>
+</section>
+
+<section class="view" id="linear-algebra">
+<h2>Linear algebra</h2>
+<p class="lede">Tutorials 9 and 10, Linear algebra set. Solving many equations at once, and understanding what a matrix does to space.</p>
+<div class="bar"><button class="toggle" type="button">Hide solutions</button></div>
+
+<h3 class="topic">Systems of linear equations as pictures</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Each equation in x and y is a straight line. A solution is a point that lies on every line at once. Three things can happen:</p>
+<ul>
+<li>The lines cross at one point: <b>one solution</b>.</li>
+<li>The lines never all meet: <b>no solution</b> (inconsistent).</li>
+<li>The lines lie on top of each other: <b>infinitely many solutions</b>.</li>
+</ul>
+<p>If every right-hand side is 0 the system is called <b>homogeneous</b>. All its lines pass through the origin, so \(x=0,\ y=0\) is always a solution.</p></div>
+
+<article class="q"><span class="src">Tut 9 · Q1</span>
+<p class="qt">Solve x + y = 4 and 2x − 2y = 4. Draw both lines and find the intersection.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Divide the second equation by 2: \(x-y=2\). Add it to the first: \(2x=6\), so \(x=3\), then \(y=1\).</p>
+<svg class="plot" viewBox="0 0 420 260" data-x="-1,6" data-y="-3,5" data-xt="0,1,2,3,4,5" data-yt="-2,0,2,4" data-f='[["x + y = 4","4-x"],["2x − 2y = 4","x-2"]]' data-p="3,1" role="img" aria-label="Two lines crossing at the point 3, 1"></svg>
+<p>To draw each line find two easy points. \(x+y=4\) passes through (0, 4) and (4, 0). \(2x-2y=4\) passes through (2, 0) and (0, −2).</p>
+<p class="ans">The lines cross at (3, 1).</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 9 · Q2</span><span class="src">Linear algebra · Q1</span>
+<p class="qt">Draw the lines x + 2y = 2, x − y = 2, y = 1. Are the equations solvable? What if all right-hand sides are zero? Is there a nonzero right-hand side for which the three lines meet at one point?</p>
+<details class="sol" open><summary>Solution</summary>
+<svg class="plot" viewBox="0 0 420 260" data-x="-2,5" data-y="-3,3" data-xt="-1,0,1,2,3,4" data-yt="-2,-1,0,1,2" data-f='[["x + 2y = 2","(2-x)/2"],["x − y = 2","x-2"],["y = 1","1"]]' role="img" aria-label="Three lines forming a small triangle with no common point"></svg>
+<p><b>As given</b>: the first two lines meet where \(3y=0\) (subtract them), so \(y=0\), \(x=2\). But the third line needs \(y=1\). The point (2, 0) is not on it. The three lines form a triangle and share no point.</p>
+<p class="ans">Not solvable.</p>
+<p><b>All right-hand sides zero</b>: \(x+2y=0\), \(x-y=0\), \(y=0\). All three pass through the origin, so the system is solvable with the single solution \((0,0)\).</p>
+<p><b>A nonzero right-hand side that works</b>: choose a point first and compute what the right sides must be. Take \((x,y)=(1,1)\): then \(x+2y=3\), \(x-y=0\), \(y=1\). So the right-hand side \((3,0,1)\) works.</p>
+<p class="ans">Yes. In general (b₁, b₂, b₃) works exactly when b₁ − b₂ = 3b₃.</p>
+<p>Where the condition comes from: subtracting the second equation from the first gives \(3y=b_1-b_2\), and the third says \(y=b_3\).</p>
+</details></article>
+
+<h3 class="topic">Gaussian elimination</h3>
+<div class="concept"><h4>Idea</h4>
+<p>A tidy way to solve any system. Use the first equation to wipe out x from the equations below it, then the second to wipe out y from those below it, and so on. You end with a staircase (triangular) system that you solve from the bottom up. This last part is <b>back substitution</b>.</p>
+<p>Work with the <b>augmented matrix</b> \([A\mid b]\) so you only write the numbers. Allowed row operations: swap two rows, multiply a row by a nonzero number, add a multiple of one row to another. The first nonzero entry in each row of the staircase is a <b>pivot</b>.</p>
+<p>How to read the end result:</p>
+<ul>
+<li>A row \([0\ 0\ 0\mid c]\) with \(c\ne0\) says \(0=c\): <b>no solution</b>.</li>
+<li>A pivot in every column: <b>one solution</b>.</li>
+<li>Consistent, but some column has no pivot: that variable is <b>free</b> and there are <b>infinitely many solutions</b>.</li>
+</ul></div>
+
+<article class="q"><span class="src">Tut 9 · Q3</span><span class="src">Linear algebra · Q2</span>
+<p class="qt">Solve by Gaussian elimination: 2x + y + z = 5, 4x − 6y = −2, −2x + 7y + 2z = 9.</p>
+<details class="sol" open><summary>Solution</summary>
+\[\left[\begin{array}{ccc|c}2 & 1 & 1 & 5\\ 4 & -6 & 0 & -2\\ -2 & 7 & 2 & 9\end{array}\right]
+\xrightarrow[R_3+R_1]{R_2-2R_1}
+\left[\begin{array}{ccc|c}2 & 1 & 1 & 5\\ 0 & -8 & -2 & -12\\ 0 & 8 & 3 & 14\end{array}\right]
+\xrightarrow{R_3+R_2}
+\left[\begin{array}{ccc|c}2 & 1 & 1 & 5\\ 0 & -8 & -2 & -12\\ 0 & 0 & 1 & 2\end{array}\right]\]
+<p>Back substitution, bottom row first:</p>
+<ul>
+<li>Row 3: \(z=2\)</li>
+<li>Row 2: \(-8y-2(2)=-12\Rightarrow y=1\)</li>
+<li>Row 1: \(2x+1+2=5\Rightarrow x=1\)</li>
+</ul>
+<p class="ans">x = 1, y = 1, z = 2</p>
+<p>Always check in an equation you did not use last: \(-2(1)+7(1)+2(2)=9\). Correct.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 9 · Q6</span><span class="src">Linear algebra · Q6</span>
+<p class="qt">Find the value of c that makes the system solvable, and solve it: u + v + 2w = 2, 2u + 3v − w = 5, 3u + 4v + w = c.</p>
+<details class="sol" open><summary>Solution</summary>
+\[\left[\begin{array}{ccc|c}1 & 1 & 2 & 2\\ 2 & 3 & -1 & 5\\ 3 & 4 & 1 & c\end{array}\right]
+\xrightarrow[R_3-3R_1]{R_2-2R_1}
+\left[\begin{array}{ccc|c}1 & 1 & 2 & 2\\ 0 & 1 & -5 & 1\\ 0 & 1 & -5 & c-6\end{array}\right]
+\xrightarrow{R_3-R_2}
+\left[\begin{array}{ccc|c}1 & 1 & 2 & 2\\ 0 & 1 & -5 & 1\\ 0 & 0 & 0 & c-7\end{array}\right]\]
+<p>The last row says \(0=c-7\). So the system is solvable only when \(c=7\).</p>
+<p>With \(c=7\) there are two pivots and three unknowns, so w is free. Let \(w=t\).</p>
+<ul>
+<li>Row 2: \(v=1+5t\)</li>
+<li>Row 1: \(u=2-v-2w=2-(1+5t)-2t=1-7t\)</li>
+</ul>
+<p class="ans">c = 7, and (u, v, w) = (1, 1, 0) + t(−7, 5, 1) for any number t.</p>
+<p>Why 7: the left side of equation 3 is equation 1 plus equation 2, so the right side must be \(2+5=7\) too.</p>
+</details></article>
+
+<h3 class="topic">Rank, nullspace and Ax = 0</h3>
+<div class="concept"><h4>Idea</h4>
+<p><b>Rank</b> is the number of pivots after elimination. It counts how many rows (or columns) carry genuinely new information. A repeated or combined row adds nothing.</p>
+<p><b>Row reduced echelon form</b> (RREF) goes one step past the staircase: make every pivot 1 and clear the entries above the pivots too.</p>
+<p>The <b>nullspace</b> is the set of all solutions of \(Ax=0\). To find it:</p>
+<ol>
+<li>Reduce A to RREF.</li>
+<li>Columns with pivots are pivot variables. The rest are free variables.</li>
+<li>Give each free variable a name (s, t, ...) and solve for the pivot variables.</li>
+</ol>
+\[\text{number of free variables}=\text{number of columns}-\text{rank}\]
+<p>That count is the dimension of the nullspace (rank-nullity theorem). If there are no free variables, the only solution of \(Ax=0\) is \(x=0\).</p>
+<p>For \(Ax=b\): all solutions = one particular solution + anything in the nullspace.</p></div>
+
+<article class="q"><span class="src">Tut 9 · Q4</span><span class="src">Linear algebra · Q3</span>
+<p class="qt">A has rows (1, 1, 0), (1, 2, 1), (0, 1, 1). (a) Find the general solution of Ax = 0. (b) Solve Ax = (1, 0, 1).</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b></p>
+\[\begin{bmatrix}1 & 1 & 0\\ 1 & 2 & 1\\ 0 & 1 & 1\end{bmatrix}\xrightarrow{R_2-R_1}\begin{bmatrix}1 & 1 & 0\\ 0 & 1 & 1\\ 0 & 1 & 1\end{bmatrix}\xrightarrow{R_3-R_2}\begin{bmatrix}1 & 1 & 0\\ 0 & 1 & 1\\ 0 & 0 & 0\end{bmatrix}\]
+<p>Two pivots, so rank 2 and \(x_3\) is free. Let \(x_3=t\). Row 2: \(x_2=-t\). Row 1: \(x_1=-x_2=t\).</p>
+<p class="ans">x = t(1, −1, 1), a line through the origin.</p>
+<p><b>(b)</b> Same steps on the augmented matrix:</p>
+\[\left[\begin{array}{ccc|c}1 & 1 & 0 & 1\\ 1 & 2 & 1 & 0\\ 0 & 1 & 1 & 1\end{array}\right]\xrightarrow{R_2-R_1}\left[\begin{array}{ccc|c}1 & 1 & 0 & 1\\ 0 & 1 & 1 & -1\\ 0 & 1 & 1 & 1\end{array}\right]\xrightarrow{R_3-R_2}\left[\begin{array}{ccc|c}1 & 1 & 0 & 1\\ 0 & 1 & 1 & -1\\ 0 & 0 & 0 & 2\end{array}\right]\]
+<p>The last row says \(0=2\), which is impossible.</p>
+<p class="ans">No solution. The system is inconsistent.</p>
+<p>Why: row 2 of A equals row 1 + row 3, so a solvable right side needs \(b_2=b_1+b_3\). Here \(0\ne1+1\).</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 9 · Q5</span><span class="src">Linear algebra · Q5</span>
+<p class="qt">Reduce A (rows (1, 2, 0, 1), (0, 1, 1, 0), (1, 2, 0, 1)) and B (rows (1, 2, 3), (4, 5, 6), (7, 8, 9)) to row reduced echelon form. Find their ranks and all solutions of Ax = 0 and Bx = 0.</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>Matrix A</b></p>
+\[\begin{bmatrix}1 & 2 & 0 & 1\\ 0 & 1 & 1 & 0\\ 1 & 2 & 0 & 1\end{bmatrix}\xrightarrow{R_3-R_1}\begin{bmatrix}1 & 2 & 0 & 1\\ 0 & 1 & 1 & 0\\ 0 & 0 & 0 & 0\end{bmatrix}\xrightarrow{R_1-2R_2}\begin{bmatrix}1 & 0 & -2 & 1\\ 0 & 1 & 1 & 0\\ 0 & 0 & 0 & 0\end{bmatrix}\]
+<p>Rank 2. Pivots in columns 1 and 2, so \(x_3=s\) and \(x_4=t\) are free.</p>
+<p>Row 1: \(x_1=2s-t\). Row 2: \(x_2=-s\).</p>
+<p class="ans">rank A = 2. Solutions of Ax = 0: x = s(2, −1, 1, 0) + t(−1, 0, 0, 1)</p>
+<p><b>Matrix B</b></p>
+\[\begin{bmatrix}1 & 2 & 3\\ 4 & 5 & 6\\ 7 & 8 & 9\end{bmatrix}\xrightarrow[R_3-7R_1]{R_2-4R_1}\begin{bmatrix}1 & 2 & 3\\ 0 & -3 & -6\\ 0 & -6 & -12\end{bmatrix}\xrightarrow[R_3-2R_2]{}\begin{bmatrix}1 & 2 & 3\\ 0 & -3 & -6\\ 0 & 0 & 0\end{bmatrix}\xrightarrow[R_1-2R_2]{R_2\div(-3)}\begin{bmatrix}1 & 0 & -1\\ 0 & 1 & 2\\ 0 & 0 & 0\end{bmatrix}\]
+<p>Rank 2. \(x_3=t\) is free. Row 1: \(x_1=t\). Row 2: \(x_2=-2t\).</p>
+<p class="ans">rank B = 2. Solutions of Bx = 0: x = t(1, −2, 1)</p>
+<p>Check: \(1(1,4,7)-2(2,5,8)+1(3,6,9)=(0,0,0)\). The columns of B are equally spaced, so the middle one is the average of the outer two.</p>
+</details></article>
+
+<h3 class="topic">Column space, row space and the four dimensions</h3>
+<div class="concept"><h4>Idea</h4>
+<ul>
+<li><b>Column space</b> C(A): everything you can build by mixing the columns of A. It is exactly the set of right-hand sides b for which \(Ax=b\) has a solution.</li>
+<li><b>Row space</b>: everything you can build by mixing the rows.</li>
+<li><b>Nullspace</b> N(A): all x with \(Ax=0\).</li>
+</ul>
+<p>For an m by n matrix of rank r:</p>
+\[\dim C(A)=r,\qquad \dim(\text{row space})=r,\qquad \dim N(A)=n-r\]
+<p>Row rank always equals column rank. Elimination changes the column space itself but never its dimension, and it does not change the row space or the nullspace at all.</p></div>
+
+<article class="q"><span class="src">Linear algebra · Q4</span>
+<p class="qt">Describe the column space and nullspace, and find the rank, of A = [1 −1; 0 0], B = [0 0 3; 0 1 0], C = [0 0 1; 0 0 1].</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>A</b> \(=\begin{bmatrix}1 & -1\\ 0 & 0\end{bmatrix}\). Columns (1, 0) and (−1, 0) point along the same line.</p>
+<ul><li>Column space: the x axis, all multiples of (1, 0).</li>
+<li>Nullspace: \(x_1-x_2=0\), the line of all multiples of (1, 1).</li>
+<li>Rank 1.</li></ul>
+<p><b>B</b> \(=\begin{bmatrix}0 & 0 & 3\\ 0 & 1 & 0\end{bmatrix}\). Columns (0, 1) and (3, 0) already point in two different directions.</p>
+<ul><li>Column space: all of \(\mathbb R^2\).</li>
+<li>Nullspace: \(3x_3=0\) and \(x_2=0\), with \(x_1\) free: the line of all multiples of (1, 0, 0).</li>
+<li>Rank 2.</li></ul>
+<p><b>C</b> \(=\begin{bmatrix}0 & 0 & 1\\ 0 & 0 & 1\end{bmatrix}\). The only nonzero column is (1, 1).</p>
+<ul><li>Column space: the line of all multiples of (1, 1).</li>
+<li>Nullspace: \(x_3=0\), with \(x_1,x_2\) free: the plane spanned by (1, 0, 0) and (0, 1, 0).</li>
+<li>Rank 1.</li></ul>
+<p>Check with rank + nullspace dimension = number of columns: 1 + 1 = 2, 2 + 1 = 3, 1 + 2 = 3.</p>
+</details></article>
+
+<article class="q"><span class="src">Linear algebra · Q9</span>
+<p class="qt">A has rows (1, 1, 0), (1, 3, 1), (3, 1, −1). U has rows (1, 1, 0), (0, 2, 1), (0, 0, 0). Find the dimensions of the column spaces, row spaces and nullspaces of A and U.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The second matrix (printed as B, called U in the question) is the echelon form of A:</p>
+\[A\xrightarrow[R_3-3R_1]{R_2-R_1}\begin{bmatrix}1 & 1 & 0\\ 0 & 2 & 1\\ 0 & -2 & -1\end{bmatrix}\xrightarrow{R_3+R_2}\begin{bmatrix}1 & 1 & 0\\ 0 & 2 & 1\\ 0 & 0 & 0\end{bmatrix}=U\]
+<p>Two pivots, so both matrices have rank 2.</p>
+<div class="tw"><table>
+<tr><th class="l">Space</th><th>Dimension</th><th class="l">Reason</th></tr>
+<tr><td class="l">(a) Column space of A</td><td>2</td><td class="l">rank</td></tr>
+<tr><td class="l">(b) Column space of U</td><td>2</td><td class="l">rank</td></tr>
+<tr><td class="l">(c) Row space of A</td><td>2</td><td class="l">rank</td></tr>
+<tr><td class="l">(d) Row space of U</td><td>2</td><td class="l">rank</td></tr>
+<tr><td class="l">(e) Nullspace of A</td><td>1</td><td class="l">3 columns − rank 2</td></tr>
+<tr><td class="l">(f) Nullspace of U</td><td>1</td><td class="l">3 columns − rank 2</td></tr>
+</table></div>
+<p>A and U have the same row space and the same nullspace, spanned by (1, −1, 2). Their column spaces are different planes with the same dimension.</p>
+</details></article>
+
+<h3 class="topic">Linear independence</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Vectors are <b>independent</b> if none of them is redundant, meaning none can be built from the others. Formally, the only way to get \(c_1v_1+\dots+c_kv_k=0\) is with every \(c_i=0\).</p>
+<p>Quick tests:</p>
+<ul>
+<li>More vectors than the dimension of the space (3 vectors in \(\mathbb R^2\)): always <b>dependent</b>.</li>
+<li>Two vectors: dependent only if one is a multiple of the other.</li>
+<li>n vectors in \(\mathbb R^n\): put them in a square matrix. Determinant \(\ne0\) means independent, \(=0\) means dependent.</li>
+<li>In general: put them as columns and eliminate. Independent exactly when every column gets a pivot.</li>
+</ul>
+\[\det\begin{bmatrix}a & b\\ c & d\end{bmatrix}=ad-bc,\qquad \det\begin{bmatrix}a & b & c\\ d & e & f\\ g & h & i\end{bmatrix}=a(ei-fh)-b(di-fg)+c(dh-eg)\]</div>
+
+<article class="q"><span class="src">Tut 9 · Q7</span><span class="src">Linear algebra · Q7</span>
+<p class="qt">Decide dependence or independence: (a) (1, 0), (3, 4), (2, 1) (b) (1, 2), (2, 1) (c) (1, 3, 2), (2, 1, 3), (3, 2, 1) (d) (1, −3, 2), (2, 1, −3), (−3, 2, 1).</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a) Dependent.</b> Three vectors in a 2-dimensional space can never be independent.</p>
+<p><b>(b) Independent.</b> \(\det\begin{bmatrix}1 & 2\\ 2 & 1\end{bmatrix}=1-4=-3\ne0\). Neither is a multiple of the other.</p>
+<p><b>(c) Independent.</b></p>
+\[\det\begin{bmatrix}1 & 3 & 2\\ 2 & 1 & 3\\ 3 & 2 & 1\end{bmatrix}=1(1-6)-3(2-9)+2(4-3)=-5+21+2=18\ne0\]
+<p><b>(d) Dependent.</b> Add the three vectors: \((1+2-3,\ -3+1+2,\ 2-3+1)=(0,0,0)\). A combination with nonzero coefficients (1, 1, 1) gives zero.</p>
+<p class="tip">Before computing a determinant, try adding the vectors. When each component adds to zero, as in (d), you have the answer in one line.</p>
+</details></article>
+
+<article class="q"><span class="src">Linear algebra · Q18</span>
+<p class="qt">Give an example in ℝ² of independent vectors that are not orthogonal, and of orthogonal vectors that are not independent.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Orthogonal means the dot product is zero (the vectors are perpendicular).</p>
+<p><b>Independent but not orthogonal</b>: (1, 0) and (1, 1). Neither is a multiple of the other, but their dot product is \(1\cdot1+0\cdot1=1\ne0\).</p>
+<p><b>Orthogonal but not independent</b>: (0, 0) and (1, 0). The dot product is 0, yet any set containing the zero vector is dependent, since \(5\cdot(0,0)+0\cdot(1,0)=0\) with a nonzero coefficient.</p>
+<p class="ans">The zero vector is the only way. Nonzero orthogonal vectors are always independent.</p>
+</details></article>
+
+<h3 class="topic">Basis and dimension</h3>
+<div class="concept"><h4>Idea</h4>
+<p>A <b>basis</b> is a minimal toolkit of vectors for a space: you can build every vector in the space from them (they <b>span</b>), and none is wasted (they are <b>independent</b>). The <b>dimension</b> is how many vectors a basis has.</p>
+<p>For \(\mathbb R^n\) you need exactly n independent vectors. So n vectors form a basis of \(\mathbb R^n\) exactly when their determinant is not zero.</p></div>
+
+<article class="q"><span class="src">Tut 9 · Q8</span><span class="src">Linear algebra · Q8</span>
+<p class="qt">Do these vectors form a basis? (a) (1, 3), (2, 5) for ℝ² (b) (1, 1, 3), (2, 3, 6), (1, 4, 3) (c) (1, 2, 1), (2, 5, 3), (1, 0, 4) (d) (2, 1, 4), (1, 3, 2), (3, 5, 6) (e) (1, 0, 2), (3, 1, 5), (2, 4, 1) for ℝ³ (f) (1, 2, 0, 3), (0, 1, 1, 1), (2, 1, 3, 3), (1, 1, 1, 2) for ℝ⁴.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Put the vectors as rows and take the determinant.</p>
+<p><b>(a)</b> \(1(5)-3(2)=-1\ne0\). <b>Yes.</b></p>
+<p><b>(b)</b> \(1(9-24)-1(6-6)+3(8-3)=-15-0+15=0\). <b>No.</b> In fact \((1,4,3)=-5(1,1,3)+3(2,3,6)\).</p>
+<p><b>(c)</b> \(1(20-0)-2(8-3)+1(0-5)=20-10-5=5\ne0\). <b>Yes.</b></p>
+<p><b>(d)</b> \(2(18-10)-1(6-6)+4(5-9)=16-0-16=0\). <b>No.</b> Notice the third components are twice the first, so all three vectors lie in the plane \(z=2x\).</p>
+<p><b>(e)</b> \(1(1-20)-0+2(12-2)=-19+20=1\ne0\). <b>Yes.</b></p>
+<p><b>(f)</b> Look for a relation: \((1,2,0,3)+(2,1,3,3)=(3,3,3,6)=3(1,1,1,2)\). So \(v_1+v_3-3v_4=0\) and the vectors are dependent. <b>No.</b> Elimination confirms rank 3, not 4.</p>
+<p class="ans">Basis: (a), (c), (e). Not a basis: (b), (d), (f).</p>
+</details></article>
+
+<article class="q"><span class="src">Linear algebra · Q10</span>
+<p class="qt">Which are subspaces of ℝ³? (a) vectors with b₁ = 0 (b) vectors with b₁ = 1 (c) vectors with b₃ − b₂ + 3b₁ = 0.</p>
+<details class="sol" open><summary>Solution</summary>
+<div class="concept"><h4>Subspace test</h4>
+<p>A subspace must (1) contain the zero vector, (2) stay inside itself when you add two of its vectors, (3) stay inside itself when you multiply by any number. Check the zero vector first: it is the fastest way to rule something out.</p></div>
+<p><b>(a) Yes.</b> Zero has \(b_1=0\). Adding two vectors with first component 0 gives first component 0, and so does scaling.</p>
+<p><b>(b) No.</b> The zero vector has \(b_1=0\), not 1. Also \((1,0,0)+(1,0,0)=(2,0,0)\) leaves the set.</p>
+<p><b>(c) Yes.</b> It is the set of solutions of a homogeneous equation (right side 0), that is, a nullspace. If two vectors satisfy it, so do their sum and any multiple.</p>
+<p class="ans">(a) and (c) are subspaces. (b) is not.</p>
+<p>Rule of thumb: an equation "= 0" gives a subspace, an equation "= nonzero number" never does.</p>
+</details></article>
+
+<article class="q"><span class="src">Linear algebra · Q11</span>
+<p class="qt">Find a basis for each subspace of ℝ⁴: (a) all vectors with equal components (b) all vectors whose components add to zero (c) all vectors perpendicular to (1, 1, 0, 0) and (1, 0, 1, 1).</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b> Such a vector is \((c,c,c,c)=c(1,1,1,1)\).</p>
+<p class="ans">Basis: (1, 1, 1, 1). Dimension 1.</p>
+<p><b>(b)</b> One equation \(x_1+x_2+x_3+x_4=0\) in 4 unknowns leaves 3 free variables. Solve \(x_1=-x_2-x_3-x_4\) and set each free variable to 1 in turn.</p>
+<p class="ans">Basis: (−1, 1, 0, 0), (−1, 0, 1, 0), (−1, 0, 0, 1). Dimension 3.</p>
+<p><b>(c)</b> Perpendicular means dot product zero: \(x_1+x_2=0\) and \(x_1+x_3+x_4=0\). Two equations, so 2 free variables. Let \(x_3=s\), \(x_4=t\). Then \(x_1=-s-t\) and \(x_2=-x_1=s+t\).</p>
+<p class="ans">Basis: (−1, 1, 1, 0), (−1, 1, 0, 1). Dimension 2.</p>
+</details></article>
+
+<article class="q"><span class="src">Linear algebra · Q12</span>
+<p class="qt">Find the dimension of (a) W = {(d, c − d, c)} (b) W = {(2b, b, 0)}.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Split the vector into one piece per letter.</p>
+<p><b>(a)</b> \((d,\ c-d,\ c)=c(0,1,1)+d(1,-1,0)\). The two vectors are independent (not multiples of each other), so they form a basis.</p>
+<p><b>(b)</b> \((2b,b,0)=b(2,1,0)\). One vector.</p>
+<p class="ans">(a) Dimension 2, a plane (b) Dimension 1, a line</p>
+</details></article>
+
+<h3 class="topic">Linear transformations</h3>
+<div class="concept"><h4>Idea</h4>
+<p>A transformation T is a machine that takes a vector and returns a vector. It is <b>linear</b> if it respects adding and scaling:</p>
+\[T(u+v)=T(u)+T(v)\qquad\text{and}\qquad T(cu)=c\,T(u)\]
+<p>Linear maps rotate, stretch, flip or flatten space, but keep the origin fixed and keep straight lines straight.</p>
+<p><b>Fast checks</b></p>
+<ul>
+<li>If \(T(0)\ne0\), it is <b>not</b> linear. A constant added, like \(x+1\), kills linearity.</li>
+<li>Products or powers of the variables (\(xy\), \(x^2\)) kill linearity.</li>
+<li>If every output component is a plain combination like \(2x-y\), it <b>is</b> linear.</li>
+</ul>
+<p>To prove linearity, check the two rules with general vectors. To disprove, one numerical counterexample is enough.</p></div>
+
+<article class="q"><span class="src">Tut 10 · Q1</span>
+<p class="qt">Decide whether each map is linear, with proof or counterexample. (a) T(x, y) = (2x − y, x + 3y) (b) T(x, y) = (x + 1, y) (c) T(x, y, z) = (xy, z) (d) T(x, y, z) = (x − z, 0, y + z).</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a) Linear.</b> Let \(u=(x_1,y_1)\), \(v=(x_2,y_2)\).</p>
+\[T(u+v)=\big(2(x_1+x_2)-(y_1+y_2),\ (x_1+x_2)+3(y_1+y_2)\big)=(2x_1-y_1,\ x_1+3y_1)+(2x_2-y_2,\ x_2+3y_2)=T(u)+T(v)\]
+\[T(cu)=(2cx_1-cy_1,\ cx_1+3cy_1)=c(2x_1-y_1,\ x_1+3y_1)=cT(u)\]
+<p><b>(b) Not linear.</b> \(T(0,0)=(1,0)\ne(0,0)\). Or: \(T(1,0)+T(1,0)=(2,0)+(2,0)=(4,0)\), but \(T(2,0)=(3,0)\).</p>
+<p><b>(c) Not linear.</b> Take \(u=(1,1,0)\). \(T(u)=(1,0)\), so \(2T(u)=(2,0)\). But \(T(2u)=T(2,2,0)=(4,0)\).</p>
+<p><b>(d) Linear.</b> Same style of proof as (a):</p>
+\[T(u+v)=\big((x_1+x_2)-(z_1+z_2),\ 0,\ (y_1+y_2)+(z_1+z_2)\big)=T(u)+T(v),\qquad T(cu)=(cx_1-cz_1,\ 0,\ cy_1+cz_1)=cT(u)\]
+<p class="ans">(a) and (d) are linear. (b) and (c) are not.</p>
+</details></article>
+
+<article class="q"><span class="src">Linear algebra · Q13</span>
+<p class="qt">Which transformation ℝ² → ℝ² is not linear? (a) T(v₁, v₂) = (v₂, v₁) (b) (v₁, v₁) (c) (0, v₁) (d) (0, 1).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a), (b), (c) only copy or zero out the components, so they are linear, with matrices \(\begin{bmatrix}0 & 1\\ 1 & 0\end{bmatrix}\), \(\begin{bmatrix}1 & 0\\ 1 & 0\end{bmatrix}\), \(\begin{bmatrix}0 & 0\\ 1 & 0\end{bmatrix}\).</p>
+<p>(d) sends everything to (0, 1), so \(T(0,0)=(0,1)\ne(0,0)\).</p>
+<p class="ans">(d) is not linear.</p>
+</details></article>
+
+<h3 class="topic">The matrix of a linear transformation</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Every linear map is "multiply by some matrix". To find that <b>standard matrix</b>, feed in the standard basis vectors \(e_1=(1,0,\dots)\), \(e_2=(0,1,\dots)\) and so on. The outputs become the <b>columns</b>:</p>
+\[[T]=\begin{bmatrix}T(e_1) & T(e_2) & \cdots\end{bmatrix}\]
+<p>Shortcut when you have a formula: row i of the matrix is the list of coefficients in output component i.</p>
+<p>A map from \(\mathbb R^n\) to \(\mathbb R^m\) has an m by n matrix (m rows, n columns).</p>
+<p><b>Key principle</b>: a linear map is completely known once you know what it does to a basis. If \(v=a\,v_1+b\,v_2\) then \(T(v)=a\,T(v_1)+b\,T(v_2)\). So when T is given on some awkward vectors, first write the vector you want as a combination of those.</p></div>
+
+<article class="q"><span class="src">Tut 10 · Q2</span>
+<p class="qt">Find the standard matrix of (a) T(x, y) = (3x − y, x + 2y) (b) T(x, y, z) = (x + y − z, 2x − 3z) (c) T(x, y) = (x, x + y, x − y, 2y).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Read off the coefficients, one row per output component.</p>
+\[\text{(a)}\ \begin{bmatrix}3 & -1\\ 1 & 2\end{bmatrix}\qquad \text{(b)}\ \begin{bmatrix}1 & 1 & -1\\ 2 & 0 & -3\end{bmatrix}\qquad \text{(c)}\ \begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & -1\\ 0 & 2\end{bmatrix}\]
+<p>Sizes: 2 by 2, 2 by 3, 4 by 2. Check (a) by columns: \(T(1,0)=(3,1)\) and \(T(0,1)=(-1,2)\).</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 10 · Q3</span>
+<p class="qt">T is linear with T(1, 1) = (2, 3) and T(1, −1) = (0, 1). Find (a) a formula for T(x, y) (b) the standard matrix (c) T(5, −3) (d) the vector v with T(v) = (4, 9).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Build \(e_1\) and \(e_2\) from the given vectors: \(e_1=\frac12[(1,1)+(1,-1)]\) and \(e_2=\frac12[(1,1)-(1,-1)]\).</p>
+\[T(e_1)=\tfrac12[(2,3)+(0,1)]=(1,2),\qquad T(e_2)=\tfrac12[(2,3)-(0,1)]=(1,1)\]
+<p><b>(a)</b> \(T(x,y)=x(1,2)+y(1,1)=(x+y,\ 2x+y)\)</p>
+<p><b>(b)</b> \([T]=\begin{bmatrix}1 & 1\\ 2 & 1\end{bmatrix}\)</p>
+<p><b>(c)</b> \(T(5,-3)=(5-3,\ 10-3)=(2,7)\)</p>
+<p><b>(d)</b> Solve \(x+y=4\) and \(2x+y=9\). Subtract: \(x=5\), then \(y=-1\).</p>
+<p class="ans">T(x, y) = (x + y, 2x + y), T(5, −3) = (2, 7), v = (5, −1)</p>
+<p>Check the formula on the given data: \(T(1,1)=(2,3)\) and \(T(1,-1)=(0,1)\). Both match.</p>
+</details></article>
+
+<article class="q"><span class="src">Linear algebra · Q17</span>
+<p class="qt">A linear T sends (1, 1) to (2, 2) and (2, 0) to (0, 0). Find T(v) for (a) v = (2, 2) (b) v = (3, 1) (c) v = (−1, 1) (d) v = (a, b).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>\(T(1,0)=\frac12T(2,0)=(0,0)\). Then \(T(0,1)=T(1,1)-T(1,0)=(2,2)\).</p>
+<p>So \(T(a,b)=a(0,0)+b(2,2)=(2b,2b)\).</p>
+<p class="ans">(a) (4, 4) (b) (2, 2) (c) (2, 2) (d) (2b, 2b)</p>
+<p>Direct route for (b): \((3,1)=(1,1)+(2,0)\), so \(T(3,1)=(2,2)+(0,0)\).</p>
+</details></article>
+
+<article class="q"><span class="src">Linear algebra · Q15</span>
+<p class="qt">T: ℝ² → ℝ³ is linear with T(1, 1) = (1, 0, 0) and T(2, 1) = (0, 1, 0). (a) Standard matrix (b) Is T one-to-one? (c) Is T onto?</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b> \(e_1=(2,1)-(1,1)\), so \(T(e_1)=(0,1,0)-(1,0,0)=(-1,1,0)\).</p>
+<p>\(e_2=(1,1)-e_1\), so \(T(e_2)=(1,0,0)-(-1,1,0)=(2,-1,0)\).</p>
+\[[T]=\begin{bmatrix}-1 & 2\\ 1 & -1\\ 0 & 0\end{bmatrix}\]
+<p><b>(b) One-to-one: yes.</b> The two columns are independent (rank 2 = number of columns), so only the zero vector is sent to zero and different inputs give different outputs.</p>
+<p><b>(c) Onto: no.</b> Every output has third component 0, so for example (0, 0, 1) is never reached. A 2-dimensional input space cannot fill a 3-dimensional one.</p>
+<div class="concept"><h4>One-to-one and onto with rank</h4>
+<p>For an m by n matrix: one-to-one means rank = n (no free variables, nullspace is only zero). Onto means rank = m (the columns reach every output). Invertible needs both, which forces m = n.</p></div>
+</details></article>
+
+<article class="q"><span class="src">Linear algebra · Q16</span>
+<p class="qt">Is the transformation invertible? If so find the inverse. (a) T(x, y) = (x, −y) on ℝ² (b) T(x, y, z) = (x + y, y − z) from ℝ³ to ℝ² (c) T(x) = (x, 4x) from ℝ to ℝ².</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a) Invertible.</b> It is a reflection in the x axis, with matrix \(\begin{bmatrix}1 & 0\\ 0 & -1\end{bmatrix}\), determinant \(-1\ne0\). Reflecting twice brings you back, so \(T^{-1}(x,y)=(x,-y)\). T is its own inverse.</p>
+<p><b>(b) Not invertible.</b> It squeezes 3 dimensions into 2, so it cannot be one-to-one. For example \(T(1,-1,-1)=(0,0)=T(0,0,0)\).</p>
+<p><b>(c) Not invertible.</b> It is one-to-one but not onto. The outputs only cover the line \(y=4x\), so a point such as (1, 0) has nothing mapping to it.</p>
+<p class="ans">Only (a) is invertible.</p>
+</details></article>
+
+<article class="q"><span class="src">Linear algebra · Q14</span>
+<p class="qt">Which 3 by 3 matrices (a) project every vector onto the x-y plane (b) rotate the x-y plane through 90° leaving the z axis alone (c) rotate the x-y plane, then x-z, then y-z, through 90°?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Columns are where \(e_1,e_2,e_3\) land.</p>
+<p><b>(a)</b> Projection keeps x and y and drops z: \(e_1\to e_1\), \(e_2\to e_2\), \(e_3\to0\).</p>
+\[P=\begin{bmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 0\end{bmatrix}\]
+<p><b>(b)</b> A 90° anticlockwise turn sends \(e_1\to e_2\) and \(e_2\to-e_1\), and leaves \(e_3\).</p>
+\[R_{xy}=\begin{bmatrix}0 & -1 & 0\\ 1 & 0 & 0\\ 0 & 0 & 1\end{bmatrix}\]
+<p><b>(c)</b> In the same style, \(R_{xz}\) sends \(e_1\to e_3\), \(e_3\to-e_1\), and \(R_{yz}\) sends \(e_2\to e_3\), \(e_3\to-e_2\). Doing one after another means multiplying, with the first rotation on the right:</p>
+\[R_{yz}R_{xz}R_{xy}=\begin{bmatrix}1 & 0 & 0\\ 0 & 0 & -1\\ 0 & 1 & 0\end{bmatrix}\begin{bmatrix}0 & 0 & -1\\ 0 & 1 & 0\\ 1 & 0 & 0\end{bmatrix}\begin{bmatrix}0 & -1 & 0\\ 1 & 0 & 0\\ 0 & 0 & 1\end{bmatrix}=\begin{bmatrix}0 & 0 & -1\\ 0 & 1 & 0\\ 1 & 0 & 0\end{bmatrix}\]
+<p>Easier than multiplying: follow each basis vector. \(e_1\to e_2\to e_2\to e_3\). \(e_2\to-e_1\to-e_3\to e_2\). \(e_3\to e_3\to-e_1\to-e_1\). Those three results are the columns.</p>
+<p class="tip">State your direction convention in the exam. If a rotation is taken the other way, some signs flip. The method, columns are the images of the basis vectors and later maps multiply on the left, is what earns the marks.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 10 · Q4</span>
+<p class="qt">v₁ = (1, 0, 0), v₂ = (1, 1, 0), v₃ = (1, 1, 1), with T(v₁) = (2, 1, 0), T(v₂) = (3, 1, 1), T(v₃) = (3, 2, 2). (a) Show {v₁, v₂, v₃} is a basis of ℝ³ (b) find T(x, y, z) and the standard matrix (c) find the matrix of T in the basis {v₁, v₂, v₃} (d) compute T(2, −1, 3).</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b> Put the vectors as columns:</p>
+\[\det\begin{bmatrix}1 & 1 & 1\\ 0 & 1 & 1\\ 0 & 0 & 1\end{bmatrix}=1\cdot1\cdot1=1\ne0\]
+<p>(triangular, so the determinant is the product of the diagonal). Three independent vectors in \(\mathbb R^3\) form a basis.</p>
+<p><b>(b)</b> Notice \(e_1=v_1\), \(e_2=v_2-v_1\), \(e_3=v_3-v_2\).</p>
+\[T(e_1)=(2,1,0),\qquad T(e_2)=(3,1,1)-(2,1,0)=(1,0,1),\qquad T(e_3)=(3,2,2)-(3,1,1)=(0,1,1)\]
+\[[T]=\begin{bmatrix}2 & 1 & 0\\ 1 & 0 & 1\\ 0 & 1 & 1\end{bmatrix},\qquad T(x,y,z)=(2x+y,\ x+z,\ y+z)\]
+<p><b>(c)</b> Now both input and output are described using \(v_1,v_2,v_3\). Column j holds the coordinates of \(T(v_j)\) in that basis.</p>
+<p>Coordinates of a vector \((a,b,c)\): solve \(c_1v_1+c_2v_2+c_3v_3=(a,b,c)\). The third component gives \(c_3=c\), the second gives \(c_2=b-c\), the first gives \(c_1=a-b\).</p>
+<ul>
+<li>\(T(v_1)=(2,1,0)\): coordinates \((2-1,\ 1-0,\ 0)=(1,1,0)\)</li>
+<li>\(T(v_2)=(3,1,1)\): coordinates \((2,0,1)\)</li>
+<li>\(T(v_3)=(3,2,2)\): coordinates \((1,0,2)\)</li>
+</ul>
+\[[T]_{\mathcal B}=\begin{bmatrix}1 & 2 & 1\\ 1 & 0 & 0\\ 0 & 1 & 2\end{bmatrix}\]
+<p>Check one: \(2v_1+0v_2+1v_3=(2,0,0)+(1,1,1)=(3,1,1)=T(v_2)\).</p>
+<p><b>(d)</b> \(T(2,-1,3)=(4-1,\ 2+3,\ -1+3)=(3,5,2)\)</p>
+<p class="ans">T(x, y, z) = (2x + y, x + z, y + z) and T(2, −1, 3) = (3, 5, 2)</p>
+<p>Same thing as a formula: \([T]_{\mathcal B}=P^{-1}[T]P\), where the columns of P are \(v_1,v_2,v_3\).</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 10 · Q5</span>
+<p class="qt">T(x, y) = (x + y, x − y) and S(x, y) = (2x, x + 3y). Find (a) S∘T (b) T∘S (c) the matrices, verifying [S∘T] = [S][T] (d) is S∘T = T∘S?</p>
+<details class="sol" open><summary>Solution</summary>
+<div class="concept"><h4>Composition</h4>
+<p>\(S\circ T\) means do T first, then S: \((S\circ T)(v)=S(T(v))\). Its matrix is the product \([S][T]\), in the same order as written. The one on the right acts first.</p></div>
+<p><b>(a)</b> \(S(T(x,y))=S(x+y,\ x-y)=\big(2(x+y),\ (x+y)+3(x-y)\big)=(2x+2y,\ 4x-2y)\)</p>
+<p><b>(b)</b> \(T(S(x,y))=T(2x,\ x+3y)=\big(2x+x+3y,\ 2x-x-3y\big)=(3x+3y,\ x-3y)\)</p>
+<p><b>(c)</b> \([S]=\begin{bmatrix}2 & 0\\ 1 & 3\end{bmatrix}\), \([T]=\begin{bmatrix}1 & 1\\ 1 & -1\end{bmatrix}\).</p>
+\[[S][T]=\begin{bmatrix}2 & 0\\ 1 & 3\end{bmatrix}\begin{bmatrix}1 & 1\\ 1 & -1\end{bmatrix}=\begin{bmatrix}2 & 2\\ 4 & -2\end{bmatrix}\]
+<p>This matches the coefficients of \((2x+2y,\ 4x-2y)\) from part (a).</p>
+<p><b>(d)</b> No. \((2x+2y,\ 4x-2y)\ne(3x+3y,\ x-3y)\). For instance at (1, 0) they give (2, 4) and (3, 1).</p>
+<p class="ans">S∘T ≠ T∘S. Matrix multiplication is not commutative: in general AB ≠ BA.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 10 · Q6</span>
+<p class="qt">The safe combination is T(4, 4, 15) for a linear T: ℝ³ → ℝ³. Adam knows T(1, 0, 1) = (2, 1, 0), Bob knows T(1, 2, 3) = (0, 1, 1), Carl knows T(0, 0, 7) = (1, 1, 0). (a) Can Bob and Carl manage without Adam? (b) Find the combination if all three work together.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>They can find \(T(4,4,15)\) only if \((4,4,15)\) can be written as a combination of the vectors they know about.</p>
+<p><b>(a)</b> Try \((4,4,15)=a(1,2,3)+c(0,0,7)\).</p>
+<ul>
+<li>First component: \(a=4\)</li>
+<li>Second component: \(2a=4\), so \(a=2\)</li>
+</ul>
+<p>A contradiction, so the target is not in the span of Bob's and Carl's vectors.</p>
+<p class="ans">(a) No. Bob and Carl alone do not have enough information.</p>
+<p><b>(b)</b> Solve \((4,4,15)=a(1,0,1)+b(1,2,3)+c(0,0,7)\).</p>
+<ul>
+<li>Second component: \(2b=4\Rightarrow b=2\)</li>
+<li>First component: \(a+b=4\Rightarrow a=2\)</li>
+<li>Third component: \(a+3b+7c=15\Rightarrow 2+6+7c=15\Rightarrow c=1\)</li>
+</ul>
+<p>Now use linearity:</p>
+\[T(4,4,15)=2\,T(1,0,1)+2\,T(1,2,3)+1\,T(0,0,7)=2(2,1,0)+2(0,1,1)+(1,1,0)=(5,5,2)\]
+<p class="ans">(b) The combination is 552.</p>
+</details></article>
+
+<h3 class="topic">Eigenvalues and eigenvectors</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Most vectors get knocked off their line when a matrix acts on them. An <b>eigenvector</b> is a special direction that the matrix only stretches, shrinks or flips, without turning it. The stretch factor is the <b>eigenvalue</b> \(\lambda\).</p>
+\[Av=\lambda v,\qquad v\ne0\]
+<p><b>Recipe</b></p>
+<ol>
+<li>Solve the characteristic equation \(\det(A-\lambda I)=0\). For a 2 by 2 matrix this is
+\[\lambda^2-(\text{trace})\lambda+\det=0\]
+where trace = sum of the diagonal.</li>
+<li>For each \(\lambda\), solve \((A-\lambda I)v=0\) to get the eigenvector.</li>
+</ol>
+<p>Checks: the eigenvalues add up to the trace and multiply to the determinant. For a triangular matrix the eigenvalues are just the diagonal entries. A symmetric matrix has perpendicular eigenvectors, which is the fact PCA is built on.</p></div>
+
+<article class="q"><span class="src">Linear algebra · Q19</span>
+<p class="qt">Find the eigenvalues and eigenvectors of A = [3 4; 4 −3], B = [a b; b a], C = [2 −12; 1 −5].</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>Matrix A.</b> Trace 0, determinant \(-9-16=-25\). So \(\lambda^2-25=0\), giving \(\lambda=5,-5\).</p>
+<ul>
+<li>\(\lambda=5\): \(A-5I=\begin{bmatrix}-2 & 4\\ 4 & -8\end{bmatrix}\), so \(-2x+4y=0\), \(x=2y\). Eigenvector (2, 1).</li>
+<li>\(\lambda=-5\): \(A+5I=\begin{bmatrix}8 & 4\\ 4 & 2\end{bmatrix}\), so \(2x+y=0\). Eigenvector (1, −2).</li>
+</ul>
+<p class="ans">A: λ = 5 with (2, 1), and λ = −5 with (1, −2)</p>
+<p>Check: \(A(2,1)=(6+4,\ 8-3)=(10,5)=5(2,1)\). The two eigenvectors are perpendicular, as expected for a symmetric matrix.</p>
+<p><b>Matrix B.</b> \(\det\begin{bmatrix}a-\lambda & b\\ b & a-\lambda\end{bmatrix}=(a-\lambda)^2-b^2=0\), so \(a-\lambda=\pm b\).</p>
+<ul>
+<li>\(\lambda=a+b\): \(-bx+by=0\), so \(x=y\). Eigenvector (1, 1).</li>
+<li>\(\lambda=a-b\): \(bx+by=0\), so \(y=-x\). Eigenvector (1, −1).</li>
+</ul>
+<p class="ans">B: λ = a + b with (1, 1), and λ = a − b with (1, −1)</p>
+<p>(If b = 0 the matrix is a times the identity and every nonzero vector is an eigenvector.)</p>
+<p><b>Matrix C.</b> Trace \(-3\), determinant \(-10+12=2\). So \(\lambda^2+3\lambda+2=(\lambda+1)(\lambda+2)=0\).</p>
+<ul>
+<li>\(\lambda=-1\): \(C+I=\begin{bmatrix}3 & -12\\ 1 & -4\end{bmatrix}\), so \(x=4y\). Eigenvector (4, 1).</li>
+<li>\(\lambda=-2\): \(C+2I=\begin{bmatrix}4 & -12\\ 1 & -3\end{bmatrix}\), so \(x=3y\). Eigenvector (3, 1).</li>
+</ul>
+<p class="ans">C: λ = −1 with (4, 1), and λ = −2 with (3, 1)</p>
+<p>Any nonzero multiple of an eigenvector is also a correct answer.</p>
+</details></article>
+
+<article class="q"><span class="src">Linear algebra · Q20</span>
+<p class="qt">Are these diagonalizable? A has rows (−1, 1, 0), (0, 3, 0), (4, −2, 5). B has rows (3, 2, −2), (0, −2, 3), (0, 0, −2).</p>
+<details class="sol" open><summary>Solution</summary>
+<div class="concept"><h4>Diagonalizable</h4>
+<p>An n by n matrix is diagonalizable when it has n independent eigenvectors. Then \(A=PDP^{-1}\) with the eigenvalues on the diagonal of D and the eigenvectors as the columns of P.</p>
+<ul>
+<li>n <b>different</b> eigenvalues: always diagonalizable.</li>
+<li>A <b>repeated</b> eigenvalue: you must check. If \(\lambda\) is repeated k times, it needs k independent eigenvectors, meaning \(A-\lambda I\) must have \(n-\text{rank}=k\) free variables.</li>
+</ul></div>
+<p><b>Matrix A.</b> Expand \(\det(A-\lambda I)\) along the third column, which has only one nonzero entry:</p>
+\[\det\begin{bmatrix}-1-\lambda & 1 & 0\\ 0 & 3-\lambda & 0\\ 4 & -2 & 5-\lambda\end{bmatrix}=(5-\lambda)(-1-\lambda)(3-\lambda)\]
+<p>Eigenvalues \(-1,\ 3,\ 5\): three different values for a 3 by 3 matrix.</p>
+<p class="ans">A is diagonalizable.</p>
+<p>(Eigenvectors, if asked: (−3, 0, 2) for −1, (1, 4, 2) for 3, (0, 0, 1) for 5.)</p>
+<p><b>Matrix B.</b> Upper triangular, so the eigenvalues are the diagonal: \(3,\ -2,\ -2\). The value −2 is repeated, so check how many eigenvectors it has.</p>
+\[B+2I=\begin{bmatrix}5 & 2 & -2\\ 0 & 0 & 3\\ 0 & 0 & 0\end{bmatrix}\]
+<p>Two pivots, so rank 2 and only \(3-2=1\) free variable. The eigenvalue −2 has just one independent eigenvector, (2, −5, 0), but it needs two.</p>
+<p class="ans">B is not diagonalizable. It has only 2 independent eigenvectors, not 3.</p>
+</details></article>
+</section>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var views=[].slice.call(document.querySelectorAll('.view'));
+  var links=[].slice.call(document.querySelectorAll('nav.tabs a'));
+  function show(){
+    var id=(location.hash||'#start').slice(1);
+    if(!document.getElementById(id)||!views.some(function(v){return v.id===id;})) id='start';
+    views.forEach(function(v){v.classList.toggle('on',v.id===id);});
+    links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show); show();
+
+  // Hide or show every solution, for self-testing
+  var hidden=false, btns=[].slice.call(document.querySelectorAll('button.toggle'));
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    hidden=!hidden;
+    [].forEach.call(document.querySelectorAll('details.sol'),function(d){d.open=!hidden;});
+    btns.forEach(function(x){x.textContent=hidden?'Show solutions':'Hide solutions';});
+  });});
+
+  // Small line plots
+  var NS='http://www.w3.org/2000/svg', cols=['var(--accent)','var(--warn)','var(--good)'];
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e;}
+  [].forEach.call(document.querySelectorAll('svg.plot'),function(s){
+    var vb=s.getAttribute('viewBox').split(' ').map(Number), W=vb[2], H=vb[3], L=34, R=12, T=30, B=24;
+    var xr=s.dataset.x.split(',').map(Number), yr=s.dataset.y.split(',').map(Number);
+    function X(x){return L+(x-xr[0])/(xr[1]-xr[0])*(W-L-R);} function Y(y){return H-B-(y-yr[0])/(yr[1]-yr[0])*(H-T-B);}
+    (s.dataset.xt||'').split(',').map(Number).forEach(function(t){
+      s.appendChild(el('line',{x1:X(t),x2:X(t),y1:T,y2:H-B,stroke:'var(--line)','stroke-width':t===0?1.6:0.6}));
+      s.appendChild(el('text',{x:X(t),y:H-8,'text-anchor':'middle'},t));});
+    (s.dataset.yt||'').split(',').map(Number).forEach(function(t){
+      s.appendChild(el('line',{x1:L,x2:W-R,y1:Y(t),y2:Y(t),stroke:'var(--line)','stroke-width':t===0?1.6:0.6}));
+      s.appendChild(el('text',{x:L-5,y:Y(t)+4,'text-anchor':'end'},t));});
+    JSON.parse(s.dataset.f).forEach(function(f,i){
+      var fn=new Function('x','return '+f[1]), pts=[];
+      for(var j=0;j<=120;j++){var x=xr[0]+(xr[1]-xr[0])*j/120, y=fn(x); if(y>=yr[0]&&y<=yr[1]) pts.push(X(x).toFixed(1)+','+Y(y).toFixed(1));}
+      s.appendChild(el('polyline',{points:pts.join(' '),fill:'none',stroke:cols[i%3],'stroke-width':2.2}));
+      s.appendChild(el('line',{x1:L+i*125,x2:L+20+i*125,y1:14,y2:14,stroke:cols[i%3],'stroke-width':2.2}));
+      s.appendChild(el('text',{x:L+25+i*125,y:18,style:'fill:var(--ink)'},f[0]));
+    });
+    if(s.dataset.p){var p=s.dataset.p.split(',').map(Number);
+      s.appendChild(el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:'var(--ink)'}));
+      s.appendChild(el('text',{x:X(p[0])+8,y:Y(p[1])-7,style:'fill:var(--ink);font-weight:600'},'('+p[0]+', '+p[1]+')'));}
+  });
+
+  if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+})();
+</script>
+</body>
+</html>

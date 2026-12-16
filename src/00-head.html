@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths for AI exam guide</title>
+<meta name="claude:search" content="A study guide for a Mathematics for AI exam. It works through tutorial and practice questions on statistics, probability, distributions, sampling, confidence intervals, hypothesis testing, calculus and linear algebra, each with a plain-language concept note and a step-by-step solution. Tabs switch topics and a button hides solutions for self-testing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Layout idea: one reading column; sticky topic tabs; yellow note = concept, white card = question, green line = final answer */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#18212b; --muted:#566273; --line:#d9dfe6;
+  --accent:#0d6b6b; --accent-soft:#e0f0ef;
+  --note:#fff7df; --note-line:#e3c66a;
+  --good:#17693a; --good-soft:#e5f4ea;
+  --warn:#9a4a12; --warn-soft:#fdeede;
+  --display:"IBM Plex Serif",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#11161b; --surface:#1a2129; --ink:#e6ebf0; --muted:#9aa7b5; --line:#2e3944;
+    --accent:#5cc6c0; --accent-soft:#16302f;
+    --note:#2b2613; --note-line:#7c6a26;
+    --good:#7ed3a0; --good-soft:#15291d;
+    --warn:#f0a86b; --warn-soft:#33210f;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#11161b; --surface:#1a2129; --ink:#e6ebf0; --muted:#9aa7b5; --line:#2e3944;
+  --accent:#5cc6c0; --accent-soft:#16302f;
+  --note:#2b2613; --note-line:#7c6a26;
+  --good:#7ed3a0; --good-soft:#15291d;
+  --warn:#f0a86b; --warn-soft:#33210f;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6}
+a{color:var(--accent)}
+header.top{padding:28px 16px 8px;max-width:820px;margin:0 auto}
+header.top h1{font-family:var(--display);font-size:1.9rem;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+header.top p{margin:0;color:var(--muted)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .in{max-width:820px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;align-items:center}
+nav.tabs a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:6px 11px;border-radius:999px;font-weight:500;font-size:.93rem;border:1px solid transparent}
+nav.tabs a:hover{color:var(--ink);border-color:var(--line)}
+nav.tabs a.on{background:var(--accent);color:var(--surface)}
+nav.tabs a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:820px;margin:0 auto;padding:8px 16px 80px}
+.js .view{display:none}.js .view.on{display:block}
+.view>h2{font-family:var(--display);font-size:1.55rem;margin:26px 0 2px;text-wrap:balance}
+.view>p.lede{color:var(--muted);margin:0 0 10px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
+button.toggle{font:inherit;font-size:.9rem;font-weight:500;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button.toggle:hover{border-color:var(--accent)}
+h3.topic{font-family:var(--display);font-size:1.22rem;margin:34px 0 10px;padding-top:14px;border-top:2px solid var(--ink);text-wrap:balance}
+.concept{background:var(--note);border-left:4px solid var(--note-line);border-radius:6px;padding:12px 16px;margin:12px 0}
+.concept h4{margin:0 0 4px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+.concept p{margin:6px 0}.concept ul,.concept ol{margin:6px 0;padding-left:22px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0}
+.src{display:inline-block;font-family:var(--mono);font-size:.74rem;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.q>p.qt{margin:0 0 8px;font-weight:500}
+.q ol.parts,.q ul{margin:4px 0 8px;padding-left:24px}
+ol.parts{list-style:lower-alpha}
+details.sol{border-top:1px dashed var(--line);padding-top:8px}
+details.sol>summary{cursor:pointer;font-size:.82rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+details.sol p{margin:7px 0}
+.ans{background:var(--good-soft);color:var(--good);border-radius:6px;padding:6px 12px;font-weight:600;margin:8px 0}
+.ans .katex{color:inherit}
+.tip{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:6px 12px;margin:8px 0;font-size:.95rem}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:4px 10px;text-align:center}
+th{background:var(--accent-soft);font-weight:600}
+td.l,th.l{text-align:left}
+pre{background:var(--accent-soft);border-radius:6px;padding:10px 12px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.45}
+code{font-family:var(--mono);font-size:.9em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.7em 0}
+svg.plot{max-width:100%;height:auto;display:block;margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+svg.plot text{font-family:var(--body);font-size:11px;fill:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card h4{margin:0 0 4px;font-size:1rem}.card p{margin:4px 0;color:var(--muted);font-size:.94rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Maths for AI exam guide</h1>
+  <p>Every tutorial and practice question, grouped by topic. Yellow notes explain the idea in plain words, white cards are the questions with full solutions.</p>
+</header>
+<nav class="tabs" aria-label="Topics"><div class="in">
+  <a href="#start">Start here</a>
+  <a href="#statistics">Statistics</a>
+  <a href="#probability">Probability</a>
+  <a href="#distributions">Distributions</a>
+  <a href="#sampling">Sampling and tests</a>
+  <a href="#calculus">Calculus</a>
+  <a href="#linear-algebra">Linear algebra</a>
+</div></nav>
+<main>
+
+<section class="view" id="start">
+<h2>Start here</h2>
+<p class="lede">How the sheets map to the syllabus, and the order to study them in.</p>
+
+<div class="grid2">
+  <div class="card"><h4><a href="#statistics">Statistics</a></h4><p>Tutorial 1. Mean, median, variance, quartiles, outliers, percentile, correlation.</p></div>
+  <div class="card"><h4><a href="#probability">Probability</a></h4><p>Tutorials 2 and 3, Practice set Q1 to Q15. Events, conditional probability, independence, Bayes, random variables, expectation, variance.</p></div>
+  <div class="card"><h4><a href="#distributions">Distributions</a></h4><p>Tutorials 4 and 5, Practice set Q16 to Q20. Binomial, Poisson, discrete uniform, normal and the z table.</p></div>
+  <div class="card"><h4><a href="#sampling">Sampling and tests</a></h4><p>Tutorial 6, Sampling set, Hypothesis testing set. Central limit theorem, confidence intervals, p values.</p></div>
+  <div class="card"><h4><a href="#calculus">Calculus</a></h4><p>Tutorials 7 and 8. Derivatives, sigmoid, maxima and minima, partial derivatives, gradient descent, least squares line.</p></div>
+  <div class="card"><h4><a href="#linear-algebra">Linear algebra</a></h4><p>Tutorials 9 and 10, Linear algebra set. Elimination, rank, nullspace, basis, linear maps, eigenvalues.</p></div>
+</div>
+
+<h3 class="topic">How to use this guide</h3>
+<ol>
+  <li>Read the yellow note first. It gives the idea, the formula, and how to recognise that type of question.</li>
+  <li>Press <b>Hide solutions</b>, try the question on paper, then open the solution and compare line by line.</li>
+  <li>Many questions repeat between a tutorial and a practice set. They are solved once and tagged with both sources. A repeated question is a strong hint about what the teacher likes to ask.</li>
+  <li>For normal distribution questions the answers use the printed z table (z rounded to two decimals), the way you will do it in the exam.</li>
+</ol>
+
+<h3 class="topic">A one week plan</h3>
+<div class="tw"><table>
+<tr><th>Day</th><th class="l">Topic</th><th class="l">Must be able to do</th></tr>
+<tr><td>1</td><td class="l">Statistics, probability basics</td><td class="l">Variance by hand, quartiles and outliers, correlation r, addition rule, conditional probability</td></tr>
+<tr><td>2</td><td class="l">Bayes, random variables</td><td class="l">Tree diagram for Bayes, E[X] and Var(X) from a table, rules for E and Var of aX+b</td></tr>
+<tr><td>3</td><td class="l">Distributions</td><td class="l">Binomial and Poisson formulas, converting X to z, reading the z table both ways</td></tr>
+<tr><td>4</td><td class="l">Sampling and tests</td><td class="l">Standard error, confidence interval, z test with p value</td></tr>
+<tr><td>5</td><td class="l">Calculus</td><td class="l">First principles, product, quotient and chain rules, sigmoid, gradient descent table, least squares</td></tr>
+<tr><td>6</td><td class="l">Linear algebra</td><td class="l">Gaussian elimination, rank and nullspace, basis test with determinant, matrix of a linear map, eigenvalues</td></tr>
+<tr><td>7</td><td class="l">Revision</td><td class="l">Redo the repeated questions with solutions hidden</td></tr>
+</table></div>
+
+<h3 class="topic">Syllabus topics the sheets do not cover</h3>
+<div class="concept"><h4>Check with your teacher or notes</h4>
+<p>These are in the syllabus but no tutorial or practice question touches them: evaluation metrics, maximum likelihood estimation, stochastic gradient descent, principal component analysis, and all of Module 5 (linear programming, simplex, primal and dual, integer and quadratic programming). Regression appears only once, as the least squares line in Tutorial 8 Q3. If any of these were taught in class, revise them from your lecture notes as well.</p></div>
+
+<h3 class="topic">Formulas worth memorising</h3>
+<div class="tw"><table>
+<tr><th class="l">Thing</th><th class="l">Formula</th></tr>
+<tr><td class="l">Sample variance</td><td class="l">\(s^2=\dfrac{\sum (x_i-\bar x)^2}{n-1}\)</td></tr>
+<tr><td class="l">Correlation</td><td class="l">\(r=\dfrac{\sum (x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum (x_i-\bar x)^2\,\sum (y_i-\bar y)^2}}\)</td></tr>
+<tr><td class="l">Addition rule</td><td class="l">\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\)</td></tr>
+<tr><td class="l">Conditional</td><td class="l">\(P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}\)</td></tr>
+<tr><td class="l">Bayes</td><td class="l">\(P(A\mid B)=\dfrac{P(B\mid A)P(A)}{P(B\mid A)P(A)+P(B\mid A^c)P(A^c)}\)</td></tr>
+<tr><td class="l">Expectation, variance</td><td class="l">\(E[X]=\sum x\,p(x)\), \(\ \mathrm{Var}(X)=E[X^2]-(E[X])^2\)</td></tr>
+<tr><td class="l">Linear change</td><td class="l">\(E[aX+b]=aE[X]+b\), \(\ \mathrm{Var}(aX+b)=a^2\mathrm{Var}(X)\)</td></tr>
+<tr><td class="l">Binomial</td><td class="l">\(P(X=k)=\binom nk p^k(1-p)^{n-k}\), mean \(np\), variance \(np(1-p)\)</td></tr>
+<tr><td class="l">Poisson</td><td class="l">\(P(X=k)=e^{-\lambda}\dfrac{\lambda^k}{k!}\), mean and variance both \(\lambda\)</td></tr>
+<tr><td class="l">Standardise</td><td class="l">\(Z=\dfrac{X-\mu}{\sigma}\), and for a sample mean \(Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}\)</td></tr>
+<tr><td class="l">Confidence interval</td><td class="l">\(\bar x\pm z_{\alpha/2}\dfrac{\sigma}{\sqrt n}\) with \(z=1.645,\ 1.96,\ 2.576\) for 90, 95, 99 percent</td></tr>
+<tr><td class="l">Gradient descent</td><td class="l">\(x_{k+1}=x_k-\alpha f'(x_k)\)</td></tr>
+<tr><td class="l">Eigenvalues</td><td class="l">\(\det(A-\lambda I)=0\), then solve \((A-\lambda I)v=0\)</td></tr>
+</table></div>
+</section>

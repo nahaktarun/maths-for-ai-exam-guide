@@ -1,0 +1,300 @@
+
+<section class="view" id="sampling">
+<h2>Sampling and tests</h2>
+<p class="lede">Tutorial 6, Sampling set, Hypothesis testing set. What a sample can tell you about the whole population, and how sure you can be.</p>
+<div class="bar"><button class="toggle" type="button">Hide solutions</button></div>
+
+<h3 class="topic">Sample mean and the central limit theorem</h3>
+<div class="concept"><h4>Idea</h4>
+<p>One person's cholesterol can be far from the population average. The average of 36 people is much steadier, because highs and lows cancel out. The bigger the sample, the steadier the average.</p>
+<p>If the population has mean \(\mu\) and standard deviation \(\sigma\), then the sample mean \(\bar X\) of \(n\) values has</p>
+\[E[\bar X]=\mu,\qquad SD(\bar X)=\frac{\sigma}{\sqrt n}\quad\text{(called the standard error)}\]
+<p>The <b>central limit theorem</b> adds: for a reasonably large n, \(\bar X\) is approximately normal, whatever the shape of the population. So</p>
+\[Z=\frac{\bar X-\mu}{\sigma/\sqrt n}\]
+<p>For a <b>total</b> of n values instead of an average: mean \(n\mu\), standard deviation \(\sigma\sqrt n\).</p>
+<p class="tip">Average: divide σ by √n. Total: multiply σ by √n. Mixing these up is the most common mistake in this chapter.</p></div>
+
+<article class="q"><span class="src">Tut 6 · Q1</span>
+<p class="qt">Population mean 128, SD 16. Find P(124 &lt; sample mean &lt; 132) for (a) n = 9 (b) n = 25 (c) n = 100.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The interval is the mean plus or minus 4, so \(z=\pm\dfrac{4}{16/\sqrt n}\) and the answer is \(2\Phi(z)-1\).</p>
+<div class="tw"><table>
+<tr><th>n</th><th>\(\sigma/\sqrt n\)</th><th>z</th><th>\(\Phi(z)\)</th><th>Probability</th></tr>
+<tr><td>9</td><td>5.33</td><td>0.75</td><td>0.7734</td><td>0.5468</td></tr>
+<tr><td>25</td><td>3.2</td><td>1.25</td><td>0.8944</td><td>0.7888</td></tr>
+<tr><td>100</td><td>1.6</td><td>2.50</td><td>0.9938</td><td>0.9876</td></tr>
+</table></div>
+<p class="ans">(a) 0.547 (b) 0.789 (c) 0.988</p>
+<p>Lesson: a larger sample makes it far more likely that the sample mean is close to the true mean.</p>
+</details></article>
+
+<article class="q"><span class="src">Sampling · Q1</span>
+<p class="qt">Cholesterol has mean 202 and SD 14. Find P(198 &lt; sample mean &lt; 206) for (a) n = 36 (b) n = 64.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) Standard error \(=\frac{14}{6}=2.333\). \(z=\frac{4}{2.333}=1.71\). \(2\Phi(1.71)-1=2(0.9564)-1=0.9128\)</p>
+<p>(b) Standard error \(=\frac{14}{8}=1.75\). \(z=\frac{4}{1.75}=2.29\). \(2\Phi(2.29)-1=2(0.9890)-1=0.9780\)</p>
+<p class="ans">(a) 0.913 (b) 0.978</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 6 · Q4</span>
+<p class="qt">Sample of 16 from a population with mean 100 and SD σ. Find P(96 &lt; sample mean &lt; 104) for σ = 16, 8, 4, 2, 1.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Standard error \(=\frac\sigma4\), so \(z=\dfrac{4}{\sigma/4}=\dfrac{16}{\sigma}\).</p>
+<div class="tw"><table>
+<tr><th>σ</th><th>z</th><th>\(2\Phi(z)-1\)</th></tr>
+<tr><td>16</td><td>1</td><td>0.6826</td></tr>
+<tr><td>8</td><td>2</td><td>0.9544</td></tr>
+<tr><td>4</td><td>4</td><td>0.9999</td></tr>
+<tr><td>2</td><td>8</td><td>≈ 1</td></tr>
+<tr><td>1</td><td>16</td><td>≈ 1</td></tr>
+</table></div>
+<p>Lesson: the less the population varies, the more a sample mean can be trusted.</p>
+</details></article>
+
+<article class="q"><span class="src">Sampling · Q4</span>
+<p class="qt">Nicotine content has mean 2.4 mg and SD 0.2 mg. For a sample of 100 cigarettes find P(sample mean &gt; 2.5) and P(sample mean &lt; 2.25).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Standard error \(=\frac{0.2}{\sqrt{100}}=0.02\).</p>
+<p>(a) \(z=\frac{2.5-2.4}{0.02}=5\). \(P(Z\gt5)\approx 0\) (about 0.0000003).</p>
+<p>(b) \(z=\frac{2.25-2.4}{0.02}=-7.5\). \(P(Z\lt-7.5)\approx 0\).</p>
+<p class="ans">Both are essentially 0.</p>
+<p>So if a sample of 100 really did average above 2.5, you would doubt the producer's claim. That reasoning is hypothesis testing.</p>
+</details></article>
+
+<article class="q"><span class="src">Sampling · Q5</span>
+<p class="qt">Bulb lifetime has mean 500 h and SD 60 h. Find P(sample mean of 20 bulbs &lt; 480).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Standard error \(=\frac{60}{\sqrt{20}}=13.42\). \(z=\frac{480-500}{13.42}=-1.49\).</p>
+\[P(Z\lt-1.49)=1-\Phi(1.49)=1-0.9319=0.0681\]
+<p class="ans">0.068</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 6 · Q2</span><span class="src">Sampling · Q2</span>
+<p class="qt">Developing one print takes mean 17 s with SD 0.8 s. For 100 prints find P(total time &gt; 1720 s) and P(1690 &lt; total &lt; 1710).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>A total, so mean \(=100(17)=1700\) and SD \(=0.8\sqrt{100}=8\).</p>
+<p>(a) \(z=\frac{1720-1700}{8}=2.5\). \(1-\Phi(2.5)=1-0.9938=0.0062\)</p>
+<p>(b) \(z=\pm\frac{10}{8}=\pm1.25\). \(2\Phi(1.25)-1=2(0.8944)-1=0.7888\)</p>
+<p class="ans">(a) 0.0062 (b) 0.789</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 6 · Q3</span><span class="src">Sampling · Q3</span>
+<p class="qt">Paper per job has mean 200 pages and SD 50. There are 2300 sheets and 10 jobs. Find P(the 10 jobs can be filled).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The jobs can be filled if the total paper needed is at most 2300.</p>
+<p>Total: mean \(=10(200)=2000\), SD \(=50\sqrt{10}=158.1\).</p>
+\[z=\frac{2300-2000}{158.1}=1.90,\qquad \Phi(1.90)=0.9713\]
+<p class="ans">About 0.971</p>
+</details></article>
+
+<h3 class="topic">Estimating variance from a sample</h3>
+<div class="concept"><h4>Idea</h4>
+<p>You usually cannot measure the whole population, so you estimate its variance from the sample using \(s^2\) with \(n-1\) on the bottom. Dividing by \(n-1\) corrects for the fact that a sample tends to look slightly less spread out than the population it came from.</p></div>
+
+<article class="q"><span class="src">Sampling · Q6</span>
+<p class="qt">Nine component sizes: 1211, 1224, 1197, 1208, 1220, 1216, 1213, 1198, 1197. Estimate the population variance and standard deviation.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Trick to keep numbers small: subtract 1200 from everything. Shifting does not change the spread.</p>
+<p>Shifted data: 11, 24, −3, 8, 20, 16, 13, −2, −3. Sum \(=84\), mean \(=\frac{84}{9}=9.33\) (so \(\bar x=1209.33\)).</p>
+<p>Sum of squares \(=121+576+9+64+400+256+169+4+9=1608\).</p>
+\[\sum(x_i-\bar x)^2=1608-\frac{84^2}{9}=1608-784=824\]
+\[s^2=\frac{824}{8}=103,\qquad s=\sqrt{103}=10.15\]
+<p class="ans">Variance ≈ 103, standard deviation ≈ 10.15</p>
+<p>Shortcut used: \(\sum(x-\bar x)^2=\sum x^2-\dfrac{(\sum x)^2}{n}\).</p>
+</details></article>
+
+<h3 class="topic">Confidence intervals for the mean (σ known)</h3>
+<div class="concept"><h4>Idea</h4>
+<p>A sample mean is a single best guess. A confidence interval turns it into a range: "the true mean is probably between here and here". A wider range lets you be more confident.</p>
+\[\bar x\ \pm\ z_{\alpha/2}\,\frac{\sigma}{\sqrt n}\]
+<div class="tw"><table>
+<tr><th>Confidence</th><td>90%</td><td>95%</td><td>99%</td></tr>
+<tr><th>\(z_{\alpha/2}\)</th><td>1.645</td><td>1.96</td><td>2.576</td></tr>
+</table></div>
+<p>The part after ± is the <b>margin of error</b>. The length of the interval is twice the margin.</p>
+<p>What "95% confident" means: if you repeated the sampling many times, about 95 out of 100 intervals built this way would contain the true mean.</p>
+<p><b>Sample size</b> for a margin of error at most E: \(n\ge\left(\dfrac{z\,\sigma}{E}\right)^2\), always rounded up.</p></div>
+
+<article class="q"><span class="src">Tut 6 · Q5</span>
+<p class="qt">A scale has normal error with SD 0.1. Five readings: 3.142, 3.163, 3.155, 3.150, 3.141. Find (a) 95% and (b) 99% confidence intervals for the true weight.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>\(\bar x=\dfrac{15.751}{5}=3.1502\). Standard error \(=\dfrac{0.1}{\sqrt5}=0.0447\).</p>
+<p>(a) \(3.1502\pm1.96(0.0447)=3.1502\pm0.0877\)</p>
+<p>(b) \(3.1502\pm2.576(0.0447)=3.1502\pm0.1152\)</p>
+<p class="ans">(a) (3.063, 3.238) (b) (3.035, 3.265)</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 6 · Q6</span><span class="src">Sampling · Q8</span>
+<p class="qt">Bulb lifetime SD is 100 h. A sample of 169 bulbs averaged 1350 h. Find 90%, 95% and 99% confidence intervals for the mean life.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Standard error \(=\dfrac{100}{\sqrt{169}}=\dfrac{100}{13}=7.692\).</p>
+<div class="tw"><table>
+<tr><th>Level</th><th>z</th><th>Margin</th><th>Interval</th></tr>
+<tr><td>90%</td><td>1.645</td><td>12.65</td><td>(1337.35, 1362.65)</td></tr>
+<tr><td>95%</td><td>1.96</td><td>15.08</td><td>(1334.92, 1365.08)</td></tr>
+<tr><td>99%</td><td>2.576</td><td>19.82</td><td>(1330.18, 1369.82)</td></tr>
+</table></div>
+<p>More confidence costs a wider interval.</p>
+</details></article>
+
+<article class="q"><span class="src">Sampling · Q7</span>
+<p class="qt">44 cigarettes average 1.74 mg nicotine and σ = 0.7 mg. (a) 95% confidence interval for μ? (b) How large a sample makes the 95% interval at most 0.3 mg long?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) Margin \(=1.96\cdot\dfrac{0.7}{\sqrt{44}}=1.96(0.1055)=0.207\).</p>
+\[1.74\pm0.207=(1.533,\ 1.947)\]
+<p>(b) Length \(=2(1.96)\dfrac{0.7}{\sqrt n}\le0.3\).</p>
+\[\sqrt n\ge\frac{2(1.96)(0.7)}{0.3}=9.147\ \Rightarrow\ n\ge83.7\]
+<p class="ans">(a) (1.533, 1.947) (b) n = 84</p>
+<p class="tip">Read carefully whether the question gives the length (full width) or the margin (half width). Here 0.3 is the full length. Always round n up.</p>
+</details></article>
+
+<article class="q"><span class="src">Sampling · Q9</span>
+<p class="qt">10 tyres average 28,400 miles. Lifetimes are normal with SD 3,300. Find a 95% confidence interval for the mean life.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Margin \(=1.96\cdot\dfrac{3300}{\sqrt{10}}=1.96(1043.6)=2045.4\)</p>
+<p class="ans">28,400 ± 2,045, that is (26,355, 30,445)</p>
+<p>The sample is small, but the population is stated to be normal and σ is known, so z is still correct.</p>
+</details></article>
+
+<article class="q"><span class="src">Sampling · Q10</span>
+<p class="qt">Test score SD is 11.3. A sample of 81 students has mean 74.6. Find a 90% confidence interval for the average score.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Margin \(=1.645\cdot\dfrac{11.3}{9}=1.645(1.2556)=2.065\)</p>
+<p class="ans">74.6 ± 2.07, that is (72.53, 76.67)</p>
+</details></article>
+
+<h3 class="topic">Hypothesis testing with the z test</h3>
+<div class="concept"><h4>Idea</h4>
+<p>It works like a court trial. The <b>null hypothesis</b> \(H_0\) is "nothing special is going on" and is presumed true, like innocence. You reject it only if the data would be very surprising under \(H_0\).</p>
+<p><b>Recipe</b></p>
+<ol>
+<li>Write \(H_0\) and \(H_1\). The thing someone is trying to <i>prove</i> goes in \(H_1\). The = sign always sits in \(H_0\).</li>
+<li>Compute the test statistic: how many standard errors is the sample mean from the claimed mean?
+\[z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}\]</li>
+<li>Find the <b>p value</b>: the probability, if \(H_0\) were true, of a result at least this extreme.
+<ul>
+<li>\(H_1:\mu\ne\mu_0\) (two-sided): \(p=2\,P(Z\gt|z|)\)</li>
+<li>\(H_1:\mu\gt\mu_0\): \(p=P(Z\gt z)\)</li>
+<li>\(H_1:\mu\lt\mu_0\): \(p=P(Z\lt z)\)</li>
+</ul></li>
+<li>Decide: if \(p\le\alpha\) (the significance level, usually 0.05 or 0.01) reject \(H_0\). Otherwise do not reject.</li>
+</ol>
+<p>Small p value means the data is hard to explain by chance alone, so the null hypothesis looks wrong.</p>
+<p>Same decision using critical values: two-sided, reject if \(|z|\gt1.96\) at 5% or \(|z|\gt2.576\) at 1%. One-sided, compare with 1.645 at 5% or 2.33 at 1%.</p>
+<p class="tip">Never write "accept H0" or "H0 is proved". Write "there is not enough evidence to reject H0".</p></div>
+
+<article class="q"><span class="src">Hypothesis · Q1</span>
+<p class="qt">Test H0: μ = 105 against H1: μ ≠ 105 with n = 9 and sample mean 100. Find the p value for σ = 5, 10, 15. When is H0 rejected at 5%? At 1%?</p>
+<details class="sol" open><summary>Solution</summary>
+\[z=\frac{100-105}{\sigma/\sqrt9}=\frac{-15}{\sigma},\qquad p=2P(Z\gt|z|)\]
+<div class="tw"><table>
+<tr><th>σ</th><th>z</th><th>p value</th><th>At 5%</th><th>At 1%</th></tr>
+<tr><td>5</td><td>−3.0</td><td>2(0.0013) = 0.0026</td><td>Reject</td><td>Reject</td></tr>
+<tr><td>10</td><td>−1.5</td><td>2(0.0668) = 0.1336</td><td>Do not reject</td><td>Do not reject</td></tr>
+<tr><td>15</td><td>−1.0</td><td>2(0.1587) = 0.3174</td><td>Do not reject</td><td>Do not reject</td></tr>
+</table></div>
+<p>The same gap of 5 is convincing when the data is tight (σ = 5) and unconvincing when it is noisy.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q2</span>
+<p class="qt">Repeat Q1 with the same sample mean but n = 36.</p>
+<details class="sol" open><summary>Solution</summary>
+\[z=\frac{100-105}{\sigma/6}=\frac{-30}{\sigma}\]
+<div class="tw"><table>
+<tr><th>σ</th><th>z</th><th>p value</th><th>At 5%</th><th>At 1%</th></tr>
+<tr><td>5</td><td>−6.0</td><td>≈ 0</td><td>Reject</td><td>Reject</td></tr>
+<tr><td>10</td><td>−3.0</td><td>0.0026</td><td>Reject</td><td>Reject</td></tr>
+<tr><td>15</td><td>−2.0</td><td>2(0.0228) = 0.0456</td><td>Reject</td><td>Do not reject</td></tr>
+</table></div>
+<p>With four times the data, z doubles. More data makes the same difference more convincing.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q10</span>
+<p class="qt">Test H0: μ = 15 against H1: μ ≠ 15 with n = 12 and sample mean 14.4. Find the p value for σ = 0.5, 1.0, 2.0.</p>
+<details class="sol" open><summary>Solution</summary>
+\[z=\frac{14.4-15}{\sigma/\sqrt{12}}=\frac{-0.6(3.464)}{\sigma}=\frac{-2.078}{\sigma}\]
+<div class="tw"><table>
+<tr><th>σ</th><th>z</th><th>p value</th></tr>
+<tr><td>0.5</td><td>−4.16</td><td>≈ 0.00003</td></tr>
+<tr><td>1.0</td><td>−2.08</td><td>2(0.0188) = 0.0376</td></tr>
+<tr><td>2.0</td><td>−1.04</td><td>2(0.1492) = 0.2984</td></tr>
+</table></div>
+<p class="ans">Reject at 5% for σ = 0.5 and σ = 1.0. At 1% only for σ = 0.5.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q5</span>
+<p class="qt">Population SD is 20. Test that the mean equals 50 using 64 observations. Find the p value if the sample mean is (a) 52.5 (b) 55.0 (c) 57.5.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>"Equal to 50" with no direction mentioned means a two-sided test. Standard error \(=\frac{20}{8}=2.5\).</p>
+<div class="tw"><table>
+<tr><th>Sample mean</th><th>z</th><th>p value</th></tr>
+<tr><td>52.5</td><td>1</td><td>0.3174</td></tr>
+<tr><td>55.0</td><td>2</td><td>0.0456</td></tr>
+<tr><td>57.5</td><td>3</td><td>0.0026</td></tr>
+</table></div>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q4</span>
+<p class="qt">Water use was normal with mean 360 and SD 40 gallons a day. A sample of 200 households averages 374. (a) Is this consistent with the historical mean at 5%? (b) p value?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>\(H_0:\mu=360\), \(H_1:\mu\ne360\) (we only ask whether it changed).</p>
+\[z=\frac{374-360}{40/\sqrt{200}}=\frac{14}{2.828}=4.95\]
+<p>(a) \(4.95\gt1.96\), so reject \(H_0\). The data is not consistent with a mean of 360.</p>
+<p>(b) \(p=2P(Z\gt4.95)\approx0.0000007\), practically 0.</p>
+<p class="ans">Reject H0. Water use has changed. p value ≈ 0.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q3</span>
+<p class="qt">Usual tomatoes have mean diameter 8.2 cm and SD 2.4 cm. A farmer claims larger ones. 36 of his tomatoes average 9.1 cm. Is the mean larger, at 5%?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The farmer wants to show "larger", so that is \(H_1\). \(H_0:\mu\le8.2\), \(H_1:\mu\gt8.2\).</p>
+\[z=\frac{9.1-8.2}{2.4/\sqrt{36}}=\frac{0.9}{0.4}=2.25\]
+\[p=P(Z\gt2.25)=1-0.9878=0.0122\]
+<p class="ans">p = 0.012 &lt; 0.05, so reject H0. The data supports the claim that the tomatoes are larger.</p>
+<p>Equivalent check: \(2.25\gt1.645\). About the word "prove" in the question: a test gives strong evidence, never certainty. There is still about a 1% chance of seeing this by luck.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q6</span>
+<p class="qt">A firm claims its cigarettes average less than 1.5 mg nicotine. 20 cigarettes average 1.42 mg and σ = 0.7. What can be concluded at 5%?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The firm wants to show "less than 1.5". \(H_0:\mu\ge1.5\), \(H_1:\mu\lt1.5\).</p>
+\[z=\frac{1.42-1.5}{0.7/\sqrt{20}}=\frac{-0.08}{0.1565}=-0.51\]
+\[p=P(Z\lt-0.51)=1-0.6950=0.305\]
+<p class="ans">p = 0.305 &gt; 0.05, so do not reject H0. The data does not establish the firm's claim.</p>
+<p>1.42 is below 1.5, but with only 20 cigarettes and this much variation, a result like that happens about 30% of the time by chance alone.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q7</span>
+<p class="qt">Salmon weights are normal with SD 1.2 lb. The hatchery claims the mean is at least 7.6 lb. 16 fish average 7.2 lb. Is this strong enough to reject the claim at (a) 5% (b) 1%? (c) p value?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Here the claim itself contains "at least", so the claim is \(H_0:\mu\ge7.6\) and we look for evidence of \(H_1:\mu\lt7.6\).</p>
+\[z=\frac{7.2-7.6}{1.2/\sqrt{16}}=\frac{-0.4}{0.3}=-1.33\]
+\[p=P(Z\lt-1.33)=1-0.9082=0.0918\]
+<p class="ans">(a) 0.092 &gt; 0.05, do not reject. (b) 0.092 &gt; 0.01, do not reject. (c) p ≈ 0.092</p>
+<p>The evidence is suggestive but not strong enough at either level.</p>
+</details></article>
+
+<h3 class="topic">Testing a proportion</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Same recipe, but the data is a count of yes or no items (defective or not). If the claimed proportion is \(p_0\) and the sample shows \(\hat p\) out of \(n\):</p>
+\[z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}\qquad\text{or equally}\qquad z=\frac{X-np_0}{\sqrt{np_0(1-p_0)}}\]
+<p>This comes from the binomial: the count X has mean \(np_0\) and variance \(np_0(1-p_0)\), and for large n it is approximately normal.</p></div>
+
+<article class="q"><span class="src">Hypothesis · Q8</span>
+<p class="qt">A manufacturer claims at most 2% of chips are defective. A sample of 400 has 13 defective (3.25%). Does this disprove the claim at 5%?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>\(H_0:p\le0.02\), \(H_1:p\gt0.02\). Under \(H_0\) the expected count is \(400(0.02)=8\) with SD \(\sqrt{400(0.02)(0.98)}=\sqrt{7.84}=2.8\).</p>
+\[z=\frac{13-8}{2.8}=1.79,\qquad p=P(Z\gt1.79)=1-0.9633=0.0367\]
+<p class="ans">p ≈ 0.037 &lt; 0.05, so reject H0. The sample is significant evidence against the 2% claim.</p>
+<p class="tip">This one is borderline. The exact binomial calculation gives P(X ≥ 13) = 0.062, which would not reject. The sheet says to assume a normal distribution, so present the z test above, and mention that the result is close to the cut-off if you have time.</p>
+</details></article>
+
+<article class="q"><span class="src">Hypothesis · Q9</span>
+<p class="qt">Historically 4% of components are defective. After a labour dispute a sample of 500 has 16 defective (3.2%). Is there significant evidence of a change at 5%?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>"Any change" means two-sided. \(H_0:p=0.04\), \(H_1:p\ne0.04\).</p>
+<p>Expected count \(=500(0.04)=20\), SD \(=\sqrt{500(0.04)(0.96)}=\sqrt{19.2}=4.38\).</p>
+\[z=\frac{16-20}{4.38}=-0.91,\qquad p=2P(Z\gt0.91)=2(0.1814)=0.363\]
+<p class="ans">p ≈ 0.36 &gt; 0.05, so do not reject H0. No significant evidence that the defect rate changed.</p>
+</details></article>
+</section>

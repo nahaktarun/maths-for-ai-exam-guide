@@ -1,0 +1,56 @@
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var views=[].slice.call(document.querySelectorAll('.view'));
+  var links=[].slice.call(document.querySelectorAll('nav.tabs a'));
+  function show(){
+    var id=(location.hash||'#start').slice(1);
+    if(!document.getElementById(id)||!views.some(function(v){return v.id===id;})) id='start';
+    views.forEach(function(v){v.classList.toggle('on',v.id===id);});
+    links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show); show();
+
+  // Hide or show every solution, for self-testing
+  var hidden=false, btns=[].slice.call(document.querySelectorAll('button.toggle'));
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    hidden=!hidden;
+    [].forEach.call(document.querySelectorAll('details.sol'),function(d){d.open=!hidden;});
+    btns.forEach(function(x){x.textContent=hidden?'Show solutions':'Hide solutions';});
+  });});
+
+  // Small line plots
+  var NS='http://www.w3.org/2000/svg', cols=['var(--accent)','var(--warn)','var(--good)'];
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e;}
+  [].forEach.call(document.querySelectorAll('svg.plot'),function(s){
+    var vb=s.getAttribute('viewBox').split(' ').map(Number), W=vb[2], H=vb[3], L=34, R=12, T=30, B=24;
+    var xr=s.dataset.x.split(',').map(Number), yr=s.dataset.y.split(',').map(Number);
+    function X(x){return L+(x-xr[0])/(xr[1]-xr[0])*(W-L-R);} function Y(y){return H-B-(y-yr[0])/(yr[1]-yr[0])*(H-T-B);}
+    (s.dataset.xt||'').split(',').map(Number).forEach(function(t){
+      s.appendChild(el('line',{x1:X(t),x2:X(t),y1:T,y2:H-B,stroke:'var(--line)','stroke-width':t===0?1.6:0.6}));
+      s.appendChild(el('text',{x:X(t),y:H-8,'text-anchor':'middle'},t));});
+    (s.dataset.yt||'').split(',').map(Number).forEach(function(t){
+      s.appendChild(el('line',{x1:L,x2:W-R,y1:Y(t),y2:Y(t),stroke:'var(--line)','stroke-width':t===0?1.6:0.6}));
+      s.appendChild(el('text',{x:L-5,y:Y(t)+4,'text-anchor':'end'},t));});
+    JSON.parse(s.dataset.f).forEach(function(f,i){
+      var fn=new Function('x','return '+f[1]), pts=[];
+      for(var j=0;j<=120;j++){var x=xr[0]+(xr[1]-xr[0])*j/120, y=fn(x); if(y>=yr[0]&&y<=yr[1]) pts.push(X(x).toFixed(1)+','+Y(y).toFixed(1));}
+      s.appendChild(el('polyline',{points:pts.join(' '),fill:'none',stroke:cols[i%3],'stroke-width':2.2}));
+      s.appendChild(el('line',{x1:L+i*125,x2:L+20+i*125,y1:14,y2:14,stroke:cols[i%3],'stroke-width':2.2}));
+      s.appendChild(el('text',{x:L+25+i*125,y:18,style:'fill:var(--ink)'},f[0]));
+    });
+    if(s.dataset.p){var p=s.dataset.p.split(',').map(Number);
+      s.appendChild(el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:'var(--ink)'}));
+      s.appendChild(el('text',{x:X(p[0])+8,y:Y(p[1])-7,style:'fill:var(--ink);font-weight:600'},'('+p[0]+', '+p[1]+')'));}
+  });
+
+  if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+
+<section class="view" id="calculus">
+<h2>Calculus</h2>
+<p class="lede">Tutorials 7 and 8. Slopes, how to find the lowest point of a function, and how machines learn by walking downhill.</p>
+<div class="bar"><button class="toggle" type="button">Hide solutions</button></div>
+
+<h3 class="topic">Straight lines and slope</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Slope is "rise over run": how much y goes up when x goes one step right.</p>
+\[m=\frac{y_2-y_1}{x_2-x_1}=\tan\theta\]
+<p>\(\theta\) is the angle the line makes with the x axis. Two ways to write the line: point-slope \(y-y_1=m(x-x_1)\) and slope-intercept \(y=mx+c\). A bigger \(|m|\) is a steeper line. Parallel lines have equal slopes.</p></div>
+
+<article class="q"><span class="src">Tut 7 · Q1</span>
+<p class="qt">A line passes through (2, −1) and (5, 8). (a) Slope (b) angle of inclination (c) equation in both forms (d) a second line passes through (0, 0) and (5, 8): which is steeper, and when would they be parallel?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(m=\dfrac{8-(-1)}{5-2}=\dfrac93=3\)</p>
+<p>(b) \(\theta=\tan^{-1}(3)=71.6^\circ\)</p>
+<p>(c) Point-slope using (2, −1): \(y+1=3(x-2)\). Expanding: \(y=3x-7\).</p>
+<p>(d) Second slope \(=\dfrac{8-0}{5-0}=1.6\). Since \(3\gt1.6\), the first line is steeper. They would be parallel only if the slopes were equal, \(m_1=m_2\).</p>
+<p class="ans">m = 3, θ = 71.6°, y + 1 = 3(x − 2), y = 3x − 7. First line is steeper.</p>
+</details></article>
+
+<h3 class="topic">Derivative from first principles</h3>
+<div class="concept"><h4>Idea</h4>
+<p>On a curve the slope changes from point to point. The derivative \(f'(x)\) is the slope at one exact point. To get it, take the slope between x and a nearby point \(x+h\), then let the gap h shrink to zero.</p>
+\[f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\]
+<p><b>Routine</b>: (1) write \(f(x+h)\), (2) subtract \(f(x)\), (3) simplify until an h cancels with the h underneath, (4) then put \(h=0\).</p>
+<p>Standard tricks for step 3: expand brackets (polynomials), common denominator (fractions), multiply by the conjugate (square roots), and for exponentials use \(\lim_{u\to0}\dfrac{e^u-1}{u}=1\).</p></div>
+
+<article class="q"><span class="src">Tut 7 · Q2</span>
+<p class="qt">Using only the definition, find \(f'(x)\) for (a) \(3x^2-5x+2\) (b) \(e^{2x}\) (c) \(\dfrac{1}{x+2}\) (d) \(\sqrt{3x+1}\).</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b> \(f(x+h)=3(x+h)^2-5(x+h)+2=3x^2+6xh+3h^2-5x-5h+2\)</p>
+\[\frac{f(x+h)-f(x)}{h}=\frac{6xh+3h^2-5h}{h}=6x+3h-5\ \to\ 6x-5\]
+<p><b>(b)</b> \(e^{2(x+h)}=e^{2x}e^{2h}\), so</p>
+\[\frac{e^{2x}e^{2h}-e^{2x}}{h}=e^{2x}\cdot\frac{e^{2h}-1}{h}=e^{2x}\cdot2\cdot\frac{e^{2h}-1}{2h}\ \to\ 2e^{2x}\]
+<p>because \(\dfrac{e^{u}-1}{u}\to1\) with \(u=2h\).</p>
+<p><b>(c)</b> Common denominator:</p>
+\[\frac1h\left[\frac{1}{x+h+2}-\frac{1}{x+2}\right]=\frac1h\cdot\frac{(x+2)-(x+h+2)}{(x+h+2)(x+2)}=\frac{-1}{(x+h+2)(x+2)}\ \to\ -\frac{1}{(x+2)^2}\]
+<p><b>(d)</b> Multiply top and bottom by the conjugate:</p>
+\[\frac{\sqrt{3x+3h+1}-\sqrt{3x+1}}{h}\cdot\frac{\sqrt{3x+3h+1}+\sqrt{3x+1}}{\sqrt{3x+3h+1}+\sqrt{3x+1}}=\frac{3h}{h\left(\sqrt{3x+3h+1}+\sqrt{3x+1}\right)}\ \to\ \frac{3}{2\sqrt{3x+1}}\]
+<p class="ans">(a) \(6x-5\) (b) \(2e^{2x}\) (c) \(-\dfrac{1}{(x+2)^2}\) (d) \(\dfrac{3}{2\sqrt{3x+1}}\)</p>
+<p>Check each with the ordinary rules. For example (d) is the chain rule: \(\frac12(3x+1)^{-1/2}\cdot3\).</p>
+</details></article>
+
+<h3 class="topic">Differentiation rules</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Nobody uses the limit every time. These rules cover almost everything:</p>
+<div class="tw"><table>
+<tr><th class="l">Rule</th><th class="l">Formula</th><th class="l">When</th></tr>
+<tr><td class="l">Power</td><td class="l">\((x^n)'=nx^{n-1}\)</td><td class="l">powers of x</td></tr>
+<tr><td class="l">Product</td><td class="l">\((uv)'=u'v+uv'\)</td><td class="l">two functions multiplied</td></tr>
+<tr><td class="l">Quotient</td><td class="l">\(\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}\)</td><td class="l">one function divided by another</td></tr>
+<tr><td class="l">Chain</td><td class="l">\(\big(f(g(x))\big)'=f'(g(x))\,g'(x)\)</td><td class="l">a function inside a function</td></tr>
+</table></div>
+<p>Basic derivatives: \((e^x)'=e^x\), \((\ln x)'=\frac1x\), \((\sin x)'=\cos x\), \((\cos x)'=-\sin x\).</p>
+<p>Chain rule in words: differentiate the outside, keep the inside as it is, then multiply by the derivative of the inside. So \((e^{g})'=e^{g}g'\) and \((\ln g)'=\dfrac{g'}{g}\).</p></div>
+
+<article class="q"><span class="src">Tut 7 · Q3</span>
+<p class="qt">Find \(f'(x)\) for (a) \(x^3e^{-2x}\) (b) \(\dfrac{\sin x}{1+\cos x}\) (c) \(\ln(1+e^{-x})\) (d) \(e^{-x^2/2}\).</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a) Product rule</b> with \(u=x^3\), \(v=e^{-2x}\), so \(u'=3x^2\), \(v'=-2e^{-2x}\):</p>
+\[f'(x)=3x^2e^{-2x}-2x^3e^{-2x}=x^2e^{-2x}(3-2x)\]
+<p><b>(b) Quotient rule</b> with \(u=\sin x\), \(v=1+\cos x\), so \(u'=\cos x\), \(v'=-\sin x\):</p>
+\[f'(x)=\frac{\cos x(1+\cos x)+\sin^2x}{(1+\cos x)^2}=\frac{\cos x+\cos^2x+\sin^2x}{(1+\cos x)^2}=\frac{1+\cos x}{(1+\cos x)^2}=\frac{1}{1+\cos x}\]
+<p>using \(\sin^2x+\cos^2x=1\).</p>
+<p><b>(c) Chain rule</b>, \(\ln g\) with \(g=1+e^{-x}\), \(g'=-e^{-x}\):</p>
+\[f'(x)=\frac{-e^{-x}}{1+e^{-x}}=-\frac{1}{1+e^{x}}\]
+<p>(multiply top and bottom by \(e^{x}\) for the second form).</p>
+<p><b>(d) Chain rule</b>, \(e^{g}\) with \(g=-\frac{x^2}2\), \(g'=-x\):</p>
+\[f'(x)=-x\,e^{-x^2/2}\]
+<p class="ans">(a) \(x^2e^{-2x}(3-2x)\) (b) \(\dfrac{1}{1+\cos x}\) (c) \(-\dfrac{1}{1+e^{x}}\) (d) \(-x\,e^{-x^2/2}\)</p>
+<p>Part (d) is the shape of the normal bell curve. Its slope is zero at x = 0, the top of the bell.</p>
+</details></article>
+
+<h3 class="topic">The sigmoid function</h3>
+<div class="concept"><h4>Idea</h4>
+<p>The sigmoid squashes any number into the range 0 to 1, so its output can be read as a probability. Large positive inputs go near 1, large negative inputs go near 0, and 0 goes to exactly 0.5. It is the heart of logistic regression and a classic neural network activation.</p>
+\[\sigma(x)=\frac{1}{1+e^{-x}},\qquad \sigma'(x)=\sigma(x)\big(1-\sigma(x)\big)\]
+<p>The derivative is special because it can be written using σ itself, which makes training cheap to compute.</p></div>
+
+<article class="q"><span class="src">Tut 7 · Q4</span>
+<p class="qt">For \(\sigma(x)=\dfrac{1}{1+e^{-x}}\): (a) find σ′(x) (b) draw σ and σ′ (c) prove σ(−x) = 1 − σ(x) (d) show σ″ = σ′(1 − 2σ) and prove that σ′ has maximum 1/4 at x = 0.</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b> Write \(\sigma=(1+e^{-x})^{-1}\) and use the chain rule:</p>
+\[\sigma'(x)=-(1+e^{-x})^{-2}\cdot(-e^{-x})=\frac{e^{-x}}{(1+e^{-x})^2}\]
+<p>Split it into two factors:</p>
+\[\sigma'(x)=\frac{1}{1+e^{-x}}\cdot\frac{e^{-x}}{1+e^{-x}}=\sigma(x)\big(1-\sigma(x)\big)\]
+<p>since \(1-\sigma(x)=\dfrac{1+e^{-x}-1}{1+e^{-x}}=\dfrac{e^{-x}}{1+e^{-x}}\).</p>
+<p><b>(b)</b> σ is an S-shaped curve rising from 0 to 1 through the point (0, 0.5). σ′ is a small bell, always positive, with its peak of 0.25 at x = 0 and almost 0 far from the origin.</p>
+<svg class="plot" viewBox="0 0 520 240" data-x="-7,7" data-y="-0.1,1.1" data-xt="-6,-4,-2,0,2,4,6" data-yt="0,0.25,0.5,1" data-f='[["σ(x)","1/(1+Math.exp(-x))"],["σ′(x)","Math.exp(-x)/Math.pow(1+Math.exp(-x),2)"]]' role="img" aria-label="Graph of the sigmoid and its derivative"></svg>
+<p><b>(c)</b></p>
+\[\sigma(-x)=\frac{1}{1+e^{x}}=\frac{e^{-x}}{e^{-x}+1}=1-\sigma(x)\]
+<p>(multiply top and bottom by \(e^{-x}\), then use the expression for \(1-\sigma\) from part a). Meaning: the curve is symmetric about the point (0, 0.5).</p>
+<p><b>(d)</b> Differentiate \(\sigma'=\sigma(1-\sigma)=\sigma-\sigma^2\):</p>
+\[\sigma''=\sigma'-2\sigma\sigma'=\sigma'(1-2\sigma)\]
+<p>Now find where σ′ is largest. Set its derivative σ″ to zero. Since \(\sigma'\gt0\) always, we need \(1-2\sigma=0\), so \(\sigma(x)=\frac12\), which happens only at \(x=0\).</p>
+<ul>
+<li>For \(x\lt0\): \(\sigma\lt\frac12\), so \(\sigma''\gt0\) and σ′ is increasing.</li>
+<li>For \(x\gt0\): \(\sigma\gt\frac12\), so \(\sigma''\lt0\) and σ′ is decreasing.</li>
+</ul>
+<p>σ′ rises up to x = 0 and falls after it, so x = 0 is its maximum, with value</p>
+\[\sigma'(0)=\sigma(0)\big(1-\sigma(0)\big)=\tfrac12\cdot\tfrac12=\tfrac14\]
+<p class="ans">σ′ = σ(1 − σ), with maximum value 1/4 at x = 0.</p>
+<p>Why this matters in AI: the slope of the sigmoid is never more than 0.25, and is nearly 0 for large inputs. Multiplying many such small slopes through a deep network is the vanishing gradient problem.</p>
+</details></article>
+
+<h3 class="topic">Maxima and minima of one variable</h3>
+<div class="concept"><h4>Idea</h4>
+<p>At the top of a hill or the bottom of a valley the ground is flat, so the slope is zero. These flat spots are <b>critical points</b>: solve \(f'(x)=0\).</p>
+<p>The <b>second derivative test</b> tells you which kind:</p>
+<ul>
+<li>\(f''\gt0\): the curve bends upward like a cup, a <b>minimum</b>.</li>
+<li>\(f''\lt0\): bends downward like a cap, a <b>maximum</b>.</li>
+<li>\(f''=0\): the test says nothing. Check the sign of \(f'\) just before and just after the point.</li>
+</ul></div>
+
+<article class="q"><span class="src">Tut 7 · Q5</span>
+<p class="qt">Find and classify the critical points of (a) f(x) = x⁴ − 4x³ + 10 (b) f(x) = x + 4/x on x &gt; 0, then on x &lt; 0.</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b> \(f'(x)=4x^3-12x^2=4x^2(x-3)=0\) gives \(x=0\) and \(x=3\).</p>
+<p>\(f''(x)=12x^2-24x\).</p>
+<ul>
+<li>\(x=3\): \(f''(3)=108-72=36\gt0\), a local minimum, with \(f(3)=81-108+10=-17\).</li>
+<li>\(x=0\): \(f''(0)=0\), the test fails. Look at \(f'=4x^2(x-3)\): just left of 0 it is negative, just right of 0 it is still negative. The function goes down, flattens, and keeps going down. So x = 0 is neither a maximum nor a minimum. It is a flat inflection point.</li>
+</ul>
+<p class="ans">(a) Minimum at x = 3 with f = −17 (also the global minimum). x = 0 is a critical point but not an extremum.</p>
+<p><b>(b)</b> \(f'(x)=1-\dfrac4{x^2}=0\) gives \(x^2=4\), so \(x=\pm2\). \(f''(x)=\dfrac{8}{x^3}\).</p>
+<ul>
+<li>On \(x\gt0\): \(x=2\), \(f''(2)=1\gt0\), a minimum, with \(f(2)=2+2=4\).</li>
+<li>On \(x\lt0\): \(x=-2\), \(f''(-2)=-1\lt0\), a maximum, with \(f(-2)=-2-2=-4\).</li>
+</ul>
+<p class="ans">(b) Minimum 4 at x = 2. Maximum −4 at x = −2.</p>
+<p>Odd but true: the "maximum" value −4 is smaller than the "minimum" value 4. They live on separate pieces of the graph, because the function is not defined at x = 0.</p>
+</details></article>
+
+<h3 class="topic">Partial derivatives</h3>
+<div class="concept"><h4>Idea</h4>
+<p>When a function depends on several variables, a partial derivative asks: if I change only x and freeze everything else, how fast does f change? So \(f_x\) is found by treating y as an ordinary constant, and \(f_y\) by treating x as a constant.</p>
+<p>Second partials: \(f_{xx}\) (differentiate with respect to x twice), \(f_{yy}\), and the mixed ones \(f_{xy}\), \(f_{yx}\), which come out equal for all normal functions.</p>
+<p>The <b>gradient</b> is the list of first partials \(\nabla f=(f_x,f_y)\). It points in the direction of steepest uphill. The <b>Hessian</b> is the table of second partials:</p>
+\[H=\begin{bmatrix}f_{xx} & f_{xy}\\ f_{yx} & f_{yy}\end{bmatrix}\]</div>
+
+<article class="q"><span class="src">Tut 8 · Q1a</span>
+<p class="qt">For f(x, y) = x³y² − 4xy + y³ compute f_x, f_y, f_xx, f_yy, f_xy, f_yx.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Treat y as a number: \(f_x=3x^2y^2-4y\).</p>
+<p>Treat x as a number: \(f_y=2x^3y-4x+3y^2\).</p>
+<p>Differentiate again:</p>
+\[f_{xx}=6xy^2,\qquad f_{yy}=2x^3+6y,\qquad f_{xy}=6x^2y-4,\qquad f_{yx}=6x^2y-4\]
+<p class="ans">f_xy = f_yx = 6x²y − 4, as expected.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 8 · Q1b</span>
+<p class="qt">For \(f(x,y)=e^{x^2-y}\) compute both first partials and write the Hessian.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Chain rule: the derivative of \(e^{g}\) is \(e^{g}\) times the derivative of g, where \(g=x^2-y\).</p>
+\[f_x=2x\,e^{x^2-y},\qquad f_y=-e^{x^2-y}\]
+<p>Second partials (product rule for \(f_{xx}\)):</p>
+\[f_{xx}=2e^{x^2-y}+2x\cdot2x\,e^{x^2-y}=(2+4x^2)e^{x^2-y},\qquad f_{xy}=-2x\,e^{x^2-y},\qquad f_{yy}=e^{x^2-y}\]
+\[H=e^{x^2-y}\begin{bmatrix}2+4x^2 & -2x\\ -2x & 1\end{bmatrix}\]
+</details></article>
+
+<article class="q"><span class="src">Tut 8 · Q1c</span>
+<p class="qt">Loss L(w₁, w₂, b) = (w₁x₁ + w₂x₂ + b − y)². Find the three partial derivatives, then evaluate at w₁ = w₂ = b = 0 for x₁ = 2, x₂ = −1, y = 3.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Call the inside the error: \(e=w_1x_1+w_2x_2+b-y\), so \(L=e^2\). By the chain rule each partial is \(2e\) times the derivative of e with respect to that variable.</p>
+\[\frac{\partial L}{\partial w_1}=2e\,x_1,\qquad \frac{\partial L}{\partial w_2}=2e\,x_2,\qquad \frac{\partial L}{\partial b}=2e\]
+<p>At the given point: \(e=0+0+0-3=-3\).</p>
+\[\frac{\partial L}{\partial w_1}=2(-3)(2)=-12,\qquad \frac{\partial L}{\partial w_2}=2(-3)(-1)=6,\qquad \frac{\partial L}{\partial b}=2(-3)=-6\]
+<p class="ans">Gradient = (−12, 6, −6)</p>
+<p>Reading it: the prediction (0) is below the target (3). Gradient descent moves against the gradient, so it will raise \(w_1\), lower \(w_2\) and raise b. All three changes push the prediction up, which is what we want.</p>
+</details></article>
+
+<h3 class="topic">Gradient descent</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Imagine standing on a hillside in fog and wanting to reach the valley. You feel the slope under your feet and take a step downhill. Repeat. That is gradient descent.</p>
+\[x_{k+1}=x_k-\alpha\,f'(x_k)\]
+<ul>
+<li>\(f'(x_k)\) is the slope where you stand. Subtracting it moves you downhill.</li>
+<li>\(\alpha\) is the <b>learning rate</b>, the step size. Too small is slow. Too large overshoots and can diverge.</li>
+<li>Near the minimum the slope is close to zero, so the steps shrink by themselves.</li>
+</ul>
+<p>With many variables, replace \(f'\) by the gradient. <b>Stochastic</b> gradient descent uses the gradient from one random training example (or a small batch) per step instead of the whole dataset: noisier steps, but much cheaper.</p></div>
+
+<article class="q"><span class="src">Tut 8 · Q2</span>
+<p class="qt">f(x) = x² − 4x + 5. (a) Find the exact minimiser and minimum value. (b) With x₀ = 0 and α = 0.1 carry out five iterations and tabulate k, x_k, f′(x_k), f(x_k).</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b> \(f'(x)=2x-4=0\) gives \(x=2\). \(f''(x)=2\gt0\), so it is a minimum. \(f(2)=4-8+5=1\).</p>
+<p class="ans">Minimum value 1 at x = 2</p>
+<p><b>(b)</b> Update: \(x_{k+1}=x_k-0.1(2x_k-4)\). First step: \(x_1=0-0.1(-4)=0.4\).</p>
+<div class="tw"><table>
+<tr><th>k</th><th>\(x_k\)</th><th>\(f'(x_k)=2x_k-4\)</th><th>\(f(x_k)\)</th></tr>
+<tr><td>0</td><td>0.0000</td><td>−4.0000</td><td>5.0000</td></tr>
+<tr><td>1</td><td>0.4000</td><td>−3.2000</td><td>3.5600</td></tr>
+<tr><td>2</td><td>0.7200</td><td>−2.5600</td><td>2.6384</td></tr>
+<tr><td>3</td><td>0.9760</td><td>−2.0480</td><td>2.0486</td></tr>
+<tr><td>4</td><td>1.1808</td><td>−1.6384</td><td>1.6711</td></tr>
+<tr><td>5</td><td>1.3446</td><td>−1.3107</td><td>1.4295</td></tr>
+</table></div>
+<p>The iterates creep towards 2 and f falls towards 1. Each step closes 20% of the remaining gap: the update simplifies to \(x_{k+1}=0.8x_k+0.4\), so the distance to 2 is multiplied by 0.8 every time.</p>
+<p class="tip">Fast way to fill the table: each new slope is 0.8 times the previous slope, and f(x) = (x − 2)² + 1.</p>
+</details></article>
+
+<h3 class="topic">Least squares line and the two-variable minimum test</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Fitting a line \(y=mx+b\) to data means choosing m and b so the line passes as close to the points as possible. "Close" is measured by the vertical gaps (residuals), squared and added up:</p>
+\[E(m,b)=\sum\big(mx_i+b-y_i\big)^2\]
+<p>To minimise a function of two variables, set <b>both</b> partial derivatives to zero and solve the two equations together. This is linear regression.</p>
+<p><b>Second derivative test in two variables</b>: compute \(D=E_{mm}E_{bb}-E_{mb}^2\) at the point.</p>
+<ul>
+<li>\(D\gt0\) and \(E_{mm}\gt0\): minimum.</li>
+<li>\(D\gt0\) and \(E_{mm}\lt0\): maximum.</li>
+<li>\(D\lt0\): saddle point (a mountain pass, up one way and down another).</li>
+<li>\(D=0\): no conclusion.</li>
+</ul></div>
+
+<article class="q"><span class="src">Tut 8 · Q3</span>
+<p class="qt">Data (x, y): (0, 1), (1, 3), (2, 4), (3, 6). Fit y = mx + b by least squares. (a) Expand E(m, b) (b) solve for m and b (c) confirm a minimum with the second derivative test (d) find the minimum cost and the residuals.</p>
+<details class="sol" open><summary>Solution</summary>
+<p><b>(a)</b> One squared gap per data point:</p>
+\[E=(b-1)^2+(m+b-3)^2+(2m+b-4)^2+(3m+b-6)^2\]
+<p>Collect terms by type:</p>
+<ul>
+<li>\(m^2\): \(0+1+4+9=14\)</li>
+<li>\(b^2\): \(1+1+1+1=4\)</li>
+<li>\(mb\): \(2(0+1+2+3)=12\)</li>
+<li>\(m\): \(-2(0\cdot1+1\cdot3+2\cdot4+3\cdot6)=-58\)</li>
+<li>\(b\): \(-2(1+3+4+6)=-28\)</li>
+<li>constant: \(1+9+16+36=62\)</li>
+</ul>
+\[E(m,b)=14m^2+4b^2+12mb-58m-28b+62\]
+<p><b>(b)</b></p>
+\[\frac{\partial E}{\partial m}=28m+12b-58=0,\qquad \frac{\partial E}{\partial b}=12m+8b-28=0\]
+<p>Simplify to \(14m+6b=29\) and \(3m+2b=7\). Multiply the second by 3: \(9m+6b=21\). Subtract: \(5m=8\), so \(m=1.6\). Then \(2b=7-4.8\), so \(b=1.1\).</p>
+<p class="ans">Best line: y = 1.6x + 1.1</p>
+<p><b>(c)</b> \(E_{mm}=28\), \(E_{bb}=8\), \(E_{mb}=12\).</p>
+\[D=28(8)-12^2=224-144=80\gt0,\qquad E_{mm}=28\gt0\]
+<p>So the point is a minimum.</p>
+<p><b>(d)</b> Residual = actual y minus predicted y.</p>
+<div class="tw"><table>
+<tr><th>x</th><th>y</th><th>predicted \(1.6x+1.1\)</th><th>residual</th><th>squared</th></tr>
+<tr><td>0</td><td>1</td><td>1.1</td><td>−0.1</td><td>0.01</td></tr>
+<tr><td>1</td><td>3</td><td>2.7</td><td>0.3</td><td>0.09</td></tr>
+<tr><td>2</td><td>4</td><td>4.3</td><td>−0.3</td><td>0.09</td></tr>
+<tr><td>3</td><td>6</td><td>5.9</td><td>0.1</td><td>0.01</td></tr>
+</table></div>
+<p class="ans">Minimum cost E = 0.2. The points at x = 1 and x = 2 are fitted worst (gap 0.3 each).</p>
+<p>Checks: the residuals add to 0, which is always true for a least squares line with an intercept. Shortcut formulas give the same line: \(m=\dfrac{S_{xy}}{S_{xx}}=\dfrac{8}{5}=1.6\) and \(b=\bar y-m\bar x=3.5-1.6(1.5)=1.1\).</p>
+</details></article>
+</section>

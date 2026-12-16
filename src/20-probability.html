@@ -1,0 +1,434 @@
+
+<section class="view" id="probability">
+<h2>Probability</h2>
+<p class="lede">Tutorials 2 and 3, Practice set Q1 to Q15. Counting chances, updating them with new information, and averaging over outcomes.</p>
+<div class="bar"><button class="toggle" type="button">Hide solutions</button></div>
+
+<h3 class="topic">Sample space and events</h3>
+<div class="concept"><h4>Idea</h4>
+<p>The <b>sample space</b> is the full list of things that can happen. An <b>event</b> is any group of outcomes you care about. When all outcomes are equally likely,</p>
+\[P(E)=\frac{\text{outcomes in }E}{\text{total outcomes}}\]
+<p>Two events are <b>disjoint</b> (mutually exclusive) if they can never happen together. Test: can I find one outcome that is in both? If yes, not disjoint.</p></div>
+
+<article class="q"><span class="src">Tut 2 · Q1</span>
+<p class="qt">A coin is flipped three times. (a) Sample space? (b) Event that tails occur more often than heads?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) Each flip has 2 results, so \(2^3=8\) outcomes:</p>
+<p>\(S=\{HHH,\ HHT,\ HTH,\ THH,\ HTT,\ THT,\ TTH,\ TTT\}\)</p>
+<p>(b) More tails than heads means 2 or 3 tails:</p>
+<p class="ans">E = {HTT, THT, TTH, TTT}</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q2</span>
+<p class="qt">Are E and F disjoint? (a) die even, die odd (b) die is 3, die even (c) born in US, US citizen (d) man over 30, married over 30 years (e) car made in US, car made abroad.</p>
+<details class="sol" open><summary>Solution</summary>
+<ol class="parts">
+<li><b>Disjoint.</b> No number is both even and odd.</li>
+<li><b>Disjoint.</b> 3 is not even.</li>
+<li><b>Not disjoint.</b> Most people born in the US are also citizens, so both can be true.</li>
+<li><b>Not disjoint.</b> A 60 year old man married for 35 years is in both.</li>
+<li><b>Disjoint.</b> A car is made in one place or the other.</li>
+</ol>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q5</span>
+<p class="qt">One card from 52. Probability it is (a) an ace (b) not an ace (c) a spade (d) the ace of spades.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) 4 aces: \(\frac{4}{52}=\frac{1}{13}\). (b) Complement: \(1-\frac1{13}=\frac{12}{13}\). (c) 13 spades: \(\frac{13}{52}=\frac14\). (d) One such card: \(\frac1{52}\).</p>
+<p class="ans">1/13, 12/13, 1/4, 1/52</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q6</span>
+<p class="qt">5 girls and 4 boys line up at random. (a) P(second position is a boy) (b) P(Charles is second).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Every one of the 9 people is equally likely to land in position two. Being second is no different from being first.</p>
+<p>(a) 4 of the 9 are boys: \(\frac49\). (b) Charles is 1 of 9: \(\frac19\).</p>
+<p class="ans">(a) 4/9 (b) 1/9</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q3</span>
+<p class="qt">Two people are chosen from 4 women and 6 men. (a) P(both women) (b) P(one woman and one man).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Count pairs. Total pairs \(=\binom{10}{2}=45\).</p>
+<p>(a) Pairs of women \(=\binom42=6\), so \(\frac{6}{45}=\frac{2}{15}\).</p>
+<p>(b) Pick one woman and one man: \(4\times 6=24\) pairs, so \(\frac{24}{45}=\frac{8}{15}\).</p>
+<p class="ans">(a) 2/15 ≈ 0.133 (b) 8/15 ≈ 0.533</p>
+<p>Check by another route: \(P(\text{both women})=\frac{4}{10}\cdot\frac{3}{9}=\frac{12}{90}=\frac{2}{15}\).</p>
+</details></article>
+
+<h3 class="topic">Addition rule: "at least one" and "neither"</h3>
+<div class="concept"><h4>Idea</h4>
+<p>If you add P(A) and P(B), the people who are in both get counted twice, so subtract them once.</p>
+\[P(A\cup B)=P(A)+P(B)-P(A\cap B),\qquad P(\text{neither})=1-P(A\cup B)\]
+<p>Spot it by the words "at least one", "either ... or", "neither".</p></div>
+
+<article class="q"><span class="src">Tut 2 · Q3</span><span class="src">Practice · Q2</span>
+<p class="qt">22% carry American Express, 58% carry VISA, 14% carry both. (a) P(at least one card) (b) Proportion with neither.</p>
+<details class="sol" open><summary>Solution</summary>
+\[P(A\cup V)=0.22+0.58-0.14=0.66,\qquad P(\text{neither})=1-0.66=0.34\]
+<p class="ans">(a) 0.66 (b) 0.34</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q4</span>
+<p class="qt">Weld defects: P(A) = 0.064, P(B) = 0.043, P(both) = 0.025. Find the proportion with (a) either defect (b) neither.</p>
+<details class="sol" open><summary>Solution</summary>
+\[P(A\cup B)=0.064+0.043-0.025=0.082,\qquad 1-0.082=0.918\]
+<p class="ans">(a) 0.082 (b) 0.918</p>
+</details></article>
+
+<h3 class="topic">Conditional probability</h3>
+<div class="concept"><h4>Idea</h4>
+<p>"Given B" means you already know B happened. So throw away every outcome where B is false. B becomes your new, smaller world, and you ask how much of that world also has A.</p>
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]
+<p>With equally likely outcomes: count the outcomes in B, then count how many of those are also in A.</p></div>
+
+<article class="q"><span class="src">Tut 2 · Q7</span><span class="src">Practice · Q1</span>
+<p class="qt">A coin is flipped twice. Find P(both heads) given (a) the first flip is heads (b) at least one flip is heads.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) New world: \(\{HH, HT\}\). One of the two is HH: \(\frac12\).</p>
+<p>(b) New world: \(\{HH, HT, TH\}\). One of the three is HH: \(\frac13\).</p>
+<p class="ans">(a) 1/2 (b) 1/3</p>
+<p class="tip">The two answers differ. "First is heads" and "at least one is heads" are different pieces of information. This is a classic trap.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q8</span>
+<p class="qt">Two cards are drawn from 52. Find P(both aces | they are of different suits).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Two aces always have different suits, so "both aces and different suits" is just "both aces".</p>
+\[P(\text{both aces})=\frac{4}{52}\cdot\frac{3}{51}=\frac{1}{221}\]
+<p>Different suits: the first card is anything, the second must be one of the 39 cards of other suits out of 51 left: \(\frac{39}{51}\).</p>
+\[P=\frac{1/221}{39/51}=\frac{51}{221\times 39}=\frac{1}{169}\]
+<p class="ans">1/169 ≈ 0.0059</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q9</span>
+<p class="qt">Two fair dice. (a) P(at least one 6) (b) P(at least one 6 | sum is 9) (c) P(at least one 6 | sum is 10).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) Easier through the complement. \(P(\text{no 6})=\frac56\cdot\frac56=\frac{25}{36}\), so \(P(\text{at least one 6})=\frac{11}{36}\).</p>
+<p>(b) Sum 9: \((3,6),(4,5),(5,4),(6,3)\). Two of the four contain a 6: \(\frac24=\frac12\).</p>
+<p>(c) Sum 10: \((4,6),(5,5),(6,4)\). Two of the three contain a 6: \(\frac23\).</p>
+<p class="ans">(a) 11/36 (b) 1/2 (c) 2/3</p>
+</details></article>
+
+<h3 class="topic">Independence</h3>
+<div class="concept"><h4>Idea</h4>
+<p>Two events are independent if knowing one happened tells you nothing about the other. A coin does not remember its last flip.</p>
+\[A,\ B\text{ independent}\iff P(A\cap B)=P(A)\,P(B)\]
+<p>To test independence: compute the three numbers \(P(A)\), \(P(B)\), \(P(A\cap B)\) and see if the product matches. For independent events, "and" means multiply.</p>
+<p class="tip">Independent is not the same as disjoint. Disjoint events with non-zero probability are strongly dependent: if one happens the other cannot.</p></div>
+
+<article class="q"><span class="src">Tut 2 · Q10</span>
+<p class="qt">One card from 52. A = ace, B = spade. Show A and B are independent.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>\(P(A)=\frac{4}{52}=\frac1{13}\), \(P(B)=\frac{13}{52}=\frac14\). \(A\cap B\) is the ace of spades, so \(P(A\cap B)=\frac{1}{52}\).</p>
+\[P(A)P(B)=\frac1{13}\cdot\frac14=\frac1{52}=P(A\cap B)\]
+<p class="ans">The product rule holds, so A and B are independent.</p>
+<p>In words: knowing the card is a spade leaves the chance of an ace at 1 in 13.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q13</span><span class="src">Practice · Q4</span>
+<p class="qt">Two dice. A = first die is 3, B = sum is 8, C = sum is 7. (a) Are A and B independent? (b) Are A and C independent?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>\(P(A)=\frac16\). Sum 8 has 5 outcomes \((2,6),(3,5),(4,4),(5,3),(6,2)\): \(P(B)=\frac5{36}\). Sum 7 has 6 outcomes: \(P(C)=\frac6{36}=\frac16\).</p>
+<p>(a) \(A\cap B=\{(3,5)\}\), so \(P(A\cap B)=\frac1{36}\). But \(P(A)P(B)=\frac16\cdot\frac5{36}=\frac5{216}\). Not equal.</p>
+<p>(b) \(A\cap C=\{(3,4)\}\), so \(P(A\cap C)=\frac1{36}\), and \(P(A)P(C)=\frac16\cdot\frac16=\frac1{36}\). Equal.</p>
+<p class="ans">(a) Not independent (b) Independent</p>
+<p>Why: a sum of 7 is possible whatever the first die shows, so the first die gives no hint. A sum of 8 is impossible if the first die is 1, so the first die does carry information.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q11</span>
+<p class="qt">Chip from machine A is defective with probability 0.10, from B with 0.05, independently. Find P of (a) both defective (b) both good (c) exactly one defective. Given exactly one is defective, find P it came from (d) A (e) B.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(0.10\times 0.05=0.005\)</p>
+<p>(b) \(0.90\times 0.95=0.855\)</p>
+<p>(c) Either A bad and B good, or A good and B bad: \(0.10(0.95)+0.90(0.05)=0.095+0.045=0.14\)</p>
+<p>(d) \(\dfrac{0.095}{0.14}=\dfrac{19}{28}=0.679\)</p>
+<p>(e) \(\dfrac{0.045}{0.14}=\dfrac{9}{28}=0.321\)</p>
+<p class="ans">0.005, 0.855, 0.14, 0.679, 0.321</p>
+<p>Check: (a) + (b) + (c) = 1, and (d) + (e) = 1.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 2 · Q12</span><span class="src">Practice · Q5</span>
+<p class="qt">A couple plans three children, each equally likely a boy or a girl, independently. Find P of (a) all girls (b) at least one girl.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(\left(\frac12\right)^3=\frac18\)</p>
+<p>(b) "At least one" is easiest as 1 minus "none". \(P(\text{no girls})=P(\text{all boys})=\frac18\), so the answer is \(1-\frac18=\frac78\).</p>
+<p class="ans">(a) 1/8 (b) 7/8</p>
+</details></article>
+
+<h3 class="topic">Total probability and Bayes' theorem</h3>
+<div class="concept"><h4>Idea</h4>
+<p>These questions have two stages. First something hidden is decided (which coin, sick or healthy, which type of driver). Then you observe a result (heads, positive test, accident).</p>
+<p><b>Total probability</b> answers "how likely is the result overall?" Add up every route that leads to it.</p>
+<p><b>Bayes</b> runs the film backwards: "I saw the result, which hidden cause was it?" It is the share of one route among all routes that give that result.</p>
+\[P(\text{cause}\mid\text{result})=\frac{P(\text{result}\mid\text{cause})\,P(\text{cause})}{\text{sum of }P(\text{result}\mid\text{each cause})\,P(\text{each cause})}\]
+<p><b>Method that never fails</b>: draw a tree. Multiply along each branch. Add the branches that end in the observed result (that is the bottom). The branch you are asked about goes on top.</p></div>
+
+<article class="q"><span class="src">Tut 3 · Q1</span>
+<p class="qt">Two coins: one lands heads with probability 0.5, the other with 0.6. One is picked at random and flipped. (a) P(heads) (b) P(it was the fair coin | tails).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Each coin is picked with probability 0.5.</p>
+<p>(a) \(P(H)=0.5(0.5)+0.5(0.6)=0.25+0.30=0.55\)</p>
+<p>(b) Tails routes: fair then tails \(=0.5(0.5)=0.25\); biased then tails \(=0.5(0.4)=0.20\).</p>
+\[P(\text{fair}\mid T)=\frac{0.25}{0.25+0.20}=\frac{0.25}{0.45}=\frac59\]
+<p class="ans">(a) 0.55 (b) 5/9 ≈ 0.556</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q2</span><span class="src">Practice · Q6</span>
+<p class="qt">A blood test detects the disease 99% of the time when present, and gives a false positive for 2% of healthy people. 0.5% of the population has the disease. Find P(disease | positive).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Routes to a positive test:</p>
+<ul>
+<li>Sick and positive: \(0.005\times 0.99=0.00495\)</li>
+<li>Healthy and positive: \(0.995\times 0.02=0.0199\)</li>
+</ul>
+\[P(D\mid +)=\frac{0.00495}{0.00495+0.0199}=\frac{0.00495}{0.02485}=0.199\]
+<p class="ans">About 0.199, roughly 20%</p>
+<p>Why so low for a 99% test? Picture 100,000 people. 500 are sick and 495 of them test positive. 99,500 are healthy and 2% of them, 1,990 people, also test positive. So among 2,485 positives only 495 are really sick. The disease is rare, so false alarms outnumber true cases.</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q7</span>
+<p class="qt">A test is 97% accurate for both sick and healthy people. 2% of the population has the disease. Find P(disease | positive).</p>
+<details class="sol" open><summary>Solution</summary>
+<ul>
+<li>Sick and positive: \(0.02\times 0.97=0.0194\)</li>
+<li>Healthy and positive: \(0.98\times 0.03=0.0294\)</li>
+</ul>
+\[P(D\mid +)=\frac{0.0194}{0.0194+0.0294}=\frac{0.0194}{0.0488}=0.398\]
+<p class="ans">About 0.398</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q3</span>
+<p class="qt">Urn 1 has 4 red and 3 blue. Urn 2 has 2 red and 2 blue. A ball moves from urn 1 to urn 2, then a ball is drawn from urn 2. (a) P(red from urn 2) (b) P(moved ball was red | blue drawn from urn 2).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Stage one: moved ball is red with probability \(\frac47\), blue with \(\frac37\).</p>
+<p>If red moved, urn 2 has 3 red and 2 blue. If blue moved, urn 2 has 2 red and 3 blue.</p>
+<p>(a) \(P(R_2)=\frac47\cdot\frac35+\frac37\cdot\frac25=\frac{12}{35}+\frac{6}{35}=\frac{18}{35}\)</p>
+<p>(b) \(P(B_2)=1-\frac{18}{35}=\frac{17}{35}\). Route "red moved, then blue drawn" \(=\frac47\cdot\frac25=\frac{8}{35}\).</p>
+\[P(R_1\mid B_2)=\frac{8/35}{17/35}=\frac{8}{17}\]
+<p class="ans">(a) 18/35 ≈ 0.514 (b) 8/17 ≈ 0.471</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q4</span>
+<p class="qt">Accident-prone people (20% of new policyholders) have an accident in a year with probability 0.1, others with 0.05. (a) P(accident in first year) (b) P(accident-prone | accident).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(0.2(0.1)+0.8(0.05)=0.02+0.04=0.06\)</p>
+<p>(b) \(\dfrac{0.02}{0.06}=\dfrac13\)</p>
+<p class="ans">(a) 0.06 (b) 1/3</p>
+<p>The belief that the person is accident-prone rises from 20% to 33% after seeing an accident. That is what Bayes does: it updates a belief with evidence.</p>
+</details></article>
+
+<h3 class="topic">Random variables and their distributions</h3>
+<div class="concept"><h4>Idea</h4>
+<p>A <b>random variable</b> is just a number that depends on chance, such as the sum of two dice. Its <b>probability distribution</b> is a table: each possible value with its probability. The probabilities must add to 1.</p>
+<p>To build the table: list the outcomes, work out the value of X for each, and count how many outcomes give each value.</p></div>
+
+<article class="q"><span class="src">Practice · Q8</span><span class="src">Tut 3 · Q6c</span>
+<p class="qt">Two dice are rolled and X is their sum. Possible values and distribution?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>36 equally likely outcomes. The number of ways to get each sum climbs to 7 and then falls.</p>
+<div class="tw"><table>
+<tr><th>\(x\)</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+<tr><th>\(P(X=x)\)</th><td>1/36</td><td>2/36</td><td>3/36</td><td>4/36</td><td>5/36</td><td>6/36</td><td>5/36</td><td>4/36</td><td>3/36</td><td>2/36</td><td>1/36</td></tr>
+</table></div>
+<p class="ans">In one line: \(P(X=x)=\dfrac{6-|x-7|}{36}\) for x = 2, ..., 12</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q6</span><span class="src">Practice · Q9</span>
+<p class="qt">A die is rolled twice. Give the possible values and probabilities of (a) the maximum (b) the minimum (c) the sum (d) first roll minus second roll.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) <b>Maximum</b>, values 1 to 6. "Max is at most k" means both rolls are at most k: \(k^2\) outcomes. So "max equals k" has \(k^2-(k-1)^2=2k-1\) outcomes.</p>
+<div class="tw"><table>
+<tr><th>\(k\)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>\(P(\max=k)\)</th><td>1/36</td><td>3/36</td><td>5/36</td><td>7/36</td><td>9/36</td><td>11/36</td></tr>
+</table></div>
+<p>(b) <b>Minimum</b>, values 1 to 6. It is the mirror image: \(P(\min=k)=\dfrac{13-2k}{36}\).</p>
+<div class="tw"><table>
+<tr><th>\(k\)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>\(P(\min=k)\)</th><td>11/36</td><td>9/36</td><td>7/36</td><td>5/36</td><td>3/36</td><td>1/36</td></tr>
+</table></div>
+<p>(c) <b>Sum</b>, values 2 to 12: the table in the previous question.</p>
+<p>(d) <b>Difference</b>, values −5 to 5: \(P(D=d)=\dfrac{6-|d|}{36}\).</p>
+<div class="tw"><table>
+<tr><th>\(d\)</th><td>−5</td><td>−4</td><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>\(P\)</th><td>1/36</td><td>2/36</td><td>3/36</td><td>4/36</td><td>5/36</td><td>6/36</td><td>5/36</td><td>4/36</td><td>3/36</td><td>2/36</td><td>1/36</td></tr>
+</table></div>
+<p>Practice Q9 asks for the smaller of the two dice, which is table (b).</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q5</span>
+<p class="qt">Two fair dice, X is the product. Compute P(X = i) for i = 1, ..., 36.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Count the ordered pairs \((a,b)\) with \(a\times b=i\). For example \(6=1\cdot6=6\cdot1=2\cdot3=3\cdot2\), four pairs.</p>
+<div class="tw"><table>
+<tr><th>\(i\)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><th>\(P\)</th><td>1/36</td><td>2/36</td><td>2/36</td><td>3/36</td><td>2/36</td><td>4/36</td><td>2/36</td><td>1/36</td><td>2/36</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>\(i\)</th><td>12</td><td>15</td><td>16</td><td>18</td><td>20</td><td>24</td><td>25</td><td>30</td><td>36</td></tr>
+<tr><th>\(P\)</th><td>4/36</td><td>2/36</td><td>1/36</td><td>2/36</td><td>2/36</td><td>2/36</td><td>1/36</td><td>2/36</td><td>1/36</td></tr>
+</table></div>
+<p class="ans">Every other i from 1 to 36 (7, 11, 13, 14, 17, 19, 21, 22, 23, 26 to 29, 31 to 35) has probability 0.</p>
+<p>Check: the counts add to 36.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q7</span><span class="src">Tut 3 · Q11a</span><span class="src">Practice · Q16a</span>
+<p class="qt">Three fair coins are flipped. Find the probability of i heads, for i = 0, 1, 2, 3.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>8 equally likely outcomes. Count those with each number of heads: 0 heads (TTT) 1 way, 1 head 3 ways, 2 heads 3 ways, 3 heads 1 way.</p>
+<div class="tw"><table>
+<tr><th>\(i\)</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th>\(P(X=i)\)</th><td>1/8</td><td>3/8</td><td>3/8</td><td>1/8</td></tr>
+</table></div>
+<p>This is a binomial with \(n=3\), \(p=\frac12\): \(P(X=i)=\binom3i\left(\frac12\right)^3\).</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q10</span>
+<p class="qt">X takes values 1, 2, 3, 4, 5. Given P(X &lt; 3) = 0.4 and P(X &gt; 3) = 0.5, find (a) P(X = 3) (b) P(X &lt; 4).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Everything must add to 1: below 3, exactly 3, above 3.</p>
+<p>(a) \(P(X=3)=1-0.4-0.5=0.1\)</p>
+<p>(b) \(P(X\lt 4)=P(X\lt 3)+P(X=3)=0.4+0.1=0.5\). Or \(1-P(X\gt 3)=0.5\).</p>
+<p class="ans">(a) 0.1 (b) 0.5</p>
+</details></article>
+
+<h3 class="topic">Expected value and variance</h3>
+<div class="concept"><h4>Idea</h4>
+<p><b>Expected value</b> \(E[X]\) is the long-run average if you repeated the experiment forever. Multiply each value by its probability and add.</p>
+<p><b>Variance</b> measures how far X typically lands from that average. The shortcut is "mean of the squares minus square of the mean".</p>
+\[E[X]=\sum x\,p(x),\qquad E[X^2]=\sum x^2p(x),\qquad \mathrm{Var}(X)=E[X^2]-(E[X])^2,\qquad SD=\sqrt{\mathrm{Var}}\]
+</div>
+
+<article class="q"><span class="src">Tut 3 · Q8</span>
+<p class="qt">A fair die is rolled and X is the face showing. Find E[X] and Var(X).</p>
+<details class="sol" open><summary>Solution</summary>
+\[E[X]=\frac{1+2+3+4+5+6}{6}=\frac{21}{6}=3.5\]
+\[E[X^2]=\frac{1+4+9+16+25+36}{6}=\frac{91}{6}\]
+\[\mathrm{Var}(X)=\frac{91}{6}-3.5^2=15.167-12.25=\frac{35}{12}=2.917\]
+<p class="ans">E[X] = 3.5, Var(X) = 35/12 ≈ 2.92</p>
+<p>You can never roll 3.5. The expected value is an average, not a likely outcome.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q9</span><span class="src">Practice · Q11</span>
+<p class="qt">X takes values 1, 2, 3 with p(1) = 0.3 and p(2) = 0.5. Find E[X] and Var(X).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>First the missing probability: \(p(3)=1-0.3-0.5=0.2\).</p>
+\[E[X]=1(0.3)+2(0.5)+3(0.2)=1.9\]
+\[E[X^2]=1(0.3)+4(0.5)+9(0.2)=4.1\]
+\[\mathrm{Var}(X)=4.1-1.9^2=4.1-3.61=0.49\]
+<p class="ans">E[X] = 1.9, Var(X) = 0.49 (so SD = 0.7)</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q10</span>
+<p class="qt">A pair of dice is rolled. Find the expected value of (a) the smaller (b) the larger of the two faces.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Use the min and max tables from above.</p>
+\[E[\min]=\frac{1(11)+2(9)+3(7)+4(5)+5(3)+6(1)}{36}=\frac{91}{36}=2.53\]
+\[E[\max]=\frac{1(1)+2(3)+3(5)+4(7)+5(9)+6(11)}{36}=\frac{161}{36}=4.47\]
+<p class="ans">(a) 91/36 ≈ 2.53 (b) 161/36 ≈ 4.47</p>
+<p>Check: smaller + larger = sum of both dice, and \(2.53+4.47=7=3.5+3.5\).</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 3 · Q11</span>
+<p class="qt">Three fair coins, X is the number of heads. Find (a) the distribution (b) E[X] (c) Var(X).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(P(0)=\frac18,\ P(1)=\frac38,\ P(2)=\frac38,\ P(3)=\frac18\).</p>
+<p>(b) \(E[X]=0\cdot\frac18+1\cdot\frac38+2\cdot\frac38+3\cdot\frac18=\frac{12}{8}=1.5\)</p>
+<p>(c) \(E[X^2]=0+\frac38+4\cdot\frac38+9\cdot\frac18=\frac{24}{8}=3\), so \(\mathrm{Var}(X)=3-1.5^2=0.75\)</p>
+<p class="ans">E[X] = 1.5, Var(X) = 0.75</p>
+<p>Shortcut once you know the binomial: \(np=3(0.5)=1.5\), \(np(1-p)=3(0.5)(0.5)=0.75\).</p>
+</details></article>
+
+<h3 class="topic">Rules for E and Var</h3>
+<div class="concept"><h4>Idea</h4>
+<p>You rarely need the whole distribution. These rules do the work:</p>
+\[E[aX+b]=aE[X]+b\qquad E[X+Y]=E[X]+E[Y]\ \text{(always true)}\]
+\[\mathrm{Var}(aX+b)=a^2\,\mathrm{Var}(X)\qquad \mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)\ \text{(only if independent)}\]
+<p>Why: adding a constant slides everything along, so the spread does not change. Multiplying by \(a\) stretches distances by \(a\), and variance is distance squared, hence \(a^2\). For standard deviation the factor is \(|a|\).</p>
+<p>Handy rearrangement: \(E[X^2]=\mathrm{Var}(X)+(E[X])^2\).</p></div>
+
+<article class="q"><span class="src">Practice · Q13</span>
+<p class="qt">E[X] = 5 and E[Y] = 12. Find E[3X + 4Y] and E[2 + 5Y + X].</p>
+<details class="sol" open><summary>Solution</summary>
+\[E[3X+4Y]=3(5)+4(12)=63\qquad E[2+5Y+X]=2+5(12)+5=67\]
+<p class="ans">63 and 67</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q7</span>
+<p class="qt">E[X] = 1 and Var(X) = 5. Find (a) E[(2 + X)²] (b) Var(4 + 3X).</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) Expand: \(E[(2+X)^2]=E[4+4X+X^2]=4+4E[X]+E[X^2]\). And \(E[X^2]=\mathrm{Var}(X)+(E[X])^2=5+1=6\).</p>
+\[4+4(1)+6=14\]
+<p>(b) \(\mathrm{Var}(4+3X)=3^2\,\mathrm{Var}(X)=9(5)=45\). The +4 does nothing.</p>
+<p class="ans">(a) 14 (b) 45</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q15</span>
+<p class="qt">(a) If Var(2X + 3) = 16, what is SD(X)? (b) If Var(X) = 4, what is SD(3X)?</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) \(\mathrm{Var}(2X+3)=4\,\mathrm{Var}(X)=16\Rightarrow \mathrm{Var}(X)=4\Rightarrow SD(X)=2\)</p>
+<p>(b) \(\mathrm{Var}(3X)=9(4)=36\Rightarrow SD(3X)=6\). Or directly \(3\times SD(X)=3\times 2\).</p>
+<p class="ans">(a) 2 (b) 6</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q14</span>
+<p class="qt">Find the variance of the sum when a pair of fair dice is rolled.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>The two dice are independent, so variances add. One die has variance \(\frac{35}{12}\) (found above).</p>
+\[\mathrm{Var}(X_1+X_2)=\frac{35}{12}+\frac{35}{12}=\frac{35}{6}=5.83\]
+<p class="ans">35/6 ≈ 5.83</p>
+</details></article>
+
+<article class="q"><span class="src">Practice · Q12</span>
+<p class="qt">Two people are chosen from 10 men and 20 women. X = number of men, Y = number of women. Find E[X], E[Y], E[X + Y].</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Easy way: each of the two chosen people is a man with probability \(\frac{10}{30}=\frac13\). Expectations add even when the picks are not independent.</p>
+\[E[X]=\frac13+\frac13=\frac23,\qquad E[Y]=\frac23+\frac23=\frac43\]
+<p>And \(X+Y\) is always 2, so \(E[X+Y]=2\), which agrees with \(\frac23+\frac43\).</p>
+<p class="ans">E[X] = 2/3, E[Y] = 4/3, E[X + Y] = 2</p>
+<p>Long way to check: \(P(X=1)=\frac{10\cdot 20}{\binom{30}{2}}=\frac{200}{435}\), \(P(X=2)=\frac{45}{435}\), so \(E[X]=\frac{200+90}{435}=\frac23\).</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q6</span>
+<p class="qt">Two coins: the first lands heads with probability 0.6, the second with 0.7, independently. X = total heads. Find (a) P(X = 1) (b) E[X].</p>
+<details class="sol" open><summary>Solution</summary>
+<p>(a) Exactly one head: first H and second T, or first T and second H.</p>
+\[0.6(0.3)+0.4(0.7)=0.18+0.28=0.46\]
+<p>(b) Each coin contributes its own chance of heads: \(E[X]=0.6+0.7=1.3\).</p>
+<p class="ans">(a) 0.46 (b) 1.3</p>
+<p class="tip">This is not a binomial, because the two coins have different p. Do it from first principles.</p>
+</details></article>
+
+<article class="q"><span class="src">Tut 4 · Q15</span>
+<p class="qt">E[X] = μ and SD(X) = σ. Let Y = (X − μ)/σ. Show that E[Y] = 0 and Var(Y) = 1.</p>
+<details class="sol" open><summary>Solution</summary>
+<p>Write \(Y=\dfrac1\sigma X-\dfrac\mu\sigma\). This is \(aX+b\) with \(a=\frac1\sigma\), \(b=-\frac\mu\sigma\).</p>
+\[E[Y]=\frac1\sigma E[X]-\frac\mu\sigma=\frac\mu\sigma-\frac\mu\sigma=0\]
+\[\mathrm{Var}(Y)=\frac1{\sigma^2}\mathrm{Var}(X)=\frac{\sigma^2}{\sigma^2}=1\]
+<p class="ans">Standardising always gives mean 0 and variance 1.</p>
+<p>This is exactly the z score. It answers "how many standard deviations above the average is this value?" and it is the key step in every normal distribution question.</p>
+</details></article>
+
+<h3 class="topic">Programming exercises</h3>
+<article class="q"><span class="src">Tut 3 · Programming</span>
+<p class="qt">Simulate 6000 die rolls, and 6000 repeats of 10 coin flips. Frequencies, histogram, mean, variance.</p>
+<details class="sol" open><summary>Solution</summary>
+<pre>import numpy as np, matplotlib.pyplot as plt
+rng = np.random.default_rng(0)
+
+# Die: 6000 rolls
+rolls = rng.integers(1, 7, 6000)
+vals, freq = np.unique(rolls, return_counts=True)
+print(dict(zip(vals, freq)))             # each close to 1000
+plt.bar(vals, freq); plt.xlabel("Face"); plt.ylabel("Frequency"); plt.show()
+print(rolls.mean(), rolls.var())         # close to 3.5 and 2.92
+
+# Coins: 10 flips, repeated 6000 times
+heads = rng.integers(0, 2, (6000, 10)).sum(axis=1)
+vals, freq = np.unique(heads, return_counts=True)
+print(dict(zip(vals, freq)))
+plt.bar(vals, freq); plt.xlabel("Heads in 10 flips"); plt.ylabel("Frequency"); plt.show()
+print(heads.mean(), heads.var())         # close to 5 and 2.5</pre>
+<p>What to expect: the die histogram is flat (uniform). The coin histogram is a bell shape centred at 5, a binomial with \(n=10\), \(p=0.5\), mean \(np=5\), variance \(np(1-p)=2.5\).</p>
+</details></article>
+</section>
