@@ -1,28 +1,61 @@
 
 </main>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
 (function(){
-  var root=document.documentElement; root.classList.add('js');
-  var views=[].slice.call(document.querySelectorAll('.view'));
-  var links=[].slice.call(document.querySelectorAll('nav.tabs a'));
-  function show(){
-    var id=(location.hash||'#start').slice(1);
-    if(!document.getElementById(id)||!views.some(function(v){return v.id===id;})) id='start';
-    views.forEach(function(v){v.classList.toggle('on',v.id===id);});
-    links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-    window.scrollTo(0,0);
-  }
-  window.addEventListener('hashchange',show); show();
+  var KEY='maths-guide-done-v1', done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
 
-  // Hide or show every solution, for self-testing
-  var hidden=false, btns=[].slice.call(document.querySelectorAll('button.toggle'));
-  btns.forEach(function(b){b.addEventListener('click',function(){
+  // hide or show every solution, for self-testing
+  var tg=document.getElementById('tg'), hidden=false;
+  tg.addEventListener('click',function(){
     hidden=!hidden;
     [].forEach.call(document.querySelectorAll('details.sol'),function(d){d.open=!hidden;});
-    btns.forEach(function(x){x.textContent=hidden?'Show solutions':'Hide solutions';});
-  });});
+    tg.textContent=hidden?'Show solutions':'Hide solutions';
+  });
+
+  // topic list with done ticks
+  var toc=document.getElementById('toc'), links={}, cards=[];
+  var prog=document.createElement('div');prog.className='prog';toc.appendChild(prog);
+  [].forEach.call(document.querySelectorAll('main section.view[id], main section.tp[id]'),function(el){
+    var a=document.createElement('a');a.href='#'+el.id;
+    if(el.classList.contains('view')){a.className='m';a.textContent=el.querySelector('h2').textContent;}
+    else{
+      var h=el.querySelector('h3');a.textContent=h.textContent;cards.push(el);
+      var lab=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.id='done-'+el.id;
+      cb.checked=!!done[el.id];lab.appendChild(cb);lab.appendChild(document.createTextNode('done'));h.appendChild(lab);
+      cb.addEventListener('change',function(){if(cb.checked){done[el.id]=1}else{delete done[el.id]}save();paint()});
+    }
+    toc.appendChild(a);links[el.id]=a;
+  });
+  function paint(){
+    var n=0;cards.forEach(function(c){var d=!!done[c.id];if(d)n++;c.classList.toggle('isdone',d);links[c.id].classList.toggle('done',d)});
+    prog.textContent=n+' of '+cards.length+' topics done';
+  }
+  paint();
+
+  // highlight the topic on screen
+  var cur=null;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          if(cur)cur.classList.remove('cur');
+          cur=links[e.target.getAttribute('data-for')];
+          if(cur){cur.classList.add('cur');if(toc.offsetParent){var r=cur.getBoundingClientRect(),t=toc.getBoundingClientRect();if(r.top<t.top+40||r.bottom>t.bottom-20){toc.scrollTop+=r.top-t.top-120}}}
+        }
+      });
+    },{rootMargin:'-60px 0px -75% 0px'});
+    [].forEach.call(document.querySelectorAll('main section.view>h2, main section.tp>h3'),function(h){h.setAttribute('data-for',h.parentNode.id);io.observe(h)});
+  }
+
+  // small-screen menu
+  var m=document.getElementById('menu');
+  m.addEventListener('click',function(){var o=document.body.classList.toggle('menu');m.setAttribute('aria-expanded',o?'true':'false')});
+  toc.addEventListener('click',function(e){if(e.target.tagName==='A'){document.body.classList.remove('menu');m.setAttribute('aria-expanded','false')}});
 
   // Small line plots
   var NS='http://www.w3.org/2000/svg', cols=['var(--accent)','var(--warn)','var(--good)'];

@@ -4,105 +4,138 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maths for AI exam guide</title>
-<meta name="claude:search" content="A study guide for a Mathematics for AI exam. It works through tutorial and practice questions on statistics, probability, distributions, sampling, confidence intervals, hypothesis testing, calculus and linear algebra, each with a plain-language concept note and a step-by-step solution. Tabs switch topics and a button hides solutions for self-testing.">
+<meta name="claude:search" content="A study guide for a Mathematics for AI exam. It works through tutorial and practice questions on statistics, probability, distributions, sampling, confidence intervals, hypothesis testing, calculus and linear algebra, each with a plain-language concept note and a step-by-step solution. A topic list on the left tracks which topics are ticked as done, and a button hides solutions for self-testing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-/* Layout idea: one reading column; sticky topic tabs; yellow note = concept, white card = question, green line = final answer */
+/* Layout: topic list on the left with done ticks, one reading column.
+   Yellow note = concept, white card = question, green line = final answer. */
 :root{
-  --bg:#f3f5f7; --surface:#ffffff; --ink:#18212b; --muted:#566273; --line:#d9dfe6;
-  --accent:#0d6b6b; --accent-soft:#e0f0ef;
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#17212b; --muted:#56646f; --line:#d5dce2;
+  --accent:#0a6b6b; --accent-soft:#e0f0ef;
   --note:#fff7df; --note-line:#e3c66a;
-  --good:#17693a; --good-soft:#e5f4ea;
-  --warn:#9a4a12; --warn-soft:#fdeede;
-  --display:"IBM Plex Serif",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --good:#1c7340; --good-soft:#e6f4ea;
+  --warn:#9a5500; --warn-soft:#fbf0dc;
+  --code:#eef1f4;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#11161b; --surface:#1a2129; --ink:#e6ebf0; --muted:#9aa7b5; --line:#2e3944;
-    --accent:#5cc6c0; --accent-soft:#16302f;
+    --bg:#0f151b; --surface:#17202a; --ink:#e3e9ef; --muted:#9aa8b4; --line:#2b3743;
+    --accent:#56c7c4; --accent-soft:#143433;
     --note:#2b2613; --note-line:#7c6a26;
-    --good:#7ed3a0; --good-soft:#15291d;
-    --warn:#f0a86b; --warn-soft:#33210f;
+    --good:#74d394; --good-soft:#12301d;
+    --warn:#efb35c; --warn-soft:#33270f;
+    --code:#1f2a35;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#11161b; --surface:#1a2129; --ink:#e6ebf0; --muted:#9aa7b5; --line:#2e3944;
-  --accent:#5cc6c0; --accent-soft:#16302f;
+  --bg:#0f151b; --surface:#17202a; --ink:#e3e9ef; --muted:#9aa8b4; --line:#2b3743;
+  --accent:#56c7c4; --accent-soft:#143433;
   --note:#2b2613; --note-line:#7c6a26;
-  --good:#7ed3a0; --good-soft:#15291d;
-  --warn:#f0a86b; --warn-soft:#33210f;
+  --good:#74d394; --good-soft:#12301d;
+  --warn:#efb35c; --warn-soft:#33270f;
+  --code:#1f2a35;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:62px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.55}
 a{color:var(--accent)}
-header.top{padding:28px 16px 8px;max-width:820px;margin:0 auto}
-header.top h1{font-family:var(--display);font-size:1.9rem;line-height:1.2;margin:0 0 6px;text-wrap:balance}
-header.top p{margin:0;color:var(--muted)}
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.tabs .in{max-width:820px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;align-items:center}
-nav.tabs a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:6px 11px;border-radius:999px;font-weight:500;font-size:.93rem;border:1px solid transparent}
-nav.tabs a:hover{color:var(--ink);border-color:var(--line)}
-nav.tabs a.on{background:var(--accent);color:var(--surface)}
-nav.tabs a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-main{max-width:820px;margin:0 auto;padding:8px 16px 80px}
-.js .view{display:none}.js .view.on{display:block}
-.view>h2{font-family:var(--display);font-size:1.55rem;margin:26px 0 2px;text-wrap:balance}
+
+/* top bar */
+#top{position:sticky;top:0;z-index:9;background:var(--surface);border-bottom:1px solid var(--line);height:50px}
+#top .in{display:flex;gap:4px;align-items:center;height:100%;padding:0 14px;white-space:nowrap;overflow-x:auto}
+#top .brand{font-family:var(--display);font-weight:700;font-size:17px;margin-right:10px}
+#top a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 9px;border-radius:6px}
+#top a:hover,#top a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+#top button{font:inherit;font-size:14px;padding:6px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+#top button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#tg{margin-left:auto}
+#menu{display:none}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:286px minmax(0,1fr);align-items:start}
+#toc{position:sticky;top:50px;height:calc(100vh - 50px);overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:10px 8px 60px;font-size:14px}
+#toc .prog{font-family:var(--mono);font-size:12px;color:var(--muted);padding:4px 8px 8px}
+#toc a{display:block;text-decoration:none;color:var(--muted);padding:3px 8px 3px 22px;border-radius:6px;position:relative;line-height:1.35}
+#toc a.m{color:var(--ink);font-weight:700;padding-left:8px;margin-top:10px;font-family:var(--display);font-size:15px}
+#toc a:hover{background:var(--code)}
+#toc a.cur{background:var(--accent-soft);color:var(--accent)}
+#toc a.done::before{content:"✓";position:absolute;left:7px;color:var(--good);font-weight:700}
+main{max-width:880px;width:100%;margin:0 auto;padding:18px 18px 120px}
+@media (max-width:1080px){
+  .wrap{display:block}
+  #menu{display:inline-block;margin-right:6px}
+  #toc{position:fixed;left:0;top:50px;bottom:0;width:292px;height:auto;z-index:8;transform:translateX(-104%);transition:transform .18s}
+  body.menu #toc{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}
+}
+@media (max-width:1010px){#top a{display:none}}
+@media (max-width:700px){#top .in{padding:0 10px}#top .brand{font-size:15.5px;margin-right:4px}}
+
+/* headings */
+header h1{font-family:var(--display);font-size:36px;line-height:1.1;margin:8px 0 6px;text-wrap:balance}
+header p{color:var(--muted);margin:0;max-width:66ch}
+.view>h2{font-family:var(--display);font-size:27px;margin:44px 0 4px;padding-top:12px;border-top:3px solid var(--accent);text-wrap:balance}
 .view>p.lede{color:var(--muted);margin:0 0 10px}
-.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
-button.toggle{font:inherit;font-size:.9rem;font-weight:500;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
-button.toggle:hover{border-color:var(--accent)}
-h3.topic{font-family:var(--display);font-size:1.22rem;margin:34px 0 10px;padding-top:14px;border-top:2px solid var(--ink);text-wrap:balance}
-.concept{background:var(--note);border-left:4px solid var(--note-line);border-radius:6px;padding:12px 16px;margin:12px 0}
-.concept h4{margin:0 0 4px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+h3.topic{font-family:var(--display);font-size:21px;margin:34px 0 10px;padding-top:12px;border-top:1px solid var(--line);text-wrap:balance;display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+h3.topic label{font-family:var(--body);font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap;cursor:pointer;user-select:none}
+h3.topic input{accent-color:var(--good);vertical-align:-2px;margin-right:4px}
+section.tp.isdone>h3.topic{border-top-color:var(--good);color:var(--good)}
+section.tp.isdone>h3.topic label{color:var(--good)}
+
+.concept{background:var(--note);border-left:4px solid var(--note-line);border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0}
+.concept h4{margin:0 0 4px;font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--warn)}
 .concept p{margin:6px 0}.concept ul,.concept ol{margin:6px 0;padding-left:22px}
-.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0}
-.src{display:inline-block;font-family:var(--mono);font-size:.74rem;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-bottom:6px}
-.q>p.qt{margin:0 0 8px;font-weight:500}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0}
+.src{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin:0 6px 6px 0}
+.q>p.qt{margin:0 0 8px;font-weight:700}
 .q ol.parts,.q ul{margin:4px 0 8px;padding-left:24px}
 ol.parts{list-style:lower-alpha}
 details.sol{border-top:1px dashed var(--line);padding-top:8px}
-details.sol>summary{cursor:pointer;font-size:.82rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+details.sol>summary{cursor:pointer;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
 details.sol p{margin:7px 0}
-.ans{background:var(--good-soft);color:var(--good);border-radius:6px;padding:6px 12px;font-weight:600;margin:8px 0}
+.ans{background:var(--good-soft);color:var(--good);border-left:4px solid var(--good);border-radius:0 8px 8px 0;padding:6px 12px;font-weight:700;margin:8px 0}
 .ans .katex{color:inherit}
-.tip{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:6px 12px;margin:8px 0;font-size:.95rem}
+.tip{background:var(--warn-soft);color:var(--warn);border-left:4px solid var(--warn);border-radius:0 8px 8px 0;padding:6px 12px;margin:8px 0;font-size:.95rem}
 .tw{overflow-x:auto;margin:8px 0}
-table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
 th,td{border:1px solid var(--line);padding:4px 10px;text-align:center}
-th{background:var(--accent-soft);font-weight:600}
+th{background:var(--code);font-weight:700}
 td.l,th.l{text-align:left}
-pre{background:var(--accent-soft);border-radius:6px;padding:10px 12px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.45}
-code{font-family:var(--mono);font-size:.9em}
+pre{background:var(--code);border-radius:8px;padding:10px 12px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.45}
+code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.7em 0}
-svg.plot{max-width:100%;height:auto;display:block;margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+svg.plot{max-width:100%;height:auto;display:block;margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
 svg.plot text{font-family:var(--body);font-size:11px;fill:var(--muted)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .card h4{margin:0 0 4px;font-size:1rem}.card p{margin:4px 0;color:var(--muted);font-size:.94rem}
+@media print{#top,#toc{display:none}.wrap{display:block}main{max-width:none}.q{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header class="top">
-  <h1>Maths for AI exam guide</h1>
-  <p>Every tutorial and practice question, grouped by topic. Yellow notes explain the idea in plain words, white cards are the questions with full solutions.</p>
-</header>
-<nav class="tabs" aria-label="Topics"><div class="in">
-  <a href="#start">Start here</a>
-  <a href="#statistics">Statistics</a>
-  <a href="#probability">Probability</a>
-  <a href="#distributions">Distributions</a>
-  <a href="#sampling">Sampling and tests</a>
-  <a href="#calculus">Calculus</a>
-  <a href="#linear-algebra">Linear algebra</a>
+<nav id="top"><div class="in">
+  <button id="menu" type="button" aria-expanded="false" aria-controls="toc">Topics</button>
+  <span class="brand">Maths for AI exam guide</span>
+  <a href="#statistics">Statistics</a><a href="#probability">Probability</a><a href="#distributions">Distributions</a><a href="#sampling">Sampling and tests</a><a href="#calculus">Calculus</a><a href="#linear-algebra">Linear algebra</a>
+  <button id="tg" type="button">Hide solutions</button>
 </div></nav>
+<div class="wrap">
+<aside id="toc" aria-label="Topics"></aside>
 <main>
 
 <section class="view" id="start">
+<header>
+  <h1>Maths for AI exam guide</h1>
+  <p>Every tutorial and practice question, grouped by topic. Yellow notes explain the idea in plain words, white cards are the questions with full solutions. Tick a topic as done when you can solve its questions with the solutions hidden.</p>
+</header>
 <h2>Start here</h2>
 <p class="lede">How the sheets map to the syllabus, and the order to study them in.</p>
 
@@ -118,7 +151,8 @@ svg.plot text{font-family:var(--body);font-size:11px;fill:var(--muted)}
 <h3 class="topic">How to use this guide</h3>
 <ol>
   <li>Read the yellow note first. It gives the idea, the formula, and how to recognise that type of question.</li>
-  <li>Press <b>Hide solutions</b>, try the question on paper, then open the solution and compare line by line.</li>
+  <li>Press <b>Hide solutions</b> in the top bar, try the question on paper, then open the solution and compare line by line.</li>
+  <li>Tick <b>done</b> next to a topic heading when you are comfortable with it. The topic list on the left shows a tick and counts your progress. Progress is saved in this browser.</li>
   <li>Many questions repeat between a tutorial and a practice set. They are solved once and tagged with both sources. A repeated question is a strong hint about what the teacher likes to ask.</li>
   <li>For normal distribution questions the answers use the printed z table (z rounded to two decimals), the way you will do it in the exam.</li>
 </ol>
