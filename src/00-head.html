@@ -117,6 +117,11 @@ svg.plot text{font-family:var(--body);font-size:11px;fill:var(--muted)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .card h4{margin:0 0 4px;font-size:1rem}.card p{margin:4px 0;color:var(--muted);font-size:.94rem}
+.bl{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:14px 0 4px}
+.how{background:var(--accent-soft);border-left:4px solid var(--accent);padding:8px 12px;border-radius:0 8px 8px 0}
+.how ol{margin:0;padding-left:22px}.how li{margin:3px 0}
+table.chg{width:100%}
+.paper .q[id]{scroll-margin-top:64px}
 @media print{#top,#toc{display:none}.wrap{display:block}main{max-width:none}.q{break-inside:avoid}}
 </style>
 </head>
@@ -124,7 +129,7 @@ svg.plot text{font-family:var(--body);font-size:11px;fill:var(--muted)}
 <nav id="top"><div class="in">
   <button id="menu" type="button" aria-expanded="false" aria-controls="toc">Topics</button>
   <span class="brand">Maths for AI exam guide</span>
-  <a href="#statistics">Statistics</a><a href="#probability">Probability</a><a href="#distributions">Distributions</a><a href="#sampling">Sampling and tests</a><a href="#calculus">Calculus</a><a href="#linear-algebra">Linear algebra</a>
+  <a href="#statistics">Statistics</a><a href="#probability">Probability</a><a href="#distributions">Distributions</a><a href="#sampling">Sampling and tests</a><a href="#calculus">Calculus</a><a href="#linear-algebra">Linear algebra</a><a href="#paper-1">Paper 1</a><a href="#paper-2">Paper 2</a><a href="#paper-3">Paper 3</a>
   <button id="tg" type="button">Hide solutions</button>
 </div></nav>
 <div class="wrap">
@@ -145,6 +150,7 @@ svg.plot text{font-family:var(--body);font-size:11px;fill:var(--muted)}
   <div class="card"><h4><a href="#distributions">Distributions</a></h4><p>Tutorials 4 and 5, Practice set Q16 to Q20. Binomial, Poisson, discrete uniform, normal and the z table.</p></div>
   <div class="card"><h4><a href="#sampling">Sampling and tests</a></h4><p>Tutorial 6, Sampling set, Hypothesis testing set. Central limit theorem, confidence intervals, p values.</p></div>
   <div class="card"><h4><a href="#calculus">Calculus</a></h4><p>Tutorials 7 and 8. Derivatives, sigmoid, maxima and minima, partial derivatives, gradient descent, least squares line.</p></div>
+  <div class="card"><h4><a href="#paper-1">Sample papers 1 to 3</a></h4><p>27 new exam-style questions. Each has the general method, the solution, and what to do if the question is changed.</p></div>
   <div class="card"><h4><a href="#linear-algebra">Linear algebra</a></h4><p>Tutorials 9 and 10, Linear algebra set. Elimination, rank, nullspace, basis, linear maps, eigenvalues.</p></div>
 </div>
 
@@ -166,7 +172,7 @@ svg.plot text{font-family:var(--body);font-size:11px;fill:var(--muted)}
 <tr><td>4</td><td class="l">Sampling and tests</td><td class="l">Standard error, confidence interval, z test with p value</td></tr>
 <tr><td>5</td><td class="l">Calculus</td><td class="l">First principles, product, quotient and chain rules, sigmoid, gradient descent table, least squares</td></tr>
 <tr><td>6</td><td class="l">Linear algebra</td><td class="l">Gaussian elimination, rank and nullspace, basis test with determinant, matrix of a linear map, eigenvalues</td></tr>
-<tr><td>7</td><td class="l">Revision</td><td class="l">Redo the repeated questions with solutions hidden</td></tr>
+<tr><td>7</td><td class="l">Revision</td><td class="l">Redo the repeated questions with solutions hidden, then sit the three sample papers</td></tr>
 </table></div>
 
 <h3 class="topic">Syllabus topics the sheets do not cover</h3>

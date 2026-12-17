@@ -117,6 +117,11 @@ svg.plot text{font-family:var(--body);font-size:11px;fill:var(--muted)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .card h4{margin:0 0 4px;font-size:1rem}.card p{margin:4px 0;color:var(--muted);font-size:.94rem}
+.bl{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:14px 0 4px}
+.how{background:var(--accent-soft);border-left:4px solid var(--accent);padding:8px 12px;border-radius:0 8px 8px 0}
+.how ol{margin:0;padding-left:22px}.how li{margin:3px 0}
+table.chg{width:100%}
+.paper .q[id]{scroll-margin-top:64px}
 @media print{#top,#toc{display:none}.wrap{display:block}main{max-width:none}.q{break-inside:avoid}}
 </style>
 </head>
@@ -124,7 +129,7 @@ svg.plot text{font-family:var(--body);font-size:11px;fill:var(--muted)}
 <nav id="top"><div class="in">
   <button id="menu" type="button" aria-expanded="false" aria-controls="toc">Topics</button>
   <span class="brand">Maths for AI exam guide</span>
-  <a href="#statistics">Statistics</a><a href="#probability">Probability</a><a href="#distributions">Distributions</a><a href="#sampling">Sampling and tests</a><a href="#calculus">Calculus</a><a href="#linear-algebra">Linear algebra</a>
+  <a href="#statistics">Statistics</a><a href="#probability">Probability</a><a href="#distributions">Distributions</a><a href="#sampling">Sampling and tests</a><a href="#calculus">Calculus</a><a href="#linear-algebra">Linear algebra</a><a href="#paper-1">Paper 1</a><a href="#paper-2">Paper 2</a><a href="#paper-3">Paper 3</a>
   <button id="tg" type="button">Hide solutions</button>
 </div></nav>
 <div class="wrap">
@@ -145,6 +150,7 @@ svg.plot text{font-family:var(--body);font-size:11px;fill:var(--muted)}
   <div class="card"><h4><a href="#distributions">Distributions</a></h4><p>Tutorials 4 and 5, Practice set Q16 to Q20. Binomial, Poisson, discrete uniform, normal and the z table.</p></div>
   <div class="card"><h4><a href="#sampling">Sampling and tests</a></h4><p>Tutorial 6, Sampling set, Hypothesis testing set. Central limit theorem, confidence intervals, p values.</p></div>
   <div class="card"><h4><a href="#calculus">Calculus</a></h4><p>Tutorials 7 and 8. Derivatives, sigmoid, maxima and minima, partial derivatives, gradient descent, least squares line.</p></div>
+  <div class="card"><h4><a href="#paper-1">Sample papers 1 to 3</a></h4><p>27 new exam-style questions. Each has the general method, the solution, and what to do if the question is changed.</p></div>
   <div class="card"><h4><a href="#linear-algebra">Linear algebra</a></h4><p>Tutorials 9 and 10, Linear algebra set. Elimination, rank, nullspace, basis, linear maps, eigenvalues.</p></div>
 </div>
 
@@ -166,7 +172,7 @@ svg.plot text{font-family:var(--body);font-size:11px;fill:var(--muted)}
 <tr><td>4</td><td class="l">Sampling and tests</td><td class="l">Standard error, confidence interval, z test with p value</td></tr>
 <tr><td>5</td><td class="l">Calculus</td><td class="l">First principles, product, quotient and chain rules, sigmoid, gradient descent table, least squares</td></tr>
 <tr><td>6</td><td class="l">Linear algebra</td><td class="l">Gaussian elimination, rank and nullspace, basis test with determinant, matrix of a linear map, eigenvalues</td></tr>
-<tr><td>7</td><td class="l">Revision</td><td class="l">Redo the repeated questions with solutions hidden</td></tr>
+<tr><td>7</td><td class="l">Revision</td><td class="l">Redo the repeated questions with solutions hidden, then sit the three sample papers</td></tr>
 </table></div>
 
 <h3 class="topic">Syllabus topics the sheets do not cover</h3>
@@ -2185,6 +2191,713 @@ where trace = sum of the diagonal.</li>
 </section>
 </section>
 
+<section class="view paper" id="paper-1">
+<h2>Sample paper 1</h2>
+<p class="lede">Nine questions across the whole syllabus, in the style of the tutorial sheets with new numbers. Hide the solutions and give yourself about two hours. Each question shows the method that works for any question of that type, the worked solution, and what to do if the question is changed.</p>
+
+<div class="q" id="p1-q1" data-short="Q1 Quartiles and outliers">
+<span class="src">Paper 1 · Q1</span><span class="src">Statistics</span>
+<p class="qt">For the data 3, 7, 8, 10, 12, 14, 15, 45 find the mean, the median, \(Q_1\), \(Q_3\), the IQR and any outliers.</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Sort the data and count it (n).</li>
+<li>Mean = sum ÷ n. Median = middle value, or the average of the two middle values when n is even.</li>
+<li>For each quartile compute \(np\) (p = 0.25 or 0.75). Whole number: average positions \(np\) and \(np+1\). Otherwise round up and take that position.</li>
+<li>IQR = \(Q_3-Q_1\). Fences are \(Q_1-1.5\,IQR\) and \(Q_3+1.5\,IQR\). Anything outside is an outlier.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>\(n=8\), sum \(=114\), mean \(=14.25\). Median \(=\frac{10+12}{2}=11\).</p>
+<p>\(Q_1\): \(np=2\), average of 2nd and 3rd \(=\frac{7+8}{2}=7.5\). \(Q_3\): \(np=6\), average of 6th and 7th \(=\frac{14+15}{2}=14.5\).</p>
+<p>IQR \(=7\). Fences: \(7.5-10.5=-3\) and \(14.5+10.5=25\).</p>
+<p class="ans">Mean 14.25, median 11, Q1 = 7.5, Q3 = 14.5, IQR = 7, outlier: 45</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Which is the better measure of centre?"</td><td class="l">The median (11). The outlier 45 drags the mean up to 14.25.</td></tr>
+<tr><td class="l">"Remove the outlier and recompute the mean"</td><td class="l">\(\frac{114-45}{7}=9.86\)</td></tr>
+<tr><td class="l">Odd n, say 7 values</td><td class="l">\(np=1.75\) rounds up to position 2 for \(Q_1\); \(np=5.25\) rounds up to position 6 for \(Q_3\).</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p1-q2" data-short="Q2 Bayes: two machines">
+<span class="src">Paper 1 · Q2</span><span class="src">Probability</span>
+<p class="qt">Machine A makes 60% of a factory's items and 2% of them are defective. Machine B makes 40% and 5% are defective. (a) What fraction of all items is defective? (b) An item is found defective. What is the probability it came from B?</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Name the hidden causes (A, B) and the observed result (defective).</li>
+<li>Draw a tree. Multiply along each branch: P(cause) × P(result | cause).</li>
+<li>Total probability = add all branches that end in the result.</li>
+<li>Bayes = the branch you are asked about ÷ that total.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>A and defective: \(0.6\times0.02=0.012\). B and defective: \(0.4\times0.05=0.020\).</p>
+<p>(a) \(P(D)=0.012+0.020=0.032\)</p>
+<p>(b) \(P(B\mid D)=\dfrac{0.020}{0.032}=0.625\)</p>
+<p class="ans">(a) 3.2% (b) 0.625</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Probability it came from A"</td><td class="l">\(\frac{0.012}{0.032}=0.375\), or \(1-0.625\)</td></tr>
+<tr><td class="l">"Item is found good. Probability it came from A?"</td><td class="l">Use the good branches: \(\frac{0.6(0.98)}{0.6(0.98)+0.4(0.95)}=\frac{0.588}{0.968}=0.607\)</td></tr>
+<tr><td class="l">Three machines</td><td class="l">Same tree with three branches. The bottom of the fraction has three terms.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p1-q3" data-short="Q3 Binomial and Poisson">
+<span class="src">Paper 1 · Q3</span><span class="src">Distributions</span>
+<p class="qt">(a) A student guesses all 10 questions of a test with 4 options each. Find P(exactly 3 correct) and P(at least 1 correct). (b) Calls arrive at an average of 2 per minute. Find P(at most 1 call) and P(exactly 3 calls) in a minute.</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Fixed number of tries with the same success chance: binomial. Write down n and p.</li>
+<li>Only an average rate given: Poisson. Write down λ for the window asked about.</li>
+<li>Translate the words into values of k: "at least 1" = 1 − P(0), "at most 1" = P(0) + P(1).</li>
+<li>Plug into \(\binom nk p^k(1-p)^{n-k}\) or \(e^{-\lambda}\lambda^k/k!\).</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>(a) \(n=10\), \(p=0.25\).</p>
+\[P(X=3)=\binom{10}{3}(0.25)^3(0.75)^7=120(0.015625)(0.1335)=0.2503\]
+\[P(X\ge1)=1-(0.75)^{10}=1-0.0563=0.9437\]
+<p>(b) \(\lambda=2\), \(e^{-2}=0.1353\).</p>
+\[P(X\le1)=e^{-2}(1+2)=0.4060,\qquad P(X=3)=e^{-2}\frac{2^3}{3!}=0.1804\]
+<p class="ans">(a) 0.250 and 0.944 (b) 0.406 and 0.180</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Expected number correct and its variance"</td><td class="l">\(np=2.5\), \(np(1-p)=1.875\)</td></tr>
+<tr><td class="l">"Calls in 3 minutes"</td><td class="l">Scale the rate to the window: \(\lambda=2\times3=6\), then the same formula.</td></tr>
+<tr><td class="l">"More than 2 calls"</td><td class="l">\(1-P(0)-P(1)-P(2)=1-5e^{-2}=0.3233\)</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p1-q4" data-short="Q4 Normal and confidence interval">
+<span class="src">Paper 1 · Q4</span><span class="src">Distributions</span><span class="src">Sampling</span>
+<p class="qt">Marks are normal with mean 60 and SD 10. (a) Find P(X &gt; 75) and P(50 &lt; X &lt; 70). (b) What mark is exceeded by only the top 10% of students? (c) A sample of 25 students has mean 62. Find a 95% confidence interval for the true mean.</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Value to probability: \(z=\frac{x-\mu}{\sigma}\), sketch the bell, use the table for the left area.</li>
+<li>Probability to value (reverse): find z for the left area in the body of the table, then \(x=\mu+z\sigma\).</li>
+<li>Confidence interval: \(\bar x\pm z\frac{\sigma}{\sqrt n}\) with z = 1.645, 1.96 or 2.576.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>(a) \(z=\frac{75-60}{10}=1.5\): \(1-0.9332=0.0668\). For 50 and 70, \(z=\pm1\): \(2(0.8413)-1=0.6826\).</p>
+<p>(b) Top 10% means left area 0.90, so \(z=1.28\). \(x=60+1.28(10)=72.8\).</p>
+<p>(c) \(62\pm1.96\cdot\frac{10}{\sqrt{25}}=62\pm3.92\).</p>
+<p class="ans">(a) 0.0668 and 0.6826 (b) 72.8 (c) (58.08, 65.92)</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Bottom 5% fail. Pass mark?"</td><td class="l">Left area 0.05, \(z=-1.645\): \(60-16.45=43.55\)</td></tr>
+<tr><td class="l">"Out of 500 students how many score above 75?"</td><td class="l">\(500\times0.0668\approx33\)</td></tr>
+<tr><td class="l">99% interval</td><td class="l">Swap 1.96 for 2.576: \(62\pm5.15\)</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p1-q5" data-short="Q5 Two-sided z test">
+<span class="src">Paper 1 · Q5</span><span class="src">Hypothesis testing</span>
+<p class="qt">A machine should fill bottles with 500 ml. The SD is known to be 8 ml. A sample of 64 bottles has mean 497.5 ml. Test at the 5% level whether the mean differs from 500, and give the p value. Would you reject at 1%?</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Hypotheses. "Differs" or "changed" is two-sided: \(H_0:\mu=\mu_0\), \(H_1:\mu\ne\mu_0\).</li>
+<li>\(z=\dfrac{\bar x-\mu_0}{\sigma/\sqrt n}\)</li>
+<li>Two-sided p value \(=2P(Z\gt|z|)\).</li>
+<li>Reject \(H_0\) if \(p\le\alpha\). Write the conclusion in words about the situation.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>\(H_0:\mu=500\), \(H_1:\mu\ne500\). Standard error \(=\frac{8}{8}=1\).</p>
+\[z=\frac{497.5-500}{1}=-2.5,\qquad p=2(1-0.9938)=0.0124\]
+<p class="ans">p = 0.0124. Reject at 5%: the machine is not filling 500 ml on average. At 1% do not reject, since 0.0124 &gt; 0.01.</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Is the machine under-filling?"</td><td class="l">One-sided, \(H_1:\mu\lt500\). \(p=P(Z\lt-2.5)=0.0062\). Reject at 5% and at 1%.</td></tr>
+<tr><td class="l">Sample of 16 instead of 64</td><td class="l">Standard error \(=2\), \(z=-1.25\), \(p=0.2112\). Do not reject.</td></tr>
+<tr><td class="l">"Use critical values"</td><td class="l">Compare \(|z|=2.5\) with 1.96 (reject) and with 2.576 (do not reject).</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p1-q6" data-short="Q6 Derivatives and extrema">
+<span class="src">Paper 1 · Q6</span><span class="src">Calculus</span>
+<p class="qt">(a) From first principles find the derivative of \(f(x)=x^2+3x\). (b) Differentiate \(x^2\ln x\) and \(\sin(x^2)\). (c) Find and classify the critical points of \(f(x)=x^3-6x^2+9x+1\).</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>First principles: write \(f(x+h)\), subtract \(f(x)\), cancel h, then set \(h=0\).</li>
+<li>Name the structure before differentiating: product, quotient, or function inside a function (chain).</li>
+<li>Extrema: solve \(f'(x)=0\), then test each point with \(f''\). Positive is a minimum, negative is a maximum.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>(a) \(\dfrac{(x+h)^2+3(x+h)-x^2-3x}{h}=\dfrac{2xh+h^2+3h}{h}=2x+h+3\to2x+3\)</p>
+<p>(b) Product: \((x^2\ln x)'=2x\ln x+x^2\cdot\frac1x=2x\ln x+x\). Chain: \((\sin(x^2))'=2x\cos(x^2)\).</p>
+<p>(c) \(f'(x)=3x^2-12x+9=3(x-1)(x-3)\), so \(x=1,3\). \(f''(x)=6x-12\).</p>
+<p>\(f''(1)=-6\lt0\): maximum, \(f(1)=5\). \(f''(3)=6\gt0\): minimum, \(f(3)=1\).</p>
+<p class="ans">(a) 2x + 3 (b) 2x ln x + x and 2x cos(x²) (c) local max 5 at x = 1, local min 1 at x = 3</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Where is f increasing?"</td><td class="l">Where \(f'\gt0\): \(x\lt1\) or \(x\gt3\).</td></tr>
+<tr><td class="l">"Largest value on [0, 5]"</td><td class="l">Compare critical points and endpoints: \(f(0)=1\), \(f(1)=5\), \(f(3)=1\), \(f(5)=21\). Largest is 21.</td></tr>
+<tr><td class="l">\(f''=0\) at a critical point</td><td class="l">The test fails. Check the sign of \(f'\) on each side.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p1-q7" data-short="Q7 Gradient descent">
+<span class="src">Paper 1 · Q7</span><span class="src">Calculus</span>
+<p class="qt">Let \(f(x)=x^2-6x+10\). (a) Find the exact minimiser. (b) Starting at \(x_0=0\) with learning rate \(\alpha=0.25\), do three gradient descent steps and tabulate \(x_k\), \(f'(x_k)\), \(f(x_k)\).</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Differentiate once and keep \(f'(x)\) handy.</li>
+<li>Each row: compute the slope at the current x, then \(x_{\text{new}}=x-\alpha\times\text{slope}\).</li>
+<li>Include the starting point as row 0. Check that f goes down every row.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>(a) \(f'(x)=2x-6=0\Rightarrow x=3\), \(f''=2\gt0\), minimum value \(f(3)=1\).</p>
+<p>(b)</p>
+<div class="tw"><table>
+<tr><th>k</th><th>\(x_k\)</th><th>\(f'(x_k)\)</th><th>\(f(x_k)\)</th></tr>
+<tr><td>0</td><td>0</td><td>−6</td><td>10</td></tr>
+<tr><td>1</td><td>1.5</td><td>−3</td><td>3.25</td></tr>
+<tr><td>2</td><td>2.25</td><td>−1.5</td><td>1.5625</td></tr>
+<tr><td>3</td><td>2.625</td><td>−0.75</td><td>1.1406</td></tr>
+</table></div>
+<p class="ans">The iterates 0, 1.5, 2.25, 2.625 approach the minimiser x = 3. The gap halves every step.</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">\(\alpha=0.5\)</td><td class="l">\(x_1=0-0.5(-6)=3\). It lands on the minimum in one step.</td></tr>
+<tr><td class="l">\(\alpha=1\)</td><td class="l">\(x\) jumps 0, 6, 0, 6, ... and never settles. Above 1 it diverges. The step is too large.</td></tr>
+<tr><td class="l">Two variables</td><td class="l">Update each variable with its own partial derivative, all computed at the old point.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p1-q8" data-short="Q8 Gaussian elimination">
+<span class="src">Paper 1 · Q8</span><span class="src">Linear algebra</span>
+<p class="qt">Solve by Gaussian elimination: \(x+y+z=6\), \(2x-y+z=3\), \(x+2y-z=2\).</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Write the augmented matrix.</li>
+<li>Use row 1 to make zeros below the first pivot, then row 2 to make a zero below the second pivot.</li>
+<li>Back-substitute from the last row upward.</li>
+<li>Check the answer in all three original equations.</li>
+</ol></div>
+<p class="bl">Solution</p>
+\[\left[\begin{array}{ccc|c}1 & 1 & 1 & 6\\ 2 & -1 & 1 & 3\\ 1 & 2 & -1 & 2\end{array}\right]
+\xrightarrow[R_3-R_1]{R_2-2R_1}
+\left[\begin{array}{ccc|c}1 & 1 & 1 & 6\\ 0 & -3 & -1 & -9\\ 0 & 1 & -2 & -4\end{array}\right]
+\xrightarrow{3R_3+R_2}
+\left[\begin{array}{ccc|c}1 & 1 & 1 & 6\\ 0 & -3 & -1 & -9\\ 0 & 0 & -7 & -21\end{array}\right]\]
+<p>\(z=3\). Row 2: \(-3y-3=-9\Rightarrow y=2\). Row 1: \(x+2+3=6\Rightarrow x=1\).</p>
+<p class="ans">x = 1, y = 2, z = 3</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">Last row becomes \([0\ 0\ 0\mid5]\)</td><td class="l">No solution.</td></tr>
+<tr><td class="l">Last row becomes \([0\ 0\ 0\mid0]\)</td><td class="l">One free variable. Set \(z=t\) and write the answer as a point plus \(t\) times a direction.</td></tr>
+<tr><td class="l">"Find the rank"</td><td class="l">Count the pivots: here 3.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p1-q9" data-short="Q9 Eigenvalues 2 by 2">
+<span class="src">Paper 1 · Q9</span><span class="src">Linear algebra</span>
+<p class="qt">Find the eigenvalues and eigenvectors of \(A=\begin{bmatrix}4 & 1\\ 2 & 3\end{bmatrix}\). Is A diagonalizable?</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>For 2 by 2: \(\lambda^2-(\text{trace})\lambda+\det=0\).</li>
+<li>For each λ write \(A-\lambda I\). Its two rows are multiples of each other, so use one row to get the eigenvector.</li>
+<li>Check with \(Av=\lambda v\). Different eigenvalues mean diagonalizable.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>Trace \(=7\), determinant \(=12-2=10\). \(\lambda^2-7\lambda+10=(\lambda-2)(\lambda-5)=0\).</p>
+<p>\(\lambda=5\): \(A-5I=\begin{bmatrix}-1 & 1\\ 2 & -2\end{bmatrix}\), so \(y=x\): eigenvector (1, 1).</p>
+<p>\(\lambda=2\): \(A-2I=\begin{bmatrix}2 & 1\\ 2 & 1\end{bmatrix}\), so \(y=-2x\): eigenvector (1, −2).</p>
+<p class="ans">λ = 5 with (1, 1) and λ = 2 with (1, −2). Two different eigenvalues, so A is diagonalizable.</p>
+\[A=PDP^{-1},\qquad P=\begin{bmatrix}1 & 1\\ 1 & -2\end{bmatrix},\quad D=\begin{bmatrix}5 & 0\\ 0 & 2\end{bmatrix}\]
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Eigenvalues of \(A^2\)" or of \(A^{-1}\)</td><td class="l">Same eigenvectors. Eigenvalues become \(25, 4\) and \(\frac15,\frac12\).</td></tr>
+<tr><td class="l">"Eigenvalues of \(A+3I\)"</td><td class="l">Add 3 to each: 8 and 5.</td></tr>
+<tr><td class="l">Triangular matrix</td><td class="l">Eigenvalues are the diagonal entries. No equation to solve.</td></tr>
+</table></div>
+</details></div>
+</section>
+
+<section class="view paper" id="paper-2">
+<h2>Sample paper 2</h2>
+<p class="lede">A second full paper. It leans on correlation and regression, random variables, the central limit theorem, two-variable calculus and nullspaces.</p>
+
+<div class="q" id="p2-q1" data-short="Q1 Correlation and regression">
+<span class="src">Paper 2 · Q1</span><span class="src">Statistics</span>
+<p class="qt">For the pairs (1, 2), (2, 4), (3, 5), (4, 4), (5, 5): (a) compute the correlation coefficient r (b) find the least squares line of y on x (c) predict y when x = 6.</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Find \(\bar x\) and \(\bar y\). Make columns for \(x-\bar x\), \(y-\bar y\) and their product.</li>
+<li>\(S_{xy}\), \(S_{xx}\), \(S_{yy}\) are the sums of products and of squares.</li>
+<li>\(r=\dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\), slope \(m=\dfrac{S_{xy}}{S_{xx}}\), intercept \(b=\bar y-m\bar x\).</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>\(\bar x=3\), \(\bar y=4\).</p>
+<div class="tw"><table>
+<tr><th>\(x-\bar x\)</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><th>sum of squares 10</th></tr>
+<tr><th>\(y-\bar y\)</th><td>−2</td><td>0</td><td>1</td><td>0</td><td>1</td><th>sum of squares 6</th></tr>
+<tr><th>product</th><td>4</td><td>0</td><td>0</td><td>0</td><td>2</td><th>sum 6</th></tr>
+</table></div>
+<p>(a) \(r=\dfrac{6}{\sqrt{10\times6}}=\dfrac{6}{7.746}=0.775\)</p>
+<p>(b) \(m=\dfrac{6}{10}=0.6\), \(b=4-0.6(3)=2.2\)</p>
+<p>(c) \(y=0.6(6)+2.2=5.8\)</p>
+<p class="ans">(a) r = 0.775 (b) y = 0.6x + 2.2 (c) 5.8</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"What fraction of the variation is explained?"</td><td class="l">\(r^2=0.6\), so 60%.</td></tr>
+<tr><td class="l">Every y is doubled, or 10 is added to every x</td><td class="l">r does not change. The slope doubles in the first case and is unchanged in the second.</td></tr>
+<tr><td class="l">"Derive the line by calculus"</td><td class="l">Minimise \(E(m,b)=\sum(mx_i+b-y_i)^2\): set both partial derivatives to zero. See Tutorial 8 Q3.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p2-q2" data-short="Q2 Conditional and independence">
+<span class="src">Paper 2 · Q2</span><span class="src">Probability</span>
+<p class="qt">(a) \(P(A)=0.5\), \(P(B)=0.4\), \(P(A\cap B)=0.2\). Find \(P(A\cup B)\) and \(P(A\mid B)\). Are A and B independent? (b) Two fair dice are rolled. Find P(sum is 8 | first die is even).</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>"Or" uses the addition rule. "Given" uses \(P(A\cap B)/P(B)\).</li>
+<li>Independence check: compare \(P(A\cap B)\) with \(P(A)P(B)\).</li>
+<li>With dice or cards: list the outcomes in the given event, then count the ones that also satisfy the other event.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>(a) \(P(A\cup B)=0.5+0.4-0.2=0.7\). \(P(A\mid B)=\frac{0.2}{0.4}=0.5\). Since \(P(A)P(B)=0.2=P(A\cap B)\), they are independent. (Also visible from \(P(A\mid B)=P(A)\).)</p>
+<p>(b) First die even: 18 outcomes. Among them sum 8: (2, 6), (4, 4), (6, 2). So \(\frac{3}{18}=\frac16\).</p>
+<p class="ans">(a) 0.7, 0.5, independent (b) 1/6</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"P(neither A nor B)"</td><td class="l">\(1-0.7=0.3\)</td></tr>
+<tr><td class="l">"P(A but not B)"</td><td class="l">\(P(A)-P(A\cap B)=0.3\)</td></tr>
+<tr><td class="l">"Are sum 8 and first die even independent?"</td><td class="l">\(P(\text{sum }8)=\frac5{36}\) but given first even it is \(\frac16=\frac6{36}\). Not equal, so dependent.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p2-q3" data-short="Q3 Random variable table">
+<span class="src">Paper 2 · Q3</span><span class="src">Probability</span>
+<p class="qt">X takes the values 0, 1, 2, 3 with probabilities 0.1, 0.3, 0.4, k. Find k, E[X], Var(X), E[3X − 1] and Var(2X + 5).</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Probabilities add to 1. That gives the unknown.</li>
+<li>\(E[X]=\sum xp\), \(E[X^2]=\sum x^2p\), \(\mathrm{Var}=E[X^2]-(E[X])^2\).</li>
+<li>For \(aX+b\): mean \(aE[X]+b\), variance \(a^2\mathrm{Var}(X)\).</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>\(k=1-0.8=0.2\).</p>
+<p>\(E[X]=0+0.3+0.8+0.6=1.7\). \(E[X^2]=0+0.3+1.6+1.8=3.7\). \(\mathrm{Var}(X)=3.7-2.89=0.81\).</p>
+<p>\(E[3X-1]=3(1.7)-1=4.1\). \(\mathrm{Var}(2X+5)=4(0.81)=3.24\).</p>
+<p class="ans">k = 0.2, E[X] = 1.7, Var(X) = 0.81, E[3X − 1] = 4.1, Var(2X + 5) = 3.24</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Standard deviation of X"</td><td class="l">\(\sqrt{0.81}=0.9\)</td></tr>
+<tr><td class="l">"P(X ≥ 2)" or "P(X &lt; 2 | X ≥ 1)"</td><td class="l">\(0.4+0.2=0.6\); and \(\frac{P(X=1)}{P(X\ge1)}=\frac{0.3}{0.9}=\frac13\)</td></tr>
+<tr><td class="l">"E[X²]" or "E[(X + 1)²]"</td><td class="l">3.7; and \(E[X^2]+2E[X]+1=8.1\)</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p2-q4" data-short="Q4 Central limit theorem">
+<span class="src">Paper 2 · Q4</span><span class="src">Sampling</span>
+<p class="qt">Packages have mean weight 2 kg and SD 0.3 kg. For a load of 36 packages find (a) P(total weight exceeds 75 kg) (b) P(the average weight is between 1.9 and 2.1 kg).</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Decide: total or average?</li>
+<li>Total: mean \(n\mu\), SD \(\sigma\sqrt n\). Average: mean \(\mu\), SD \(\sigma/\sqrt n\).</li>
+<li>Convert to z and use the table.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>(a) Total: mean \(72\), SD \(0.3\times6=1.8\). \(z=\frac{75-72}{1.8}=1.67\). \(1-0.9525=0.0475\).</p>
+<p>(b) Average: SD \(=\frac{0.3}{6}=0.05\). \(z=\pm\frac{0.1}{0.05}=\pm2\). \(2(0.9772)-1=0.9544\).</p>
+<p class="ans">(a) 0.0475 (b) 0.9544</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"A lift carries 75 kg. Chance it is overloaded?"</td><td class="l">The same as (a).</td></tr>
+<tr><td class="l">"Total exceeds 75" asked as an average</td><td class="l">Average exceeds \(\frac{75}{36}=2.083\): \(z=\frac{0.083}{0.05}=1.67\). Same answer either way.</td></tr>
+<tr><td class="l">Only 4 packages, population not said to be normal</td><td class="l">The normal approximation is not reliable for such a small n. Say so.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p2-q5" data-short="Q5 Interval, sample size, one-sided test">
+<span class="src">Paper 2 · Q5</span><span class="src">Sampling</span><span class="src">Hypothesis testing</span>
+<p class="qt">Scores have known SD 15. A sample of 100 has mean 82. (a) Find a 99% confidence interval for the mean. (b) How large a sample gives a 95% margin of error of at most 2? (c) Does the sample show at the 5% level that the mean exceeds 80?</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Interval: \(\bar x\pm z\sigma/\sqrt n\).</li>
+<li>Sample size: \(n\ge(z\sigma/E)^2\), rounded up. E is the margin, half the length.</li>
+<li>"Exceeds" is what we want to show, so it is \(H_1:\mu\gt\mu_0\), and \(p=P(Z\gt z)\).</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>Standard error \(=\frac{15}{10}=1.5\).</p>
+<p>(a) \(82\pm2.576(1.5)=82\pm3.86\)</p>
+<p>(b) \(n\ge\left(\dfrac{1.96\times15}{2}\right)^2=14.7^2=216.09\), so \(n=217\).</p>
+<p>(c) \(H_0:\mu\le80\), \(H_1:\mu\gt80\). \(z=\frac{82-80}{1.5}=1.33\). \(p=1-0.9082=0.0918\).</p>
+<p class="ans">(a) (78.14, 85.86) (b) 217 (c) p = 0.092 &gt; 0.05, do not reject. Not enough evidence that the mean exceeds 80.</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">Sample mean 83 instead of 82</td><td class="l">\(z=2\), \(p=0.0228\). Reject at 5%.</td></tr>
+<tr><td class="l">"Interval length at most 2"</td><td class="l">Then the margin is 1: \(n\ge(1.96\times15)^2=864.4\), so 865.</td></tr>
+<tr><td class="l">"Is 80 a plausible value?" with the interval</td><td class="l">80 lies inside (78.14, 85.86), so yes. That matches not rejecting.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p2-q6" data-short="Q6 Chain rule and a maximum">
+<span class="src">Paper 2 · Q6</span><span class="src">Calculus</span>
+<p class="qt">(a) From first principles differentiate \(f(x)=\dfrac1x\). (b) Differentiate \(\ln(1+e^{2x})\). (c) Find the maximum of \(f(x)=xe^{-x}\) and justify that it is a maximum.</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Fractions in first principles: put the two fractions over a common denominator.</li>
+<li>\(\ln(g)\) differentiates to \(g'/g\). \(e^{g}\) differentiates to \(e^{g}g'\).</li>
+<li>For a maximum: \(f'=0\), then show \(f''\lt0\) there.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>(a) \(\dfrac1h\left[\dfrac1{x+h}-\dfrac1x\right]=\dfrac1h\cdot\dfrac{-h}{x(x+h)}=\dfrac{-1}{x(x+h)}\to-\dfrac1{x^2}\)</p>
+<p>(b) \(\dfrac{2e^{2x}}{1+e^{2x}}\)</p>
+<p>(c) Product rule: \(f'(x)=e^{-x}-xe^{-x}=e^{-x}(1-x)=0\Rightarrow x=1\).</p>
+<p>\(f''(x)=-e^{-x}(1-x)-e^{-x}=e^{-x}(x-2)\), so \(f''(1)=-e^{-1}\lt0\).</p>
+<p class="ans">(a) −1/x² (b) 2e^(2x) / (1 + e^(2x)) (c) maximum value 1/e ≈ 0.368 at x = 1</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">\(f(x)=x^2e^{-x}\)</td><td class="l">\(f'=xe^{-x}(2-x)\): minimum at 0, maximum at 2.</td></tr>
+<tr><td class="l">"Show (b) equals 2σ(2x)"</td><td class="l">Divide top and bottom by \(e^{2x}\): \(\dfrac{2}{1+e^{-2x}}\).</td></tr>
+<tr><td class="l">"Is |x| differentiable at 0?"</td><td class="l">No. The slope is −1 from the left and +1 from the right, so the limit does not exist. A sharp corner means not differentiable.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p2-q7" data-short="Q7 Two-variable minimum">
+<span class="src">Paper 2 · Q7</span><span class="src">Calculus</span>
+<p class="qt">Let \(f(x,y)=x^2+xy+y^2-3x-3y\). (a) Find the critical point and classify it. (b) From (0, 0) take one gradient descent step with \(\alpha=0.1\).</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Compute \(f_x\) and \(f_y\). Set both to zero and solve the pair of equations.</li>
+<li>Compute \(f_{xx}\), \(f_{yy}\), \(f_{xy}\) and \(D=f_{xx}f_{yy}-f_{xy}^2\).</li>
+<li>\(D\gt0\) with \(f_{xx}\gt0\): minimum. \(D\gt0\) with \(f_{xx}\lt0\): maximum. \(D\lt0\): saddle.</li>
+<li>Gradient step: new point = old point − α × gradient at the old point.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>(a) \(f_x=2x+y-3=0\) and \(f_y=x+2y-3=0\). Subtract: \(x=y\), then \(3x=3\), so \((1,1)\).</p>
+<p>\(f_{xx}=2\), \(f_{yy}=2\), \(f_{xy}=1\). \(D=4-1=3\gt0\) and \(f_{xx}\gt0\): minimum. \(f(1,1)=1+1+1-3-3=-3\).</p>
+<p>(b) Gradient at (0, 0) is \((-3,-3)\). New point \(=(0,0)-0.1(-3,-3)=(0.3,0.3)\).</p>
+<p class="ans">(a) Minimum −3 at (1, 1) (b) (0.3, 0.3), which has moved toward (1, 1)</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">\(f=x^2-y^2\)</td><td class="l">Critical point (0, 0), \(D=(2)(-2)-0=-4\lt0\): saddle point.</td></tr>
+<tr><td class="l">"Write the Hessian"</td><td class="l">\(\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}\). D is its determinant.</td></tr>
+<tr><td class="l">A second step</td><td class="l">Gradient at (0.3, 0.3) is \((-2.1,-2.1)\), so the next point is (0.51, 0.51).</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p2-q8" data-short="Q8 Rank and nullspace">
+<span class="src">Paper 2 · Q8</span><span class="src">Linear algebra</span>
+<p class="qt">For \(A=\begin{bmatrix}1 & 2 & 1 & 0\\ 2 & 4 & 3 & 1\\ 3 & 6 & 4 & 1\end{bmatrix}\) find the row reduced echelon form, the rank, and all solutions of \(Ax=0\).</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Eliminate downward, then clear above each pivot and scale pivots to 1.</li>
+<li>Rank = number of pivots. Columns without pivots are free variables.</li>
+<li>Name the free variables s, t. Read each pivot variable from its row.</li>
+<li>Write the solution as s × (vector) + t × (vector). Those vectors are a basis of the nullspace.</li>
+</ol></div>
+<p class="bl">Solution</p>
+\[A\xrightarrow[R_3-3R_1]{R_2-2R_1}\begin{bmatrix}1 & 2 & 1 & 0\\ 0 & 0 & 1 & 1\\ 0 & 0 & 1 & 1\end{bmatrix}\xrightarrow[R_1-R_2]{R_3-R_2}\begin{bmatrix}1 & 2 & 0 & -1\\ 0 & 0 & 1 & 1\\ 0 & 0 & 0 & 0\end{bmatrix}\]
+<p>Pivots in columns 1 and 3. Free: \(x_2=s\), \(x_4=t\). Row 1: \(x_1=-2s+t\). Row 2: \(x_3=-t\).</p>
+<p class="ans">Rank 2. Solutions: x = s(−2, 1, 0, 0) + t(1, 0, −1, 1). Nullspace dimension 4 − 2 = 2.</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Basis of the column space"</td><td class="l">The pivot columns of the original A: (1, 2, 3) and (1, 3, 4).</td></tr>
+<tr><td class="l">"Basis of the row space"</td><td class="l">The nonzero rows of the echelon form: (1, 2, 0, −1) and (0, 0, 1, 1).</td></tr>
+<tr><td class="l">"Are the columns independent?"</td><td class="l">No. There are free variables, so some combination of columns gives zero.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p2-q9" data-short="Q9 Matrix of a linear map">
+<span class="src">Paper 2 · Q9</span><span class="src">Linear algebra</span>
+<p class="qt">T: ℝ² → ℝ² is linear with T(1, 2) = (3, 1) and T(0, 1) = (1, 1). Find the standard matrix, a formula for T(x, y), the value T(3, −2), and decide whether T is invertible. If it is, find the inverse.</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Write \(e_1\) and \(e_2\) as combinations of the vectors you were given.</li>
+<li>Apply T to those combinations using linearity. The results are the columns of the matrix.</li>
+<li>Invertible exactly when the determinant is not zero. For 2 by 2: \(\begin{bmatrix}a & b\\ c & d\end{bmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{bmatrix}d & -b\\ -c & a\end{bmatrix}\).</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>\(T(e_2)=(1,1)\). \(e_1=(1,2)-2e_2\), so \(T(e_1)=(3,1)-2(1,1)=(1,-1)\).</p>
+\[[T]=\begin{bmatrix}1 & 1\\ -1 & 1\end{bmatrix},\qquad T(x,y)=(x+y,\ -x+y),\qquad T(3,-2)=(1,-5)\]
+<p>\(\det=1+1=2\ne0\), so T is invertible.</p>
+\[[T]^{-1}=\frac12\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix},\qquad T^{-1}(x,y)=\left(\frac{x-y}{2},\ \frac{x+y}{2}\right)\]
+<p class="ans">T(x, y) = (x + y, −x + y), T(3, −2) = (1, −5), invertible.</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Find v with T(v) = (4, 0)"</td><td class="l">Apply the inverse: \(v=(2,2)\). Or solve \(x+y=4\), \(-x+y=0\).</td></tr>
+<tr><td class="l">Given vectors are not a basis, e.g. (1, 2) and (2, 4)</td><td class="l">T is not determined. You cannot build \(e_1\) and \(e_2\) from them.</td></tr>
+<tr><td class="l">"Is T one-to-one? onto?"</td><td class="l">Both, because a square matrix with nonzero determinant has full rank.</td></tr>
+</table></div>
+</details></div>
+</section>
+
+<section class="view paper" id="paper-3">
+<h2>Sample paper 3</h2>
+<p class="lede">A third full paper with more reverse questions: find the missing score, the missing parameter, the cut-off value, the value of k.</p>
+
+<div class="q" id="p3-q1" data-short="Q1 Weighted mean, variance, percentile">
+<span class="src">Paper 3 · Q1</span><span class="src">Statistics</span>
+<p class="qt">(a) Quiz counts 20%, midterm 30%, final 50%. A student has 80 in the quiz and 70 in the midterm. What final score gives an overall mark of at least 75? (b) Find the sample variance and standard deviation of 4, 8, 6, 5, 7. (c) In a class of 40, 30 students scored at or below Ravi's mark. What is his percentile rank?</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Weighted mean with an unknown: write the weighted sum, set it equal to the target, solve.</li>
+<li>Variance: mean, deviations, squares, add, divide by \(n-1\).</li>
+<li>Percentile rank = (number at or below) ÷ n × 100.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>(a) \(0.2(80)+0.3(70)+0.5x\ge75\Rightarrow37+0.5x\ge75\Rightarrow x\ge76\)</p>
+<p>(b) Mean \(=\frac{30}{5}=6\). Deviations \(-2,2,0,-1,1\), squares add to 10. \(s^2=\frac{10}{4}=2.5\), \(s=1.58\).</p>
+<p>(c) \(\frac{30}{40}\times100=75\)</p>
+<p class="ans">(a) at least 76 (b) variance 2.5, SD 1.58 (c) 75th percentile</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">Weights given as credits (2, 3, 5)</td><td class="l">Divide by the total credits, 10. The result is the same.</td></tr>
+<tr><td class="l">Every value in (b) increased by 10</td><td class="l">Mean becomes 16. Variance and SD do not change.</td></tr>
+<tr><td class="l">Every value in (b) doubled</td><td class="l">Mean 12, variance \(4\times2.5=10\), SD doubles to 3.16.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p3-q2" data-short="Q2 Bayes: spam filter">
+<span class="src">Paper 3 · Q2</span><span class="src">Probability</span>
+<p class="qt">30% of emails are spam. The word "offer" appears in 80% of spam emails and in 10% of genuine emails. (a) What fraction of emails contain "offer"? (b) An email contains "offer". What is the probability it is spam? (c) An email does not contain "offer". What is the probability it is spam?</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Tree: first split spam or genuine, then word present or absent.</li>
+<li>Multiply along the four branches.</li>
+<li>For each "given", keep only the branches with that evidence. The answer is the wanted branch ÷ the sum of the kept branches.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<div class="tw"><table>
+<tr><th></th><th>"offer"</th><th>no "offer"</th></tr>
+<tr><th>Spam (0.3)</th><td>0.3 × 0.8 = 0.24</td><td>0.3 × 0.2 = 0.06</td></tr>
+<tr><th>Genuine (0.7)</th><td>0.7 × 0.1 = 0.07</td><td>0.7 × 0.9 = 0.63</td></tr>
+</table></div>
+<p>(a) \(0.24+0.07=0.31\)</p>
+<p>(b) \(\dfrac{0.24}{0.31}=0.774\)</p>
+<p>(c) \(\dfrac{0.06}{0.06+0.63}=\dfrac{0.06}{0.69}=0.087\)</p>
+<p class="ans">(a) 0.31 (b) 0.774 (c) 0.087</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">Only 5% of emails are spam</td><td class="l">\(\frac{0.05(0.8)}{0.05(0.8)+0.95(0.1)}=\frac{0.04}{0.135}=0.296\). A rarer cause gives a lower answer.</td></tr>
+<tr><td class="l">"Are spam and containing offer independent?"</td><td class="l">No: \(P(\text{offer}\mid\text{spam})=0.8\) but \(P(\text{offer})=0.31\).</td></tr>
+<tr><td class="l">A 2 by 2 table is asked for</td><td class="l">The table above is the full joint distribution. Its four cells add to 1.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p3-q3" data-short="Q3 Uniform, and binomial from mean and variance">
+<span class="src">Paper 3 · Q3</span><span class="src">Distributions</span>
+<p class="qt">(a) X is uniform on the integers 5, 6, ..., 15. Find P(X ≥ 12), E[X] and Var(X). (b) Y is binomial with mean 6 and variance 2.4. Find n, p, P(Y = 10) and P(Y ≥ 9).</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Uniform: count the values, \(n=b-a+1\). Mean \(\frac{a+b}2\), variance \(\frac{n^2-1}{12}\).</li>
+<li>Binomial from mean and variance: \(\dfrac{\text{variance}}{\text{mean}}=1-p\). Then \(n=\dfrac{\text{mean}}{p}\).</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>(a) \(n=11\) values. \(P(X\ge12)=\frac{4}{11}\) (12, 13, 14, 15). \(E[X]=10\). \(\mathrm{Var}(X)=\frac{121-1}{12}=10\).</p>
+<p>(b) \(1-p=\frac{2.4}{6}=0.4\), so \(p=0.6\) and \(n=10\).</p>
+\[P(Y=10)=0.6^{10}=0.0060,\qquad P(Y=9)=10(0.6)^9(0.4)=0.0403\]
+<p class="ans">(a) 4/11, 10, 10 (b) n = 10, p = 0.6, P(Y = 10) = 0.0060, P(Y ≥ 9) = 0.0464</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"P(X is even)" in (a)</td><td class="l">6, 8, 10, 12, 14: \(\frac5{11}\)</td></tr>
+<tr><td class="l">Variance larger than the mean</td><td class="l">Impossible for a binomial, since \(1-p\) would exceed 1. Say so.</td></tr>
+<tr><td class="l">Mean equals variance</td><td class="l">That is the mark of a Poisson distribution, not a binomial.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p3-q4" data-short="Q4 Normal with a cut-off">
+<span class="src">Paper 3 · Q4</span><span class="src">Distributions</span>
+<p class="qt">Bulb lifetimes are normal with mean 1200 hours and SD 100 hours. (a) Find P(X &lt; 1000). (b) Find P(1100 &lt; X &lt; 1350). (c) The maker wants only 5% of bulbs to fail within the warranty. How long should the warranty be?</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Forward: standardise each value, use the table.</li>
+<li>Reverse: the wanted area tells you z (0.05 on the left gives −1.645). Then \(x=\mu+z\sigma\).</li>
+<li>Sanity check: a cut-off for a small left tail must be below the mean.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>(a) \(z=-2\): \(1-0.9772=0.0228\)</p>
+<p>(b) \(z=-1\) and \(1.5\): \(0.9332-0.1587=0.7745\)</p>
+<p>(c) \(x=1200-1.645(100)=1035.5\)</p>
+<p class="ans">(a) 0.0228 (b) 0.7745 (c) about 1035 hours</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Average life of 25 bulbs is below 1170"</td><td class="l">Standard error \(=20\), \(z=-1.5\), probability 0.0668.</td></tr>
+<tr><td class="l">"The longest-lasting 1%"</td><td class="l">Left area 0.99, \(z=2.33\): \(1200+233=1433\) hours.</td></tr>
+<tr><td class="l">"Middle 95% of lifetimes"</td><td class="l">\(1200\pm1.96(100)\): from 1004 to 1396 hours.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p3-q5" data-short="Q5 Test of a proportion">
+<span class="src">Paper 3 · Q5</span><span class="src">Hypothesis testing</span>
+<p class="qt">A coin is tossed 400 times and shows 220 heads. Test at the 5% level whether the coin is fair. Give the p value. What about the 1% level?</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>\(H_0:p=p_0\). Under \(H_0\) the count has mean \(np_0\) and SD \(\sqrt{np_0(1-p_0)}\).</li>
+<li>\(z=\dfrac{X-np_0}{\sqrt{np_0(1-p_0)}}\)</li>
+<li>"Fair or not" is two-sided: \(p=2P(Z\gt|z|)\).</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>\(H_0:p=0.5\), \(H_1:p\ne0.5\). Mean \(=200\), SD \(=\sqrt{400(0.5)(0.5)}=10\).</p>
+\[z=\frac{220-200}{10}=2,\qquad p=2(1-0.9772)=0.0456\]
+<p class="ans">p = 0.0456. Reject at 5%: evidence that the coin is not fair. At 1% do not reject.</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Is the coin biased towards heads?"</td><td class="l">One-sided: \(p=0.0228\). Reject at 5%, not at 1%.</td></tr>
+<tr><td class="l">210 heads</td><td class="l">\(z=1\), \(p=0.3174\). Do not reject.</td></tr>
+<tr><td class="l">Given as a percentage: 55% of 400</td><td class="l">\(z=\dfrac{0.55-0.5}{\sqrt{0.25/400}}=\dfrac{0.05}{0.025}=2\). Same test.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p3-q6" data-short="Q6 Quotient rule and extrema">
+<span class="src">Paper 3 · Q6</span><span class="src">Calculus</span>
+<p class="qt">(a) Differentiate \(f(x)=\dfrac{x}{1+x^2}\) and find and classify its critical points. (b) Differentiate \(e^{-x^2}\). (c) Is \(f(x)=|x|\) differentiable at \(x=0\)? Explain.</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Quotient rule: \(\dfrac{u'v-uv'}{v^2}\). Simplify the top before doing anything else.</li>
+<li>Critical points come from the top being zero. If \(f''\) is messy, classify by the sign of \(f'\) on each side.</li>
+<li>Differentiable at a point means the left slope and the right slope agree.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p>(a) \(f'(x)=\dfrac{(1+x^2)-x(2x)}{(1+x^2)^2}=\dfrac{1-x^2}{(1+x^2)^2}\). Zero at \(x=\pm1\).</p>
+<p>The bottom is always positive, so the sign of \(f'\) is the sign of \(1-x^2\): negative for \(x\lt-1\), positive between −1 and 1, negative for \(x\gt1\).</p>
+<p>So f falls, then rises, then falls: minimum at \(x=-1\) with \(f=-\frac12\), maximum at \(x=1\) with \(f=\frac12\).</p>
+<p>(b) \(-2x\,e^{-x^2}\)</p>
+<p>(c) For \(h\gt0\): \(\frac{|h|-0}{h}=1\). For \(h\lt0\): \(\frac{|h|-0}{h}=-1\). The two one-sided limits differ, so the derivative at 0 does not exist. \(|x|\) is continuous at 0 but not differentiable there.</p>
+<p class="ans">(a) max 1/2 at x = 1, min −1/2 at x = −1 (b) −2x e^(−x²) (c) not differentiable at 0</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Is ReLU, max(0, x), differentiable at 0?"</td><td class="l">No. Left slope 0, right slope 1. Everywhere else it is differentiable.</td></tr>
+<tr><td class="l">"Is \(x|x|\) differentiable at 0?"</td><td class="l">Yes. Both one-sided slopes are 0.</td></tr>
+<tr><td class="l">"Where is \(e^{-x^2}\) largest?"</td><td class="l">\(f'=0\) at \(x=0\), value 1. The slope is positive before and negative after.</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p3-q7" data-short="Q7 Least squares line">
+<span class="src">Paper 3 · Q7</span><span class="src">Calculus</span><span class="src">Regression</span>
+<p class="qt">Fit a line \(y=mx+b\) by least squares to the points (1, 2), (2, 3), (3, 5). Write the error function, set its partial derivatives to zero, solve for m and b, and find the residuals and the minimum error.</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>\(E(m,b)=\sum(mx_i+b-y_i)^2\), one squared term per point.</li>
+<li>\(\dfrac{\partial E}{\partial m}=2\sum(mx_i+b-y_i)x_i=0\) and \(\dfrac{\partial E}{\partial b}=2\sum(mx_i+b-y_i)=0\).</li>
+<li>These give the normal equations: \(m\sum x^2+b\sum x=\sum xy\) and \(m\sum x+nb=\sum y\).</li>
+<li>Solve, then compute residuals \(y-\hat y\). They must add to 0.</li>
+</ol></div>
+<p class="bl">Solution</p>
+\[E=(m+b-2)^2+(2m+b-3)^2+(3m+b-5)^2\]
+<p>Sums: \(\sum x=6\), \(\sum y=10\), \(\sum x^2=14\), \(\sum xy=2+6+15=23\).</p>
+<p>Normal equations: \(14m+6b=23\) and \(6m+3b=10\). Double the second: \(12m+6b=20\). Subtract: \(2m=3\), so \(m=1.5\) and \(b=\frac{10-9}{3}=\frac13\).</p>
+<div class="tw"><table>
+<tr><th>x</th><th>y</th><th>predicted</th><th>residual</th></tr>
+<tr><td>1</td><td>2</td><td>1.833</td><td>0.167</td></tr>
+<tr><td>2</td><td>3</td><td>3.333</td><td>−0.333</td></tr>
+<tr><td>3</td><td>5</td><td>4.833</td><td>0.167</td></tr>
+</table></div>
+<p class="ans">y = 1.5x + 1/3. Minimum error E = 1/36 + 4/36 + 1/36 = 1/6 ≈ 0.167</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">"Confirm it is a minimum"</td><td class="l">\(E_{mm}=2\sum x^2=28\), \(E_{bb}=2n=6\), \(E_{mb}=2\sum x=12\). \(D=168-144=24\gt0\) and \(E_{mm}\gt0\).</td></tr>
+<tr><td class="l">Line through the origin, \(y=mx\)</td><td class="l">One equation only: \(m=\dfrac{\sum xy}{\sum x^2}=\dfrac{23}{14}\).</td></tr>
+<tr><td class="l">"One gradient descent step from m = b = 0, α = 0.01"</td><td class="l">Gradient \(=(-2\sum xy,\ -2\sum y)=(-46,-20)\). New point (0.46, 0.20).</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p3-q8" data-short="Q8 System with a parameter">
+<span class="src">Paper 3 · Q8</span><span class="src">Linear algebra</span>
+<p class="qt">For which values of k does the system \(x+y+z=1\), \(x+2y+3z=2\), \(x+3y+kz=3\) have (a) exactly one solution (b) infinitely many solutions (c) no solution? Solve it in each possible case.</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Eliminate with k kept as a letter. Never divide by an expression containing k.</li>
+<li>Look at the last row, of the form \([0\ 0\ (\ldots)\mid(\ldots)]\).</li>
+<li>Left entry not zero: unique solution. Left zero and right zero: infinitely many. Left zero and right not zero: no solution.</li>
+</ol></div>
+<p class="bl">Solution</p>
+\[\left[\begin{array}{ccc|c}1 & 1 & 1 & 1\\ 1 & 2 & 3 & 2\\ 1 & 3 & k & 3\end{array}\right]
+\xrightarrow[R_3-R_1]{R_2-R_1}
+\left[\begin{array}{ccc|c}1 & 1 & 1 & 1\\ 0 & 1 & 2 & 1\\ 0 & 2 & k-1 & 2\end{array}\right]
+\xrightarrow{R_3-2R_2}
+\left[\begin{array}{ccc|c}1 & 1 & 1 & 1\\ 0 & 1 & 2 & 1\\ 0 & 0 & k-5 & 0\end{array}\right]\]
+<p>(a) \(k\ne5\): \(z=0\), then \(y=1\), then \(x=0\). Unique solution (0, 1, 0).</p>
+<p>(b) \(k=5\): last row is all zeros, z is free. \(z=t\), \(y=1-2t\), \(x=1-y-z=t\).</p>
+<p>(c) The right side of the last row is 0 whatever k is, so the system is never inconsistent.</p>
+<p class="ans">(a) k ≠ 5: (0, 1, 0) (b) k = 5: (0, 1, 0) + t(1, −2, 1) (c) never</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">Third right-hand side is 4 instead of 3</td><td class="l">Last row becomes \([0\ 0\ k-5\mid1]\). Then \(k=5\) gives no solution, and \(k\ne5\) gives a unique one.</td></tr>
+<tr><td class="l">"For which k are (1, 1, 1), (1, 2, 3), (1, 3, k) dependent?"</td><td class="l">The same elimination: dependent exactly when \(k=5\).</td></tr>
+<tr><td class="l">"For which k is the matrix invertible?"</td><td class="l">\(k\ne5\). The determinant is \(k-5\).</td></tr>
+</table></div>
+</details></div>
+
+<div class="q" id="p3-q9" data-short="Q9 Diagonalizable or not">
+<span class="src">Paper 3 · Q9</span><span class="src">Linear algebra</span>
+<p class="qt">For \(A=\begin{bmatrix}2 & 1\\ 0 & 2\end{bmatrix}\) and \(B=\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}\) find the eigenvalues and eigenvectors, and decide whether each matrix is diagonalizable.</p>
+<details class="sol" open><summary>Method and solution</summary>
+<p class="bl">Method for any question like this</p>
+<div class="how"><ol>
+<li>Find the eigenvalues. All different: diagonalizable, finished.</li>
+<li>A repeated eigenvalue: count its independent eigenvectors, which is the number of free variables in \((A-\lambda I)v=0\).</li>
+<li>Fewer eigenvectors than the number of repeats: not diagonalizable.</li>
+<li>A symmetric matrix is always diagonalizable, with perpendicular eigenvectors.</li>
+</ol></div>
+<p class="bl">Solution</p>
+<p><b>A</b> is triangular, so \(\lambda=2,2\). \(A-2I=\begin{bmatrix}0 & 1\\ 0 & 0\end{bmatrix}\) forces \(y=0\). Only one free variable, so the only eigenvector direction is (1, 0).</p>
+<p><b>B</b>: trace 4, determinant 3. \(\lambda^2-4\lambda+3=(\lambda-1)(\lambda-3)=0\).</p>
+<p>\(\lambda=3\): \(-x+y=0\), eigenvector (1, 1). \(\lambda=1\): \(x+y=0\), eigenvector (1, −1).</p>
+<p class="ans">A: λ = 2 twice with only one eigenvector (1, 0), not diagonalizable. B: λ = 3 with (1, 1) and λ = 1 with (1, −1), diagonalizable.</p>
+<p>The eigenvectors of B are perpendicular: \((1,1)\cdot(1,-1)=0\).</p>
+<p class="bl">If the question changes</p>
+<div class="tw"><table class="chg">
+<tr><th class="l">Change</th><th class="l">What to do</th></tr>
+<tr><td class="l">\(A=\begin{bmatrix}2 & 0\\ 0 & 2\end{bmatrix}\)</td><td class="l">Repeated eigenvalue, but \(A-2I=0\) leaves two free variables. Diagonalizable (it already is diagonal).</td></tr>
+<tr><td class="l">"Orthonormal eigenvectors of B"</td><td class="l">Divide each by its length \(\sqrt2\): \(\frac{1}{\sqrt2}(1,1)\) and \(\frac{1}{\sqrt2}(1,-1)\).</td></tr>
+<tr><td class="l">B is a covariance matrix (PCA)</td><td class="l">The first principal component is the eigenvector of the largest eigenvalue, (1, 1). It explains \(\frac{3}{3+1}=75\%\) of the variance.</td></tr>
+</table></div>
+</details></div>
+</section>
+
 </main>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -2206,9 +2919,10 @@ where trace = sum of the diagonal.</li>
   // topic list with done ticks
   var toc=document.getElementById('toc'), links={}, cards=[];
   var prog=document.createElement('div');prog.className='prog';toc.appendChild(prog);
-  [].forEach.call(document.querySelectorAll('main section.view[id], main section.tp[id]'),function(el){
+  [].forEach.call(document.querySelectorAll('main section.view[id], main section.tp[id], main .paper .q[id]'),function(el){
     var a=document.createElement('a');a.href='#'+el.id;
     if(el.classList.contains('view')){a.className='m';a.textContent=el.querySelector('h2').textContent;}
+    else if(el.classList.contains('q')){a.textContent=el.getAttribute('data-short')||el.id;}
     else{
       var h=el.querySelector('h3');a.textContent=h.textContent;cards.push(el);
       var lab=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.id='done-'+el.id;
@@ -2236,6 +2950,7 @@ where trace = sum of the diagonal.</li>
       });
     },{rootMargin:'-60px 0px -75% 0px'});
     [].forEach.call(document.querySelectorAll('main section.view>h2, main section.tp>h3'),function(h){h.setAttribute('data-for',h.parentNode.id);io.observe(h)});
+    [].forEach.call(document.querySelectorAll('main .paper .q[id]'),function(q){q.setAttribute('data-for',q.id);io.observe(q)});
   }
 
   // small-screen menu
